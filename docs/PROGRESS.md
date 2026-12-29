@@ -2,17 +2,17 @@
 
 Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.md) and [implementation plan](IMPLEMENTATION_PLAN.md).
 
-**Overall status** Phase 2 verified. Awaiting Phase 3 approval.
+**Overall status** Phase 3 verified. Awaiting Phase 4 approval.
 
-**Current phase** Phase 2 complete. Phase 3 has not started.
+**Current phase** Phase 3 complete. Phase 4 has not started.
 
-**Implementation progress** 20% (2 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
+**Implementation progress** 30% (3 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
 
 ## Phase completion checklist
 
 - [x] 1. Project initialization and architecture
 - [x] 2. Candyland design system and image asset preparation
-- [ ] 3. Animated envelope and website entrance
+- [x] 3. Animated envelope and website entrance
 - [ ] 4. Hero section and personalized invitation message
 - [ ] 5. Countdown, ceremony, reception and Google Maps
 - [ ] 6. Animated photo gallery and background music
@@ -74,9 +74,24 @@ Initial sandbox restrictions blocked registry DNS and localhost servers. Downloa
 
 Lint, typecheck and production build passed via npm scripts. `npm test` passed 3/3. `npm run test:e2e` passed 6/6 in Chromium including all portrait sizes, decoration loading, silent MP3 decoding, focus and target size on a test button. Reviewed 320px and 1280px screenshots for legibility and face framing. Ribbon contrast measured 6.34 to 1. Playback, gallery interaction and physical devices remain untested.
 
+## Phase 3 — Animated envelope and website entrance
+
+- Added the full-screen greeting, supplied candy decorations, heart candy seal, opening flap, rising invitation, confetti and sparkles. Both entry paths lead to the existing portrait card.
+- Guarded repeated activation, supported skip during opening and added immediate entry for reduced motion, cancelled or unavailable animations. A timeout handles stalled animations. Entry transfers focus and restores the top of the page.
+- Exposed a synchronous opening callback for Phase 6. No audio playback was added.
+- Created `src/sections/Envelope.tsx`, `src/styles/envelope.css` and `tests/envelope.spec.ts`.
+- Modified `src/App.tsx`, `tests/shell.spec.ts` and `docs/PROGRESS.md`. Existing media, event configuration, master and plan unchanged.
+
+### Verification
+
+- `npm run lint`, `npm run typecheck` and `npm run build` passed.
+- `npm test` passed 3/3 Vitest tests. `npm run test:e2e` passed 11/11 Chromium tests against the production build.
+- Checked keyboard opening, silent entry, simulated touch and repeat taps, initial and mid-animation skip, reduced motion, missing and cancelled animations, focus, scrolling and existing card and media checks. Reviewed the 390px preview and adjusted confetti placement.
+- No known Phase 3 blockers. Physical devices and other browser engines remain unverified.
+
 ## Pending tasks, missing inputs and blockers
 
-Playback is disabled until the opening gesture and audio controls are implemented. Confirm track usage rights before publication.
+Playback is disabled until Phase 6 connects the opening callback to the audio player. Confirm track usage rights before publication.
 
 | Needed for | Outstanding work or decision |
 | --- | --- |
@@ -88,8 +103,8 @@ Playback is disabled until the opening gesture and audio controls are implemente
 
 ## Suggested Git commit message
 
-`feat: add Candyland design system and responsive invitation assets`
+`feat: add animated Candyland envelope with accessible skip and reduced motion`
 
 ## Next recommended action
 
-Await Phase 3 approval for the animated envelope, skip path and opening gesture. Preserve the Phase 6 playback integration boundary unless explicitly changed.
+Wait for Phase 4 approval before building the hero and personalized invitation message.

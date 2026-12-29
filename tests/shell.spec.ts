@@ -8,6 +8,7 @@ test('loads the production shell without errors or unconfigured actions', async 
     if (message.type() === 'error') errors.push(message.text())
   })
   await page.goto('/')
+  await page.getByRole("button", { name: "Skip animation" }).click()
   const main = page.getByRole('main')
   await expect(main.getByRole('heading', { name: event.celebrant })).toBeVisible()
   await expect(main.getByText(event.title)).toBeVisible()
@@ -20,6 +21,8 @@ for (const width of [320, 1280]) {
   test('fits the card at ' + width + 'px', async ({ page }) => {
     await page.setViewportSize({ width, height: 800 })
     await page.goto('/')
+    await page.getByRole("button", { name: "Skip animation" }).click()
+    await page.waitForLoadState("networkidle")
     const photo = page.getByRole('img')
     await expect(photo).toHaveJSProperty('complete', true)
     expect(await photo.evaluate((img: HTMLImageElement) => img.currentSrc))
@@ -59,9 +62,8 @@ test('supplied track decodes without starting playback', async ({ page }) => {
 
 test('shared control styles support visible keyboard focus and touch', async ({ page }) => {
   await page.goto('/')
-  await page.evaluate(() => document.body.append(document.createElement('button')))
   await page.keyboard.press('Tab')
-  const button = page.getByRole('button')
+  const button = page.getByRole('button', { name: 'Open Invitation' })
   await expect(button).toBeFocused()
   await expect(button).toHaveCSS('outline-style', 'solid')
   await expect(button).toHaveCSS('min-height', '48px')
