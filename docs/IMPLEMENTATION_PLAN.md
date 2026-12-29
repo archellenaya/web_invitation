@@ -1,0 +1,140 @@
+# Implementation plan
+
+[Master specification](MASTER_SPECIFICATION.md) governs scope, copy, design and workflow. [Progress](PROGRESS.md) records evidence and approvals. Everything below is planned.
+
+## Objectives
+
+Build a mobile-first Magical Candyland storybook for Aria Issabelle’s first birthday and dedication on January 23, 2027 in Asia/Manila. Guests should be able to open the invitation, read the family’s message, find both events, browse real photos, RSVP privately and share the invitation. Keep essential information usable when motion, media or external services fail. Prefer free services and keep event edits independent of component code.
+
+## Architecture and dependencies
+
+- Use Node.js and npm with a lockfile. Vite builds React, React DOM and TypeScript into a static page. Tailwind CSS with its Vite integration handles responsive styles. Framer Motion and CSS handle motion. Lucide React supplies control icons.
+- Follow master §8. Compose ordered sections in App, share controls and decorations in components, and isolate timer, audio and browser lifecycles in hooks. Keep date, validation, URL and calendar logic in testable utilities. Keep external integrations in services. Mount audio above sections so playback survives navigation.
+- Type all master §7 fields in `src/config/event.ts`. Include both schedules, locations and map URLs, messages, feature flags, media, deadline and form URL. Keep unknowns explicitly unset. Derive available actions from valid inputs. Treat all bundled values as public.
+- Use HTML5 Audio, Google Maps embeds, official Google Forms with private Google Sheets responses, Web Share and clipboard APIs. No dedicated backend without explicit approval. Avoid tracking, credentials in client variables and guest data in logs or static assets.
+- Use TypeScript checks, ESLint with TypeScript and React support (proposed lint tooling), Vitest, Playwright with browser binaries, and Lighthouse. Use Git and GitHub for version control and Render Static Site for hosting. Select compatible versions during initialization.
+
+## Workflow for every phase
+
+Work in order. Each phase requires approval and the preceding phase’s verified deliverables. Review all three documents first. Implement only the requested phase. Run lint, type checks, relevant Vitest and Playwright suites, the phase checks below and a production build. Recheck affected earlier behavior. Fix regressions and rerun failed checks.
+
+Record commands, outcomes, skipped checks, changed paths, remaining work, blockers and a suggested commit in Progress. Mark a phase complete only after its criteria and tests are verified. An unavailable integration stays pending even if a fixture passes. Stop for approval before continuing. Never commit or push without an explicit request.
+
+## Phase 1 — Project initialization and architecture
+
+**Requires** explicit approval to begin.
+
+1. Scaffold Vite, React and strict TypeScript. Install the planned packages, lock versions and configure Tailwind, lint, type checks, Vitest and Playwright.
+2. Establish the §8 directories, minimal app shell, typed event configuration and placeholders. Set only confirmed values. Add ignore rules, local setup instructions and a public settings example if needed.
+3. Add configuration tests and a browser smoke test. Document scripts and the selected runtime.
+
+**Deliverables and acceptance** A clean install starts the shell and produces `dist`. Configuration has one source, missing fields are safe and scripts run reproducibly.
+
+**Tests** Run npm ci, start the development server, check confirmed and absent values, load the built shell in Playwright and check for runtime errors.
+
+## Phase 2 — Candyland design system and image asset preparation
+
+**Requires** Phase 1 and supplied originals for final photo work.
+
+1. Define all seven §3 colors, readable type, spacing, gradients, rounded frames, ribbons, focus styles and touch controls. Prepare reusable candy scenery and reduced-motion defaults.
+2. Inventory the five described photo variations against supplied files. Strip unnecessary metadata, prepare transparent versions where feasible and export responsive WebP sizes. Preserve facial features and aspect ratios. Use no stock substitutes.
+3. Register image paths, dimensions and alternative text. Reserve layout space and identify priority versus lazy images.
+
+**Deliverables and acceptance** Shared styles, decoration components and optimized assets preserve Aria’s appearance and remain legible across screen sizes.
+
+**Tests** Inspect exports against originals, check metadata, transparency, contrast, focus, responsive source selection, missing files and cropping at phone and desktop widths.
+
+## Phase 3 — Animated envelope and website entrance
+
+**Requires** Phase 2.
+
+1. Build the full-screen pink and lavender envelope with Aria’s name, candy seal, exact §5.1 greeting, Open Invitation and skip controls.
+2. Sequence seal, flap, rising card, brief confetti and sparkles, then transfer focus to the main content. Guard against repeated activation.
+3. Provide immediate entry for reduced motion or failed animation. Expose the opening gesture for Phase 6 audio.
+
+**Deliverables and acceptance** The envelope opens or skips once, never traps guests and stays silent before interaction.
+
+**Tests** Exercise touch, keyboard, double taps, skip mid-animation, reduced motion and animation failure. Verify focus and scroll restoration.
+
+## Phase 4 — Hero section and personalized invitation message
+
+**Requires** Phase 3 and prepared portraits.
+
+1. Compose the full-screen castle, rainbow, clouds, balloons, lollipops, sparkles and transparent portrait. Add entrance motion, subtle parallax and scroll cue.
+2. Render the exact §5.2 hero lines and §5.3 invitation paragraphs from configuration in illustrated storybook sections.
+
+**Deliverables and acceptance** Guests reach a readable hero and complete message after either entry path. Motion never obscures text or Aria’s face.
+
+**Tests** Compare rendered copy with the master, follow the scroll cue, inspect portrait framing in both orientations and confirm all content remains visible without motion.
+
+## Phase 5 — Countdown, ceremony, reception and Google Maps
+
+**Requires** Phase 4. Live checks need confirmed times, venues and map URLs.
+
+1. Derive remaining time from the configured Manila start instant every second. Clamp at zero, animate four labeled units and clean up timers. Show “Today is Aria's Special Day!” from Manila midnight and give the thank-you state precedence after the configured end.
+2. Render separate illustrated church and birthday cards with configured details, reception dress code and clear placeholders. Never infer missing times.
+3. Lazy-load valid embeds, provide directions independently and reserve calendar actions for Phase 8.
+
+**Deliverables and acceptance** Countdown and event cards follow Manila time regardless of device timezone. Missing values produce no false countdown, broken embed or invalid link.
+
+**Tests** Use fake clocks around midnight, start and end, test a non-Manila browser, tab resume and absent settings. Verify both destinations, lazy loading and blocked embeds.
+
+## Phase 6 — Animated photo gallery and background music
+
+**Requires** Phase 5, gallery assets and a supplied or royalty-free instrumental track with confirmed rights.
+
+1. Build “Our Little Sweetheart” with lazy framed photos, swipe, previous/next controls and gentle manual transitions. Add a keyboard-accessible lightbox with Escape and focus return.
+2. Connect looping low-volume audio directly to the open gesture. Add floating pause/resume and handle rejected playback and unavailable tracks without blocking entry.
+
+**Deliverables and acceptance** Guests control navigation and playback. Photos never advance automatically. Audio starts only after interaction and controls reflect actual playback.
+
+**Tests** Exercise swipe, keyboard, lightbox focus, empty gallery, image loading, denied audio, missing file, pause, resume and loop on mobile and desktop.
+
+## Phase 7 — RSVP integration and validation
+
+**Requires** Phase 6, a configured Google Form, private response Sheet and deadline decision.
+
+1. Use the §5.8 heading and an official embed or link. Map family name, Yes/No, adult and child counts and optional message. Configure required fields and validation. Validate and sanitize inputs where processed.
+2. Require nonnegative whole counts, at least one guest for Yes and zero counts for No. Show the total. Guard repeated submissions and close access after the configured deadline, including direct form access.
+3. Verify which rules the hosted form can enforce, including cross-field checks, totals, duplicate prevention and cutoff. Use supported loading and error states. Rely on verified confirmation for thanks. Opening or loading a form proves no submission.
+4. Document gaps before acceptance. If custom handling is necessary, propose Apps Script separately covering security, server validation, CORS, deployment and quotas. Obtain approval before implementing it.
+
+**Deliverables and acceptance** A mobile RSVP flow and documented form settings meet the rules above. Only authorized organizers can read responses. Unresolved provider limitations keep this phase open.
+
+**Tests** Use synthetic responses for blank, negative, zero, mixed, declining, repeated and expired cases. Check deadline boundaries, direct links, network failure, confirmation, recorded values and anonymous denial of response access.
+
+## Phase 8 — Closing section, calendar integration and social sharing
+
+**Requires** Phase 7, confirmed calendar details and approved preview image.
+
+1. Add the exact §5.10 closing lines, photo, candy hearts, sparkles and Back to Top control.
+2. Offer separate calendar downloads for complete events using Manila times. Suppress invalid entries. Implement Share Invitation with native sharing and copy-link fallback.
+3. Add static Open Graph tags using §12 title, description, image and date, a candy favicon and noindex. Document that anyone with the URL may still access the site.
+
+**Deliverables and acceptance** Both calendar actions identify the correct event. Closing navigation and sharing work across supported browsers. Preview metadata is present before JavaScript runs.
+
+**Tests** Import both calendar files and check dates, times and locations. Test incomplete data, share cancellation, clipboard denial, keyboard navigation and raw HTML metadata.
+
+## Phase 9 — Responsive design, accessibility, performance optimization and testing
+
+**Requires** Phase 8 and the integrated guest journey.
+
+1. Check 320–1920 px layouts, orientations, overflow, text, touch targets, semantics, labels, alt text, contrast, focus and reduced motion.
+2. Profile the production build. Reduce bundle cost, defer noncritical sections and maps, stabilize image layout and tune motion. Audit public files for secrets, photo metadata and guest records.
+3. Run the full regression suite and record browser, device and performance evidence. Fix defects and repeat checks.
+
+**Deliverables and acceptance** A tested release candidate supports the complete guest journey without horizontal overflow or dependence on audio or animation. Target Lighthouse mobile performance of 90+ where practical and document shortfalls.
+
+**Tests** Run Vitest and Playwright across Chromium, WebKit and Firefox. Check Android Chrome, iOS Safari, tablet and desktop browsers, plus Messenger and Facebook in-app browsers where possible. Record real-device coverage separately from emulation. Test slow networks and service failures.
+
+## Phase 10 — Render deployment and final documentation
+
+**Requires** Phase 9, release approval, confirmed production settings, GitHub access and an approved production branch.
+
+1. Prepare Render Static Site configuration in `render.yaml`. Use `npm ci && npm run build`, publish `dist`, connect GitHub and enable automatic deployment on approved production branch updates. Verify HTTPS.
+2. Complete README, `docs/EVENT_CONFIGURATION.md` and `docs/DEPLOYMENT.md`. Cover runtime, configuration, asset replacement, form privacy, deadlines, branch settings, release verification, rollback and troubleshooting failed installs, builds and missing assets.
+3. Check the live URL, sharing preview, media, both maps, calendars and RSVP with authorized test data. Verify noindex and explain its privacy limits.
+
+**Deliverables and acceptance** A reproducible HTTPS deployment serves the approved build. Maintainers can update settings and recover a failed deployment using the documentation.
+
+**Tests** Repeat a clean build, inspect Render logs and branch settings, verify an authorized deployment and run production smoke tests on phone and desktop. Record the URL, revision, results and outstanding limitations.
