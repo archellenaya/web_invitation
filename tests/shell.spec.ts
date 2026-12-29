@@ -13,7 +13,7 @@ test('loads the production shell without errors or unconfigured actions', async 
   await expect(main.getByRole('heading', { name: event.celebrant })).toBeVisible()
   await expect(main.getByText(event.title)).toBeVisible()
   await expect(main).toHaveCSS('display', 'grid')
-  await expect(page.locator('a:not([href="#invitation"]):not(.occasion a), iframe:not(.occasion iframe), audio, form')).toHaveCount(0)
+  await expect(page.locator('a:not([href="#invitation"]):not(.occasion a), iframe:not(.occasion iframe), form')).toHaveCount(0)
   expect(errors).toEqual([])
 })
 
@@ -29,7 +29,7 @@ for (const width of [320, 1280]) {
     expect(await photo.evaluate((img: HTMLImageElement) => img.currentSrc))
       .toContain('/384-aria-candyland.webp')
     expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width)
-    expect(await page.evaluate(() => Array.from(document.images)
+    expect(await page.evaluate(() => Array.from(document.querySelectorAll<HTMLImageElement>("img:not(.gallery img)"))
       .every(image => image.naturalWidth > 0))).toBe(true)
   })
 }

@@ -7,8 +7,8 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByRole('article')).toHaveCount(0)
 })
 
-test('keyboard opening plays the sequence silently and transfers focus', async ({ page }) => {
-  await expect(page.locator('audio')).toHaveCount(0)
+test('keyboard opening starts audio on activation and transfers focus', async ({ page }) => {
+  await expect(page.locator('audio')).toHaveJSProperty('paused', true)
   await page.keyboard.press('Tab')
   await page.keyboard.press('Enter')
   await expect(page.locator('.open')).toHaveAttribute('aria-disabled', 'true')
@@ -17,7 +17,7 @@ test('keyboard opening plays the sequence silently and transfers focus', async (
   expect(sequence).toEqual(expect.arrayContaining(['unwrap', 'unfold', 'rise', 'scatter']))
   await expect(page.getByRole('article')).toBeFocused()
   await expect(page.getByText(event.messages.welcome)).toBeVisible()
-  await expect(page.locator('audio')).toHaveCount(0)
+  await expect(page.locator('audio')).toHaveJSProperty('paused', false)
 })
 
 test('reduced motion enters immediately', async ({ page }) => {

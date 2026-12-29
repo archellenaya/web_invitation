@@ -1,0 +1,60 @@
+.gallery { margin: 6rem auto 0; width: min(84vw, 25rem); }
+.gallery h2 {
+  margin-bottom: 1.8rem;
+  font: bold italic clamp(1.8rem, 6vw, 2.55rem)/1.15 Georgia, serif;
+  text-shadow: 0 2px white;
+}
+.gallery button, .music-control {
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-plum);
+  background: var(--color-cream);
+  box-shadow: 0 4px 12px #69285726;
+}
+.gallery button:hover, .music-control:hover { color: #9e1a5d; }
+.gallery .photo-frame {
+  position: relative;
+  width: 100%;
+  padding: 10px;
+  border: 4px solid white;
+  border-radius: 2.5rem;
+  background: repeating-linear-gradient(45deg, var(--color-cotton) 0 14px, white 14px 22px,
+    var(--color-lavender) 22px 36px, white 36px 44px);
+  box-shadow: 0 14px 32px #69285724;
+  cursor: zoom-in;
+}
+.photo-frame svg {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  background: white;
+  padding: .55rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+}
+.gallery .portrait { border-radius: 1.6rem; background: white; touch-action: pan-y pinch-zoom; }
+.photo-nav { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 1rem; }
+.photo-nav span { font-weight: 700; font-variant-numeric: tabular-nums; }
+.gallery dialog { margin: auto; background: transparent; color: white; overflow: visible; }
+.gallery dialog::backdrop { background: #36112ef2; }
+.gallery dialog > button { margin: 0 0 .5rem auto; }
+.gallery dialog .portrait { width: min(90vw, 900px, calc((100dvh - 10rem) * .914)); }
+.gallery dialog button:focus-visible { outline-color: var(--color-lemon); }
+html:has(.gallery dialog[open]) { overflow: hidden; }
+.music-control {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: 1rem;
+  z-index: 5;
+  border: 2px solid white;
+  background: var(--color-plum);
+  color: white;
+}
+.music-control:hover { background: #922e65; color: white; }
+.music-control:disabled { cursor: default; background: #655467; }
+@media (prefers-reduced-motion: no-preference) {
+  .gallery .portrait { animation: arrive .3s ease-out; }
+}

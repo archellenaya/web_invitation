@@ -27,7 +27,7 @@ export function Envelope({ onEnter, onOpenGesture }: Props) {
       return
     }
     started.current = true
-    // Keep the future audio request in the original user activation.
+    // Keep the audio request in the original user activation.
     onOpenGesture?.()
     const stage = scene.current
     if (skip || !stage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

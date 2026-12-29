@@ -2,11 +2,11 @@
 
 Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.md) and [implementation plan](IMPLEMENTATION_PLAN.md).
 
-**Overall status** Phase 5 verified with the provisional end time and shared resort pin.
+**Overall status** Phase 6 implemented and tested locally. Confirm music rights before publication.
 
-**Current phase** Phase 5 complete. Awaiting Phase 6 approval.
+**Current phase** Phase 6 implementation complete. Phase 7 awaits approval.
 
-**Implementation progress** 50% (5 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
+**Implementation progress** 60% (6 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
 
 ## Phase completion checklist
 
@@ -15,7 +15,7 @@ Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.m
 - [x] 3. Animated envelope and website entrance
 - [x] 4. Hero section and personalized invitation message
 - [x] 5. Countdown, ceremony, reception and Google Maps
-- [ ] 6. Animated photo gallery and background music
+- [x] 6. Animated photo gallery and background music
 - [ ] 7. RSVP integration and validation
 - [ ] 8. Closing section, calendar integration and social sharing
 - [ ] 9. Responsive design, accessibility, performance optimization and testing
@@ -148,22 +148,30 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Updated `.env` (ignored), `.env.example`, `README.md`, `src/sections/EventCards.tsx`, `src/utils/schedule.ts`, `tests/schedule.test.ts`, `tests/schedule.spec.ts` and `docs/PROGRESS.md`.
 - Passed lint, type checking, Vitest (14/14), production build, Playwright Chromium (17/17), both production URL expansion checks and Git whitespace checks. The shared link and embed previously returned HTTP 200. No physical device check performed.
 
+## Phase 6 — Animated gallery and music
+
+- Added “Our Little Sweetheart” after the event cards using all five supplied responsive portraits. The framed gallery uses lazy loading, manual previous/next navigation, swipes, arrow keys and reduced-motion-aware transitions. The native lightbox supports Escape, close and focus return. Empty collections render no controls.
+- Connected the existing envelope gesture (Open or Skip) directly to the supplied MP3. Audio loops at a requested 25% volume. Playback events drive the floating button. Guests can retry blocked playback and continue using the page if the track is unavailable.
+- Created `src/sections/Gallery.tsx`, `src/components/ui/Music.tsx`, `src/styles/media.css`, `tests/gallery.test.ts` and `tests/media.spec.ts`.
+- Modified `src/App.tsx`, `src/config/event.ts`, `src/sections/Envelope.tsx`, `tests/envelope.spec.ts`, `tests/event.test.ts`, `tests/shell.spec.ts` and `docs/PROGRESS.md`. Supplied media unchanged.
+- Fixed React touch typing and duplicate navigation in the closed dialog. Final `npm run lint`, `npm run typecheck`, `npm test` (15/15), `npm run build`, `npm run test:e2e` (23/23 Chromium) and `git diff --check` passed.
+- Checked desktop and emulated phone playback, loop rollover, pause/resume, rejection, missing audio, touch navigation, keyboard controls, all five enlarged images and focus restoration. Inspected 320px gallery and dialog screenshots. Physical mobile and non-Chromium checks remain pending.
+
 ## Pending tasks, missing inputs and blockers
 
-Playback is disabled until Phase 6 connects the opening callback to the audio player. Confirm track usage rights before publication.
+Playback is enabled locally and in the build. The supplied MP3’s public usage rights are unconfirmed. Confirm permission before publishing.
 
 | Needed for | Outstanding work or decision |
 | --- | --- |
-| Phases 6 and 8 | Reuse registered portraits in the gallery and select the sharing image. |
+| Phase 8 | Select the sharing image. |
 | Phases 5 and 8 | Add the resort street address when supplied. Revisit the provisional end before creating calendar entries so the reception has a duration. |
-| Phase 6 | Connect supplied MP3 to opening gesture, floating pause/resume and browser failure handling. |
 | Phase 7 | Obtain the official form URL, confirm private Sheet access and deadline settings, and verify hosted validation, totals, duplicate protection and confirmation behavior. |
 | Phases 9 and 10 | Arrange device checks, confirm GitHub repository and production branch, configure Render and verify the production URL. |
 
 ## Suggested Git commit message
 
-`feat: use the shared resort pin and provisional 2 PM invitation end`
+`feat: add swipeable photo gallery and gesture-triggered invitation music`
 
 ## Next recommended action
 
-Wait for Phase 6 approval before implementing the gallery and background music.
+Wait for explicit approval before starting Phase 7 RSVP integration and validation.

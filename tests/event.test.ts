@@ -34,7 +34,7 @@ test('configured schedule and map fields are usable when provided', () => {
 test('leaves unconfirmed services unset', () => {
   expect(event).toMatchObject({
     rsvp: { deadline: null, googleFormsUrl: null },
-    features: { gallery: false, music: false, rsvp: false },
+    features: { gallery: true, music: true, rsvp: false },
   })
 })
 

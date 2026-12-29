@@ -80,5 +80,5 @@ export const event: EventConfig = {
     closing: 'Thank You for Being Part of My Sweetest Adventure!',
     signature: 'With love, Aria Issabelle and Family',
   },
-  features: { maps: env.VITE_MAPS_ENABLED === 'true', gallery: false, music: false, rsvp: false },
+  features: { maps: env.VITE_MAPS_ENABLED === 'true', gallery: true, music: true, rsvp: false },
 }
