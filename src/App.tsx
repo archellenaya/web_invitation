@@ -1,3 +1,6 @@
+import { Countdown } from './sections/Countdown'
+import { EventCards } from './sections/EventCards'
+import './styles/schedule.css'
 import { useState } from 'react'
 import { Envelope } from './sections/Envelope'
 import { Hero } from './sections/Hero'
@@ -17,6 +20,8 @@ export default function App() {
         }}>
           <Hero />
           <InvitationMessage />
+          <Countdown />
+          <EventCards />
         </article>
       ) : <Envelope onEnter={() => setEntered(true)} />}
     </main>

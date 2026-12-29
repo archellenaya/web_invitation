@@ -5,8 +5,11 @@ export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.ts',
   use: { baseURL, browserName: 'chromium' },
-  webServer: {
+  webServer: [{
     command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
     url: baseURL,
-  },
+  }, {
+    command: "npm run dev -- --mode fixture --host 127.0.0.1 --port 5174 --strictPort",
+    url: "http://127.0.0.1:5174",
+  }],
 })

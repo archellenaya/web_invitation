@@ -2,9 +2,9 @@
 
 Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.md) and [implementation plan](IMPLEMENTATION_PLAN.md).
 
-**Overall status** Phase 4 verified. Awaiting Phase 5 approval.
+**Overall status** Phase 5 code and fixture checks passed. Live schedule and destination verification pending.
 
-**Current phase** Phase 4 complete. Phase 5 has not started.
+**Current phase** Phase 5 remains open until confirmed event details can be verified.
 
 **Implementation progress** 40% (4 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
 
@@ -103,6 +103,21 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Reviewed portrait and landscape previews. Tested copy, photo bounds, scroll link and focus at 360 × 740, 844 × 390 and 1280 × 900, including reduced motion in landscape. Envelope, card and media regressions passed.
 - No known Phase 4 blockers. Physical devices and non-Chromium browsers remain unverified. The silhouette clip is specific to the supplied seated photo.
 
+## Phase 5 — Countdown, ceremony, reception and maps
+
+- Added Manila-based countdown with four animated units, midnight greeting, end-time thanks, clock resynchronization on resume and timer cleanup. With no start time the site displays a pending message.
+- Added separate dedication and reception cards with a pastel chapel, supplied castle and pending labels. No times or destinations were inferred. Calendar actions remain in Phase 8.
+- In `src/config/event.ts`, use local HH:mm times, `mapsUrl` for a Google Maps link and `embedUrl` for the HTTPS Google Maps embed source. Enable `features.maps` for lazy frames. Directions remain independent and can use a confirmed address.
+- Created `src/sections/Countdown.tsx`, `src/sections/EventCards.tsx`, `src/styles/schedule.css`, `src/utils/maps.ts`, `src/utils/schedule.ts`, `tests/schedule.spec.ts` and `tests/schedule.test.ts`.
+- Modified `src/App.tsx`, `src/config/event.ts`, `playwright.config.ts`, `vite.config.ts` and `docs/PROGRESS.md`.
+
+### Verification
+
+- Final `npm run lint`, `npm run typecheck`, `npm run build` and `git diff --check` passed. `npm test` passed 6/6. `npm run test:e2e` passed 16/16 in Chromium.
+- Tested production placeholders, inspected 320px layout and refined the chapel illustration. An initial test-server reload interrupted the simulated clock. Disabled hot reload only for fixture mode on port 5174. Production preview still uses port 4173.
+- Tested sample midnight, start, end, clamping, tab resume, invalid settings, lazy frames, two blocked map requests and independent links. The browser fixture used Los Angeles time. No sample event data was added to production.
+- Confirmed live event times and real destinations are unavailable. The checklist stays at four fully verified phases under the plan’s integration rule.
+
 ## Pending tasks, missing inputs and blockers
 
 Playback is disabled until Phase 6 connects the opening callback to the audio player. Confirm track usage rights before publication.
@@ -117,8 +132,8 @@ Playback is disabled until Phase 6 connects the opening callback to the audio pl
 
 ## Suggested Git commit message
 
-`feat: add Candyland welcome and personalized invitation message`
+`feat: add Manila countdown and event cards with optional Google Maps`
 
 ## Next recommended action
 
-Wait for Phase 5 approval before implementing the countdown, ceremony, reception and Google Maps.
+Confirm the schedule, venues, dress code and links, verify the live countdown and both destinations, then await approval before Phase 6.

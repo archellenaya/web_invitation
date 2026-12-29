@@ -1,0 +1,39 @@
+import type { event } from '../config/event'
+
+type Schedule = Pick<typeof event, 'date' | 'timezone' | 'startTime' | 'endTime'>
+
+export function validTime(value: string | null): value is string {
+  return !!value && /^([01]\d|2[0-3]):[0-5]\d$/.test(value)
+}
+
+export function displayTime(value: string | null) {
+  if (!validTime(value)) return null
+  const hour = Number(value.slice(0, 2))
+  return (hour % 12 || 12) + value.slice(2) + (hour < 12 ? ' AM' : ' PM')
+}
+
+export function createSchedule({ date, timezone, startTime, endTime }: Schedule) {
+  const localDate = new Date(date + 'T00:00:00Z')
+  const valid = Number.isFinite(+localDate) && localDate.toISOString().slice(0, 10) === date
+  // Resolve the offset on the event date, independently of the guest's timezone.
+  // Manila has a constant offset throughout the event day.
+  const clock = new Intl.DateTimeFormat('en-GB', {
+    timeZone: timezone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  })
+  const noon = new Date(date + 'T12:00:00Z')
+  const offset = valid ? Date.parse(date + 'T' + clock.format(noon) + ':00Z') - +noon : 0
+  const midnight = +localDate - offset
+  const instant = (time: string | null) => valid && validTime(time)
+    ? Date.parse(date + 'T' + time + ':00Z') - offset : null
+  const start = instant(startTime)
+  const end = instant(endTime)
+  return {
+    dateLabel: valid ? localDate.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }) : null,
+    at(now: number) {
+      const ended = end !== null && (start === null || end > start) && now >= end
+      const today = valid && now >= midnight && now < midnight + 86400000
+      const seconds = start === null ? null : Math.max(0, Math.ceil((start - now) / 1000))
+      return { ended, today, seconds }
+    },
+  }
+}

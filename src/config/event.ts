@@ -5,6 +5,7 @@ interface LocationDetails {
   name: string | null
   address: string | null
   mapsUrl: string | null
+  embedUrl?: string | null
 }
 
 interface EventConfig {
@@ -25,6 +26,7 @@ interface EventConfig {
     welcome: string
     invitation: string[]
     eventDay: string
+    afterEvent: string
     closing: string
     signature: string
   }
@@ -39,8 +41,8 @@ export const event: EventConfig = {
   timezone: 'Asia/Manila',
   startTime: null,
   endTime: null,
-  ceremony: { time: null, name: null, address: null, mapsUrl: null },
-  reception: { time: null, name: null, address: null, mapsUrl: null, dressCode: null },
+  ceremony: { time: null, name: null, address: null, mapsUrl: null, embedUrl: null },
+  reception: { time: null, name: null, address: null, mapsUrl: null, embedUrl: null, dressCode: null },
   rsvp: { deadline: null, googleFormsUrl: null },
   musicPath: '/audio/background-music.mp3',
   music: { startOn: 'open-invitation', loop: true, volume: 0.25, controls: true },
@@ -54,6 +56,7 @@ export const event: EventConfig = {
       'Your presence will make this special day even sweeter!',
     ],
     eventDay: "Today is Aria's Special Day!",
+    afterEvent: "Thank you for celebrating with Aria!",
     closing: 'Thank You for Being Part of My Sweetest Adventure!',
     signature: 'With love, Aria Issabelle and Family',
   },
