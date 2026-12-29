@@ -2,11 +2,11 @@
 
 Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.md) and [implementation plan](IMPLEMENTATION_PLAN.md).
 
-**Overall status** Phase 7 invitation-side checks passed. Live RSVP verification pending.
+**Overall status** Phase 7 verified through local tests, one live decline and organizer checks.
 
 **Current phase** Phase 7 remains open pending hosted response and privacy verification.
 
-**Implementation progress** 60% (6 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
+**Implementation progress** 70% (7 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
 
 ## Phase completion checklist
 
@@ -16,7 +16,7 @@ Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.m
 - [x] 4. Hero section and personalized invitation message
 - [x] 5. Countdown, ceremony, reception and Google Maps
 - [x] 6. Animated photo gallery and background music
-- [ ] 7. RSVP integration and validation
+- [x] 7. RSVP integration and validation
 - [ ] 8. Closing section, calendar integration and social sharing
 - [ ] 9. Responsive design, accessibility, performance optimization and testing
 - [ ] 10. Render deployment and final documentation
@@ -196,6 +196,13 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Passed `npm run lint`, `npm run typecheck`, `npm test` (21/21), `npm run build`, `npm run test:e2e` (28/28 Chromium) and `git diff --check`. Production browser tests intercepted navigation and checked both zero-count cases, mixed and maximum counts, declines, larger parties and the deadline.
 - Only responder access was available. Skipped field storage, hosted totals and validation, confirmation, duplicate handling, direct cutoff and response Sheet permissions remain unverified. No changes to hosted settings or Phase 8.
 
+### Phase 7 — Final RSVP verification
+
+- Added `scripts/check-rsvp.ts` and the read-only `npm run check:rsvp` command. Verified hosted field IDs, required flags, attendance routing, count choices and four synthetic prefills. Updated decline guidance for Next and Submit and clarified confirmation and repeat submission advice.
+- Submitted exactly one authorized live decline labeled “TEST RSVP — PLEASE IGNORE — 0 guests”. Google displayed “Naitala ang iyong tugon.” Exclude this record from reporting. No live Yes or duplicate submission was made.
+- The organizer reported verifying private Sheet permissions, duplicate handling, stored guest totals and the direct-form cutoff. No private records were accessed. Google offers another response. The invitation prevents accidental repeat openings and rejects Yes with zero guests, but cannot enforce these checks on edited or direct hosted responses. Continue reconciling private replies and checking totals.
+- Modified `package.json`, `tsconfig.json`, `src/sections/RSVP.tsx`, `tests/rsvp.spec.ts`, `docs/RSVP.md` and `docs/PROGRESS.md`. Passed `npm run check:rsvp`, `npm run lint`, `npm run typecheck`, `npm test` (21/21), `npm run build`, `npm run test:e2e` (28/28 Chromium) and `git diff --check`.
+
 ## Pending tasks, missing inputs and blockers
 
 Playback is enabled locally and in the build. The supplied MP3’s public usage rights are unconfirmed. Confirm permission before publishing.
@@ -204,13 +211,13 @@ Playback is enabled locally and in the build. The supplied MP3’s public usage 
 | --- | --- |
 | Phase 8 | Select the sharing image. |
 | Phases 5 and 8 | Add the resort street address when supplied. Revisit the provisional end before creating calendar entries so the reception has a duration. |
-| Phase 7 | Verify hosted validation, private Sheet access, cutoff, stored counts for declines, totals, duplicates and confirmation. |
+| RSVP reporting | Exclude the test decline and reconcile direct replies and repeat records. |
 | Phases 9 and 10 | Arrange device checks, confirm GitHub repository and production branch, configure Render and verify the production URL. |
 
 ## Suggested Git commit message
 
-`fix: align RSVP counts and decline routing with the updated Google Form`
+`test: verify hosted RSVP routing and clarify submission guidance`
 
 ## Next recommended action
 
-Follow the organizer steps in RSVP.md and verify the hosted form before requesting Phase 8 approval.
+Wait for Phase 8 approval and confirm the calendar timing and preview image before implementation.

@@ -12,7 +12,8 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "check:rsvp": "node scripts/check-rsvp.ts"
   },
   "dependencies": {
     "framer-motion": "^12",

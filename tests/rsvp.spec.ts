@@ -35,6 +35,7 @@ test('production RSVP respects the configured form, options and Manila cutoff', 
   await panel.getByLabel('No', { exact: true }).check()
   await expect(panel.getByText('Total guests: 0')).toBeVisible()
   await expect(panel.getByRole('spinbutton')).toHaveCount(0)
+  await expect(panel).toContainText('confirm No and choose Next')
   await next.click()
   await expect(page.locator('body')).toHaveAttribute('data-handoff',
     event.rsvp.googleFormsUrl + '?usp=pp_url&entry.685461291=No&entry.962249730=0&entry.458407444=0')

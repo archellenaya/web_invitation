@@ -91,11 +91,11 @@ export function RSVP() {
             {error && <p role="alert">{error}</p>}
             <DirectReply counts={direct ? counts : null} deadline={end} onExpire={() => setClosed(true)} />
             {!direct && (opened ? <>
-              <p role="status">Check Google Forms for confirmation. If the form didn’t open, allow pop-ups and try again.</p>
+              <p role="status">Check Google Forms for confirmation. If your response was recorded, thank you! Please submit only once. If the form didn’t open, allow pop-ups and try again.</p>
               <button onClick={() => { locked.current = false; setOpened(false) }}>Review answers</button>
             </> : <>
               <p>{answer === 'No'
-                ? 'Enter your full name in Google Forms and confirm No. Skip guest details and choose Submit to finish.'
+                ? 'Enter your full name in Google Forms, confirm No and choose Next. This skips guest details. Choose Submit on the final page.'
                 : 'Enter your full name in Google Forms, then check your guest counts and add an optional message for Aria. Choose Submit there to finish.'}</p>
               <button onClick={proceed}>Continue to Google Forms ↗</button>
             </>)}

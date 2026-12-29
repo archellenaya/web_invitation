@@ -2,11 +2,15 @@
 
 ## Current published form
 
-The published form requires a full name and a Yes or No answer. Yes leads to Guest Details with required adult and child dropdowns from 0 to 3 and an optional message. No skips Guest Details, including the message. Read-only prefill checks returned Yes with 2 adults and 0 children, and No with both counts zero. No responses were submitted. Verify whether skipped counts appear blank in the response Sheet and treat declines as zero in reporting.
+The published form requires a full name and a Yes or No answer. Yes leads to Guest Details with required adult and child dropdowns from 0 to 3 and an optional message. No skips Guest Details, including the message. Read-only prefill checks returned Yes with 2 adults and 0 children, and No with both counts zero. One authorized live decline labeled “TEST RSVP — PLEASE IGNORE — 0 guests” reached the recorded-response confirmation. Exclude it from RSVP reporting. Treat skipped counts for declines as zero.
 
 The invitation uses `VITE_RSVP_COUNT_OPTIONS=0,1,2,3`. Yes still requires a positive combined total. Parties exceeding three adults or three children can copy a private reply and send it to the family themselves. Organizers must reconcile private replies separately. If the hosted options change, update the setting and recheck the entry IDs.
 
-The configured `2027-01-10` deadline includes the full Manila day. The site closes at midnight on January 11. Confirm the same cutoff on Google Forms, including direct links.
+The configured `2027-01-10` deadline includes the full Manila day. The site closes at midnight on January 11. The organizer confirmed the direct-form cutoff, private Sheet permissions, guest totals and duplicate handling. Google offered another response after submission. Do not assume one response per person.
+
+## Repeatable read-only check
+
+Run `npm run check:rsvp` with Node 24, network access, Chromium installed for Playwright and the production RSVP environment settings. It reads the public form without submitting. Before the deadline it checks question order, required fields, routing, dropdown choices and four synthetic prefills. After the deadline it looks for the English closed-form notice. Changes in Google’s page format or language may require manual inspection. The script cannot inspect the private Sheet or verify a save.
 
 ## Organizer setup and optional changes
 
