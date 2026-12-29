@@ -181,6 +181,13 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Passed `npm run lint`, `npm run typecheck`, `npm test` (21/21), `npm run build`, `npm run test:e2e` (27/27 Chromium) and `git diff --check`. Tested blank names, declines, an adults-only party of four, simulated clipboard success and denial, 320px layout and deadline enforcement.
 - Phase 7 stays open. Only public responder access was available. Hosted edits, actual submission confirmation, direct cutoff, duplicate prevention and private Sheet access remain unverified. Organizers must account for private replies separately.
 
+### Phase 7 — Draft retention and retry
+
+- Rechecked the published form without submitting. Required counts still exclude zero and values above three. Maybe remains available. No hosted settings changed.
+- Preserved private reply names and notes in memory during count and attendance edits. Copy feedback follows the current draft. A browser exception when opening Google Forms now releases the duplicate-opening lock and shows a retry message.
+- Modified `src/components/rsvp/DirectReply.tsx`, `src/sections/RSVP.tsx`, `tests/rsvp.spec.ts` and `docs/PROGRESS.md`.
+- Final `npm run lint`, `npm run typecheck`, `npm test` (21/21), `npm run build`, `npm run test:e2e` (28/28 Chromium) and `git diff --check` passed. Corrected a test selector that also matched the draft preview. Live response storage, privacy, duplicates and cutoff remain unverified.
+
 ## Pending tasks, missing inputs and blockers
 
 Playback is enabled locally and in the build. The supplied MP3’s public usage rights are unconfirmed. Confirm permission before publishing.
@@ -194,7 +201,7 @@ Playback is enabled locally and in the build. The supplied MP3’s public usage 
 
 ## Suggested Git commit message
 
-`feat: offer private RSVP drafts for unsupported Google Forms guest counts`
+`fix: preserve RSVP drafts and allow retry after form launch errors`
 
 ## Next recommended action
 

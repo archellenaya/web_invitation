@@ -50,7 +50,13 @@ export function RSVP() {
     if (direct) return
     if (!navigator.onLine) return setError('You appear to be offline. Reconnect and try again.')
     locked.current = true
-    window.open(formLink(base, entries, answer, counts), '_blank', 'noopener,noreferrer')
+    try {
+      window.open(formLink(base, entries, answer, counts), '_blank', 'noopener,noreferrer')
+    } catch {
+      locked.current = false
+      setError('Could not open Google Forms. Allow pop-ups and try again.')
+      return
+    }
     setError('')
     setOpened(true)
   }
@@ -83,16 +89,14 @@ export function RSVP() {
             </fieldset>
             {answer && <p aria-live="polite">Total guests: <strong>{counts?.total ?? (adults === '0' && children === '0' ? 0 : '—')}</strong></p>}
             {error && <p role="alert">{error}</p>}
-            {direct ? (
-              <DirectReply key={counts.adults + '-' + counts.children} counts={counts}
-                deadline={end} onExpire={() => setClosed(true)} />
-            ) : opened ? <>
+            <DirectReply counts={direct ? counts : null} deadline={end} onExpire={() => setClosed(true)} />
+            {!direct && (opened ? <>
               <p role="status">Check Google Forms for confirmation. If the form didn’t open, allow pop-ups and try again.</p>
               <button onClick={() => { locked.current = false; setOpened(false) }}>Review answers</button>
             </> : <>
               <p>In Google Forms, check your guest counts, enter your family name and add an optional message for Aria. Choose Submit there to finish.</p>
               <button onClick={proceed}>Continue to Google Forms ↗</button>
-            </>}
+            </>)}
           </>
         )}
     </section>

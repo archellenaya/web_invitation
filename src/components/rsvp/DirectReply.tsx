@@ -3,7 +3,7 @@ import { event } from '../../config/event'
 import type { guestCounts } from '../../utils/rsvp'
 
 interface Props {
-  counts: NonNullable<ReturnType<typeof guestCounts>>
+  counts: ReturnType<typeof guestCounts>
   deadline: number
   onExpire: () => void
 }
@@ -11,8 +11,10 @@ interface Props {
 export function DirectReply({ counts, deadline, onExpire }: Props) {
   const [name, setName] = useState('')
   const [note, setNote] = useState('')
-  const [status, setStatus] = useState('')
+  const [result, setResult] = useState<{ reply: string; message: string } | null>(null)
   const preview = useRef<HTMLTextAreaElement>(null)
+  // Keep the draft in memory while a guest edits counts or switches attendance.
+  if (!counts) return null
   const reply = [
     'RSVP for ' + event.celebrant + ' — ' + name.trim(),
     counts.total ? 'Yes, we can attend!' : 'Sorry, we can’t attend.',
@@ -24,16 +26,16 @@ export function DirectReply({ counts, deadline, onExpire }: Props) {
     if (Date.now() >= deadline) return onExpire()
     try {
       await navigator.clipboard.writeText(reply)
-      setStatus('Copied. Paste and send it in your private chat with the family.')
+      setResult({ reply, message: 'Copied. Paste and send it in your private chat with the family.' })
     } catch {
       preview.current?.focus()
       preview.current?.select()
-      setStatus('Copy the selected text manually and send it privately to the family.')
+      setResult({ reply, message: 'Copy the selected text manually and send it privately to the family.' })
     }
   }
 
   return (
-    <div className="direct-reply" onChange={() => setStatus('')}>
+    <div className="direct-reply">
       <p>Google Forms can’t record this guest count. Copy your reply and send it privately to the family. Nothing is sent automatically.</p>
       <label>Guest or family name
         <input required maxLength={100} value={name} onChange={e => setName(e.target.value)} />
@@ -45,7 +47,7 @@ export function DirectReply({ counts, deadline, onExpire }: Props) {
         <textarea ref={preview} readOnly rows={5} value={reply} />
       </label>}
       <button disabled={!name.trim()} onClick={copy}>Copy RSVP</button>
-      <p role="status">{status}</p>
+      <p role="status">{result?.reply === reply ? result.message : ''}</p>
     </div>
   )
 }

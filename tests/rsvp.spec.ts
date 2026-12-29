@@ -24,8 +24,8 @@ test('production RSVP respects the configured form, options and Manila cutoff', 
     await expect(page.locator('body')).not.toHaveAttribute('data-handoff')
   }
   await panel.getByLabel('Yes', { exact: true }).check()
-  await panel.getByLabel('Adults').fill('2')
-  await panel.getByLabel('Children').fill('1')
+  await panel.getByRole('spinbutton', { name: 'Adults' }).fill('2')
+  await panel.getByRole('spinbutton', { name: 'Children' }).fill('1')
   await panel.locator('button').click()
   await expect(page.locator('body')).toHaveAttribute('data-handoff',
     event.rsvp.googleFormsUrl + '?usp=pp_url&entry.685461291=Yes&entry.962249730=2&entry.458407444=1')
@@ -79,6 +79,24 @@ test.describe('isolated RSVP fixture', () => {
     expect(await page.evaluate(() => document.body.scrollWidth)).toBe(320)
   })
 
+  test('a browser exception unlocks the next attempt without losing answers', async ({ page }) => {
+    await page.evaluate(() => {
+      const retry = window.open
+      window.open = () => {
+        window.open = retry
+        throw new DOMException('Cannot open a new tab', 'SecurityError')
+      }
+    })
+    await page.getByLabel('No', { exact: true }).check()
+    const next = page.getByRole('button', { name: /Continue to Google Forms/ })
+    await next.click()
+    await expect(page.getByRole('alert')).toContainText('Could not open')
+    await expect(page.locator('body')).not.toHaveAttribute('data-opens')
+    await next.click()
+    await expect(page.locator('body')).toHaveAttribute('data-opens', '1')
+    await expect(page.getByRole('alert')).toHaveCount(0)
+  })
+
   test('offline handoff is retryable and closes at the Manila deadline', async ({ page }) => {
     await page.getByLabel('No', { exact: true }).check()
     await page.evaluate(() => Object.defineProperty(navigator, 'onLine', { value: false }))
@@ -119,7 +137,17 @@ test('unsupported parties can prepare a private reply without submitting', async
   await expect(panel.getByRole('status')).toContainText('Paste and send')
   await expect(page.locator('body')).toHaveAttribute('data-copy', /Test family.*can’t attend.*Total: 0.*Happy birthday!/s)
   await panel.getByLabel('Yes', { exact: true }).check()
-  await panel.getByLabel('Adults').fill('4')
+  await panel.getByRole('spinbutton', { name: 'Adults' }).fill('4')
+  await expect(name).toHaveValue('Test family')
+  await expect(panel.getByRole('status')).toBeEmpty()
+  await panel.getByRole('spinbutton', { name: 'Adults' }).fill('')
+  await panel.getByRole('spinbutton', { name: 'Adults' }).fill('2')
+  await panel.getByRole('spinbutton', { name: 'Children' }).fill('1')
+  await expect(panel.getByText(/Continue to Google Forms/)).toBeVisible()
+  await panel.getByRole('spinbutton', { name: 'Adults' }).fill('4')
+  await panel.getByRole('spinbutton', { name: 'Children' }).fill('0')
+  await expect(name).toHaveValue('Test family')
+  await expect(panel.getByLabel('Message for Aria (optional)')).toHaveValue('Happy birthday!')
   await name.fill('Another family')
   await copy.click()
   await expect(panel.getByRole('status')).toContainText('manually')
