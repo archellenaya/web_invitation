@@ -2,6 +2,7 @@ import { calendarSettings } from '../utils/schedule'
 import { portraits } from './assets'
 
 interface LocationDetails {
+  endTime?: string | null
   time: string | null
   name: string | null
   address: string | null
@@ -47,6 +48,7 @@ export const event: EventConfig = {
   startTime: setting(env.VITE_EVENT_START_TIME),
   endTime: setting(env.VITE_EVENT_END_TIME),
   ceremony: {
+    endTime: setting(env.VITE_CEREMONY_END_TIME),
     time: setting(env.VITE_CEREMONY_TIME),
     name: setting(env.VITE_CHURCH_NAME),
     address: setting(env.VITE_CHURCH_ADDRESS),
@@ -55,6 +57,7 @@ export const event: EventConfig = {
     embedUrl: setting(env.VITE_CEREMONY_EMBED_URL),
   },
   reception: {
+    endTime: setting(env.VITE_RECEPTION_END_TIME),
     time: setting(env.VITE_RECEPTION_TIME),
     name: setting(env.VITE_RECEPTION_VENUE),
     address: setting(env.VITE_RECEPTION_ADDRESS),

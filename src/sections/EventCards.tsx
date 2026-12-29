@@ -1,4 +1,6 @@
-import { Navigation } from 'lucide-react'
+import { useState } from 'react'
+import { calendarFile } from '../utils/calendar'
+import { CalendarPlus, Navigation } from 'lucide-react'
 import { Candy } from '../components/decorations/Candy'
 import { event } from '../config/event'
 import { mapLinks } from '../utils/maps'
@@ -9,6 +11,8 @@ const date = createSchedule(event).dateLabel
 function EventCard({ ceremony }: { ceremony: boolean }) {
   const place = ceremony ? event.ceremony : event.reception
   const title = ceremony ? 'Dedication Ceremony' : 'First Birthday Celebration'
+  const kind = ceremony ? 'ceremony' : 'reception'
+  const [calendar] = useState(() => calendarFile(event, kind, Date.now()))
   const { embed, directions } = mapLinks(place, event.features.maps)
   const fields = [
     ['Date', date],
@@ -31,6 +35,10 @@ function EventCard({ ceremony }: { ceremony: boolean }) {
         referrerPolicy="no-referrer" allowFullScreen />}
       {directions && <a href={directions} target="_blank" rel="noopener noreferrer">
         <Navigation size={18} aria-hidden="true" /> Get Directions
+      </a>}
+      {calendar && <a className="calendar" download={'aria-' + kind + '.ics'}
+        href={'data:text/calendar;charset=utf-8,' + encodeURIComponent(calendar)}>
+        <CalendarPlus size={18} aria-hidden="true" /> Add to Calendar
       </a>}
     </section>
   )

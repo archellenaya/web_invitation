@@ -21,8 +21,8 @@ test('production shows only confirmed information', async ({ page }) => {
       'January 23, 2027', ...fields.map(value => value?.trim() || 'To be announced'),
     ])
     const { directions, embed } = mapLinks(place, event.features.maps)
-    if (directions) await expect(card.getByRole('link')).toHaveAttribute('href', directions)
-    else await expect(card.locator('a')).toHaveCount(0)
+    if (directions) await expect(card.getByRole('link', { name: 'Get Directions' })).toHaveAttribute('href', directions)
+    else await expect(card.getByRole('link', { name: 'Get Directions' })).toHaveCount(0)
     if (embed) await expect(card.locator('iframe')).toHaveAttribute('src', embed)
     else await expect(card.locator('iframe')).toHaveCount(0)
   }

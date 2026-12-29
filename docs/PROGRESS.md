@@ -2,11 +2,11 @@
 
 Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.md) and [implementation plan](IMPLEMENTATION_PLAN.md).
 
-**Overall status** Phase 7 verified through local tests, one live decline and organizer checks.
+**Overall status** Phase 8 verified locally. Live social previews await deployment.
 
-**Current phase** Phase 7 remains open pending hosted response and privacy verification.
+**Current phase** Phase 8 complete. Phase 9 awaits approval.
 
-**Implementation progress** 70% (7 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
+**Implementation progress** 80% (8 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
 
 ## Phase completion checklist
 
@@ -17,7 +17,7 @@ Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.m
 - [x] 5. Countdown, ceremony, reception and Google Maps
 - [x] 6. Animated photo gallery and background music
 - [x] 7. RSVP integration and validation
-- [ ] 8. Closing section, calendar integration and social sharing
+- [x] 8. Closing section, calendar integration and social sharing
 - [ ] 9. Responsive design, accessibility, performance optimization and testing
 - [ ] 10. Render deployment and final documentation
 
@@ -203,21 +203,30 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - The organizer reported verifying private Sheet permissions, duplicate handling, stored guest totals and the direct-form cutoff. No private records were accessed. Google offers another response. The invitation prevents accidental repeat openings and rejects Yes with zero guests, but cannot enforce these checks on edited or direct hosted responses. Continue reconciling private replies and checking totals.
 - Modified `package.json`, `tsconfig.json`, `src/sections/RSVP.tsx`, `tests/rsvp.spec.ts`, `docs/RSVP.md` and `docs/PROGRESS.md`. Passed `npm run check:rsvp`, `npm run lint`, `npm run typecheck`, `npm test` (21/21), `npm run build`, `npm run test:e2e` (28/28 Chromium) and `git diff --check`.
 
+## Phase 8 — Closing, calendars and sharing
+
+- Added the exact closing text, supplied pink-hat portrait, animated candy hearts and sparkles, reduced-motion support and keyboard-accessible Back to Top. Sharing uses the native share sheet, clipboard or a selectable link. Cancellation leaves the clipboard untouched.
+- Both events start January 23, 2027 at 10 AM Manila time at Jericho’s Grandalay Resort. Removed the provisional 2 PM cutoff and reception time per organizer clarification. Separate downloads use distinct IDs and omit unknown durations. Missing names or starts and invalid end times suppress downloads.
+- Added static Open Graph metadata for https://aria-web-invitation.onrender.com/ with the approved Candyland photo, event date and candy favicon. Retained noindex and documented public access.
+- Created `public/candy.svg`, `src/sections/Closing.tsx`, `src/styles/closing.css`, `src/utils/calendar.ts`, `tests/calendar.test.ts` and `tests/closing.spec.ts`.
+- Modified `.env` (ignored), `.env.example`, `README.md`, `docs/PROGRESS.md`, `index.html`, `package.json`, `package-lock.json`, `vite.config.ts`, `src/App.tsx`, `src/config/event.ts`, `src/sections/EventCards.tsx`, `src/styles/schedule.css`, `src/utils/schedule.ts`, `tests/schedule.spec.ts` and `tests/shell.spec.ts`.
+- Passed `npm run lint`, `npm run typecheck`, `npm test` (24/24), `npm run build`, `npm run test:e2e` (34/34 Chromium) and `git diff --check`. Imported both downloads with test-only ical.js. Verified 02:00 UTC, venue, start-only reminders, static tags without JavaScript, mocked sharing outcomes and keyboard return. Inspected the 320px layout.
+- Physical calendar apps, native device share sheets and live preview crawlers remain untested. No deployment performed.
+
 ## Pending tasks, missing inputs and blockers
 
 Playback is enabled locally and in the build. The supplied MP3’s public usage rights are unconfirmed. Confirm permission before publishing.
 
 | Needed for | Outstanding work or decision |
 | --- | --- |
-| Phase 8 | Select the sharing image. |
-| Phases 5 and 8 | Add the resort street address when supplied. Revisit the provisional end before creating calendar entries so the reception has a duration. |
+| Event details | Street address remains pending. Start-only calendar entries were requested. |
 | RSVP reporting | Exclude the test decline and reconcile direct replies and repeat records. |
 | Phases 9 and 10 | Arrange device checks, confirm GitHub repository and production branch, configure Render and verify the production URL. |
 
 ## Suggested Git commit message
 
-`test: verify hosted RSVP routing and clarify submission guidance`
+`feat: add invitation closing, calendar downloads and social sharing`
 
 ## Next recommended action
 
-Wait for Phase 8 approval and confirm the calendar timing and preview image before implementation.
+Await approval for Phase 9 responsive design, accessibility, performance optimization and testing.

@@ -33,3 +33,9 @@ npm run test:e2e
 ```
 
 ESLint checks code and React hooks. TypeScript checks source, tests and TS configuration files. Vitest runs the configuration tests. The build repeats type checking and emits the static site in `dist/`. Playwright starts a preview on port 4173 against that build. Rebuild after changes and leave ports 4173 and 5174 (isolated schedule fixture) free for the suite. Use `npm run preview` for manual inspection.
+
+## Calendar and sharing
+
+Both calendar downloads use the configured Manila starts. Leave `VITE_CEREMONY_END_TIME` and `VITE_RECEPTION_END_TIME` blank for start-only reminders. A supplied end must be later on the same day. The separate `VITE_EVENT_END_TIME` controls when the countdown switches to the thank-you message.
+
+Set `VITE_SITE_URL` to the public HTTPS URL and `VITE_PREVIEW_IMAGE` to a registered portrait path before building. The build host needs these settings too, since Git ignores local `.env`. With no site URL, sharing uses the current page without its query or fragment and the preview image path is relative to the site root. Anyone with the link can view it, including preview crawlers. Noindex does not provide access control.

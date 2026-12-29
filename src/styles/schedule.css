@@ -51,3 +51,11 @@
   margin-top: 1rem; border-radius: 2rem; padding: .75rem 1.25rem;
   background: var(--color-plum); color: white;
 }
+.occasion a.calendar {
+  display: flex;
+  width: fit-content;
+  margin-inline: auto;
+  background: var(--color-cotton);
+  color: var(--color-plum);
+  font-weight: 600;
+}

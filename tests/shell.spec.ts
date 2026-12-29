@@ -29,7 +29,7 @@ for (const width of [320, 1280]) {
     expect(await photo.evaluate((img: HTMLImageElement) => img.currentSrc))
       .toContain('/384-aria-candyland.webp')
     expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width)
-    expect(await page.evaluate(() => Array.from(document.querySelectorAll<HTMLImageElement>("img:not(.gallery img)"))
+    expect(await page.evaluate(() => Array.from(document.querySelectorAll<HTMLImageElement>("img:not(.gallery img):not(.closing img)"))
       .every(image => image.naturalWidth > 0))).toBe(true)
   })
 }

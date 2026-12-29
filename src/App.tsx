@@ -1,3 +1,4 @@
+import { Closing } from './sections/Closing'
 import { RSVP } from './sections/RSVP'
 import { Gallery } from './sections/Gallery'
 import { Music, type MusicHandle } from './components/ui/Music'
@@ -30,6 +31,7 @@ export default function App() {
           <EventCards />
           {event.features.gallery && <Gallery paths={event.galleryPaths} />}
           {event.features.rsvp && <RSVP />}
+          <Closing />
         </article>
       ) : <Envelope onOpenGesture={() => music.current?.start()} onEnter={() => setEntered(true)} />}
       {event.features.music && event.musicPath && <Music ref={music} />}

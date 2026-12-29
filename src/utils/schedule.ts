@@ -50,6 +50,7 @@ export function createSchedule({ date, timezone, startTime, endTime, ceremony, r
   const validEnd = end !== null && (start === null || start < end) &&
     starts.every(time => time === null || time <= end)
   return {
+    instant,
     dateLabel: valid ? localDate.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }) : null,
     at(now: number) {
       const ended = validEnd && now >= end
