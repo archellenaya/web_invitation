@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cotton: #ffb6d9;
+  --color-bubblegum: #ff69b4;
+  --color-lavender: #cdb4ff;
+  --color-sky-pastel: #bde0fe;
+  --color-lemon: #fff1a8;
+  --color-mint: #b8f2d0;
+  --color-cream: #fff9f5;
+  --color-plum: #692857;
+}
+
+.storybook {
+  min-height: 100svh;
+  padding: 5rem 0;
+  overflow: clip;
+  color: var(--color-plum);
+  font-family: ui-rounded, "Trebuchet MS", sans-serif;
+  background:
+    radial-gradient(circle, white 1.6px, transparent 2px) 0 0 / 32px 32px,
+    repeating-linear-gradient(105deg, #ffffff30 0 24px, transparent 24px 48px),
+    linear-gradient(160deg, var(--color-sky-pastel), #efddff 45%, var(--color-cotton));
+}
+
+.keepsake {
+  position: relative;
+  width: min(86vw, 33rem);
+  padding: 3rem 0 4rem;
+  border: 6px solid white;
+  border-radius: 48% 48% 3rem 3rem / 32% 32% 3rem 3rem;
+  background: linear-gradient(white, var(--color-cream));
+  box-shadow: 0 0 0 4px var(--color-cotton), 0 20px 56px #863c8533;
+}
+
+.keepsake::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 2px dashed var(--color-cotton);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.frame {
+  width: min(53vw, 280px);
+  margin: auto;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 6px white, 0 0 0 10px var(--color-lavender);
+}
+
+.portrait { width: 100%; height: auto; object-fit: contain; }
+.frame .portrait { border-radius: inherit; }
+
+.keepsake h1 {
+  margin: 1.6rem auto 1rem;
+  font: bold italic clamp(2rem, 9vw, 3.65rem)/1.12 Georgia, serif;
+  letter-spacing: -.045em;
+}
+
+.ribbon {
+  display: inline-block;
+  background: var(--color-cotton);
+  padding: .65rem 2em;
+  font-size: clamp(.82rem, 3.7vw, 1.2rem);
+  font-weight: 700;
+  clip-path: polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);
+}
+
+.keepsake time { display: block; margin-top: 1rem; font-weight: 600; }
+.candy { position: absolute; pointer-events: none; height: auto; }
+.rainbow { width: 38%; top: 0; left: 31%; transform: translateY(-56%); }
+.candy-cane { width: 28%; left: -9%; top: 20%; transform: rotate(-32deg); }
+.lollipop { width: 29%; right: -9%; top: 19%; transform: rotate(21deg); }
+.candy-castle { width: 26%; left: -6%; bottom: -6%; }
+.cupcake { width: 21%; right: -5%; bottom: -5%; transform: rotate(12deg); }
+
+:focus-visible { outline: 3px solid var(--color-plum); outline-offset: 4px; }
+:where(button, a) { min-width: 48px; min-height: 48px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
