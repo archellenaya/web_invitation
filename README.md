@@ -15,9 +15,9 @@ Open the local URL Vite prints. Edit public event settings in `src/config/event.
 
 ## Schedule and venues
 
-Vite reads the optional local `.env` through `src/config/event.ts`. For a fresh checkout copy `.env.example` to `.env` if needed. Leave unconfirmed fields blank. Enter local Manila times as HH:mm. Restart Vite after edits and rebuild before testing or deploying. The ignored file stays local, so set public values separately on the build host.
+Vite reads the optional local `.env` through `src/config/event.ts`. For a fresh checkout copy `.env.example` to `.env` if needed. Leave unconfirmed fields blank. Enter local Manila times as HH:mm. The event end must be later than the event start and no earlier than either gathering, or the thank-you message stays hidden. Restart Vite after edits and rebuild before testing or deploying. The ignored file stays local, so set public values separately on the build host.
 
-The unprefixed `SAVED_MAPS_URL` and `SAVED_EMBED_URL` hold an unassigned pin. Once a destination is confirmed, use its direct URLs or reference the saved values with `${SAVED_MAPS_URL}` and `${SAVED_EMBED_URL}` in that card’s respective URL fields. Set `VITE_MAPS_ENABLED=true` to display configured embeds. Directions use each card’s Maps link or address independently. Use only public information in `VITE_` settings.
+The unprefixed `SAVED_MAPS_URL` and `SAVED_EMBED_URL` hold the shared resort pin. Once a destination is confirmed, use its direct URLs or reference the saved values with `${SAVED_MAPS_URL}` and `${SAVED_EMBED_URL}` in that card’s respective URL fields. Keep `VITE_CEREMONY_LOCATION_ENABLED=false` or `VITE_RECEPTION_LOCATION_ENABLED=false` until the corresponding destination is verified. Set the respective flag to true to allow directions. Set `VITE_MAPS_ENABLED=true` to display configured embeds. Directions use each card’s Maps link or address independently. Use only public information in `VITE_` settings.
 
 ## Verification
 

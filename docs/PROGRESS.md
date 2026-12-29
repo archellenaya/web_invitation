@@ -2,11 +2,11 @@
 
 Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.md) and [implementation plan](IMPLEMENTATION_PLAN.md).
 
-**Overall status** Phase 5 code and fixture checks passed. Live schedule and destination verification pending.
+**Overall status** Phase 5 verified with the provisional end time and shared resort pin.
 
-**Current phase** Phase 5 remains open until confirmed event details can be verified.
+**Current phase** Phase 5 complete. Awaiting Phase 6 approval.
 
-**Implementation progress** 40% (4 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
+**Implementation progress** 50% (5 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
 
 ## Phase completion checklist
 
@@ -14,7 +14,7 @@ Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.m
 - [x] 2. Candyland design system and image asset preparation
 - [x] 3. Animated envelope and website entrance
 - [x] 4. Hero section and personalized invitation message
-- [ ] 5. Countdown, ceremony, reception and Google Maps
+- [x] 5. Countdown, ceremony, reception and Google Maps
 - [ ] 6. Animated photo gallery and background music
 - [ ] 7. RSVP integration and validation
 - [ ] 8. Closing section, calendar integration and social sharing
@@ -133,6 +133,21 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Added regression coverage in `tests/schedule.test.ts` and updated `docs/PROGRESS.md`.
 - Passed `npm run lint`, `npm run typecheck`, `npm test` (10/10), `npm run build`, `npm run test:e2e` (16/16 Chromium) and `git diff --check`. Real countdown and destination checks remain pending. Phase 6 has not started.
 
+### Phase 5 — Current configuration review
+
+- Found a 10 AM start and ceremony, 1 PM end and 2 PM reception in Manila. The end precedes the reception. Preserved the entries and prevented an end at or before either gathering from triggering early thanks.
+- Followed both configured links. The ceremony link redirected to “Infront of Jericho’s Grandalay Resort” instead of the listed parish. The reception URL returned HTTP 404 and its embed specified latitude 123.456789. The site now rejects out-of-range coordinate pins.
+- Added separate location switches, set to false in local `.env` and `.env.example`. Both cards retain the supplied text. Directions, address fallback links and embeds stay hidden for disabled locations. Verify the visible addresses before sharing. The switches control display only. Public Vite values are bundled.
+- Modified `.env` (ignored), `.env.example`, `README.md`, `playwright.config.ts`, `src/config/event.ts`, `src/utils/maps.ts`, `src/utils/schedule.ts`, `tests/event.test.ts`, `tests/schedule.spec.ts`, `tests/schedule.test.ts` and `docs/PROGRESS.md`.
+- Passed `npm run lint`, `npm run typecheck`, `npm test` (13/13), `npm run build`, `npm run test:e2e` (17/17 Chromium) and `git diff --check`. Browser coverage includes the production greeting at reception time in a non-Manila browser. Live verification of the intended venues is still blocked.
+
+### Phase 5 — Shared resort confirmation
+
+- The family confirmed Jericho’s Grandalay Resort for both gatherings and a provisional 2 PM end. Both cards use the supplied pin and matching embed. Removed obsolete Cebu addresses and used the pending address label. The pin is labeled “Infront of Jericho’s Grandalay Resort”.
+- The 10 AM ceremony and 2 PM reception remain unchanged. The thank-you begins at 2 PM Manila time, coinciding with reception start. Earlier end times remain guarded.
+- Updated `.env` (ignored), `.env.example`, `README.md`, `src/sections/EventCards.tsx`, `src/utils/schedule.ts`, `tests/schedule.test.ts`, `tests/schedule.spec.ts` and `docs/PROGRESS.md`.
+- Passed lint, type checking, Vitest (14/14), production build, Playwright Chromium (17/17), both production URL expansion checks and Git whitespace checks. The shared link and embed previously returned HTTP 200. No physical device check performed.
+
 ## Pending tasks, missing inputs and blockers
 
 Playback is disabled until Phase 6 connects the opening callback to the audio player. Confirm track usage rights before publication.
@@ -140,15 +155,15 @@ Playback is disabled until Phase 6 connects the opening callback to the audio pl
 | Needed for | Outstanding work or decision |
 | --- | --- |
 | Phases 6 and 8 | Reuse registered portraits in the gallery and select the sharing image. |
-| Phases 5 and 8 | Confirm event start and end, ceremony and reception times, church and reception names, addresses, Maps links, dress code and any additional calendar timing needed. January 23, 2027 and Asia/Manila are confirmed. |
+| Phases 5 and 8 | Add the resort street address when supplied. Revisit the provisional end before creating calendar entries so the reception has a duration. |
 | Phase 6 | Connect supplied MP3 to opening gesture, floating pause/resume and browser failure handling. |
 | Phase 7 | Obtain the official form URL, confirm private Sheet access and deadline settings, and verify hosted validation, totals, duplicate protection and confirmation behavior. |
 | Phases 9 and 10 | Arrange device checks, confirm GitHub repository and production branch, configure Render and verify the production URL. |
 
 ## Suggested Git commit message
 
-`fix: guard invitation startup against invalid event dates and timezones`
+`feat: use the shared resort pin and provisional 2 PM invitation end`
 
 ## Next recommended action
 
-Confirm the schedule, venues, dress code and links, verify the live countdown and both destinations, then await approval before Phase 6.
+Wait for Phase 6 approval before implementing the gallery and background music.

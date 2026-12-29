@@ -28,6 +28,17 @@ test('production shows only confirmed information', async ({ page }) => {
   }
 })
 
+test('production respects the configured end at the last gathering start', async ({ page }) => {
+  const times = [event.ceremony.time, event.reception.time].filter((t): t is string => !!t)
+  const last = times.sort().at(-1) ?? '00:00'
+  await page.clock.setFixedTime(new Date(event.date + 'T' + last + ':00+08:00'))
+  await page.goto('/')
+  await page.locator('.skip').click()
+  const finished = event.endTime === last
+  await expect(page.getByText(event.messages.eventDay)).toHaveCount(finished ? 0 : 1)
+  await expect(page.getByText(event.messages.afterEvent)).toHaveCount(finished ? 1 : 0)
+})
+
 test('sample schedule ticks, catches up and keeps both directions available without maps', async ({ page }) => {
   // The isolated Vite server receives sample environment variables from Playwright.
   const blocked: string[] = []

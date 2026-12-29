@@ -19,6 +19,10 @@ test('configured schedule and map fields are usable when provided', () => {
   }
   if (event.startTime && event.endTime) expect(event.startTime < event.endTime).toBe(true)
   for (const place of [event.ceremony, event.reception]) {
+    if (place.locationEnabled === false) {
+      expect(mapLinks(place, true)).toEqual({ embed: null, directions: null })
+      continue
+    }
     if (place.mapsUrl) {
       const links = mapLinks({ ...place, address: null, embedUrl: null }, true)
       expect(links.directions ?? links.embed).toBeTruthy()

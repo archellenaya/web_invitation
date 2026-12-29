@@ -13,7 +13,7 @@ function EventCard({ ceremony }: { ceremony: boolean }) {
   const fields = [
     ['Date', date],
     ['Time', displayTime(place.time)],
-    [ceremony ? 'Church' : 'Venue', place.name],
+    ['Venue', place.name],
     ['Address', place.address],
   ]
   if (!ceremony) fields.push(['Dress code', event.reception.dressCode])

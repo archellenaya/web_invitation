@@ -18,6 +18,8 @@ export default defineConfig({
       VITE_EVENT_START_TIME: '10:00',
       VITE_EVENT_END_TIME: '13:00',
       VITE_MAPS_ENABLED: 'true',
+      VITE_CEREMONY_LOCATION_ENABLED: 'true',
+      VITE_RECEPTION_LOCATION_ENABLED: 'true',
       VITE_CEREMONY_TIME: '10:00',
       VITE_CHURCH_NAME: 'Test chapel',
       VITE_CEREMONY_MAPS_URL: 'https://maps.app.goo.gl/testChapel',

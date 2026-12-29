@@ -16,7 +16,14 @@ function googleMap(value?: string | null) {
 
   const [, root, action, ...parts] = url.pathname.split('/')
   if (root !== 'maps') return null
-  if (action === 'embed' && !parts.length && /^!\d+[a-z].+/i.test(param('pb') ?? '')) return url
+  if (action === 'embed' && !parts.length) {
+    const payload = param('pb') ?? ''
+    if (!/^!\d+[a-z].+/i.test(payload)) return null
+    // Coordinate pins encode latitude and longitude together in the !1s field.
+    const pin = payload.match(/!1s(-?[\d.]+),\s*(-?[\d.]+)(?:!|$)/)
+    if (pin && !(Math.abs(Number(pin[1])) <= 90 && Math.abs(Number(pin[2])) <= 180)) return null
+    return url
+  }
   if (action === 'dir' && (param('destination') || parts[1])) return url
   if ((action === 'place' || action === 'search') && parts[0]) return url
   if ((!action || action === 'search') && (param('q') || param('query'))) return url
@@ -25,6 +32,7 @@ function googleMap(value?: string | null) {
 }
 
 export function mapLinks(place: typeof event.ceremony, enabled: boolean) {
+  if (place.locationEnabled === false) return { embed: null, directions: null }
   const link = googleMap(place.mapsUrl)
   const frame = googleMap(place.embedUrl) ?? link
   const embed = enabled && frame?.hostname === 'www.google.com' &&

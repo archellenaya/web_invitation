@@ -1,6 +1,9 @@
 import type { event } from '../config/event'
 
-type Schedule = Pick<typeof event, 'date' | 'timezone' | 'startTime' | 'endTime'>
+type Schedule = Pick<typeof event, 'date' | 'timezone' | 'startTime' | 'endTime'> & {
+  ceremony?: { time: string | null }
+  reception?: { time: string | null }
+}
 
 // Keep malformed overrides from crashing the hero or scheduling a different day.
 export function calendarSettings(date: string | null, timezone: string | null) {
@@ -27,7 +30,7 @@ export function displayTime(value: string | null) {
   return (hour % 12 || 12) + value.slice(2) + (hour < 12 ? ' AM' : ' PM')
 }
 
-export function createSchedule({ date, timezone, startTime, endTime }: Schedule) {
+export function createSchedule({ date, timezone, startTime, endTime, ceremony, reception }: Schedule) {
   const localDate = new Date(date + 'T00:00:00Z')
   const valid = Number.isFinite(+localDate) && localDate.toISOString().slice(0, 10) === date
   // Resolve the offset on the event date, independently of the guest's timezone.
@@ -41,11 +44,15 @@ export function createSchedule({ date, timezone, startTime, endTime }: Schedule)
   const instant = (time: string | null) => valid && validTime(time)
     ? Date.parse(date + 'T' + time + ':00Z') - offset : null
   const start = instant(startTime)
+  // A same-day celebration cannot be over while a scheduled gathering is still ahead.
+  const starts = [instant(ceremony?.time ?? null), instant(reception?.time ?? null)]
   const end = instant(endTime)
+  const validEnd = end !== null && (start === null || start < end) &&
+    starts.every(time => time === null || time <= end)
   return {
     dateLabel: valid ? localDate.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }) : null,
     at(now: number) {
-      const ended = end !== null && (start === null || end > start) && now >= end
+      const ended = validEnd && now >= end
       const today = valid && now >= midnight && now < midnight + 86400000
       const seconds = start === null ? null : Math.max(0, Math.ceil((start - now) / 1000))
       return { ended, today, seconds }

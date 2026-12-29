@@ -7,6 +7,7 @@ interface LocationDetails {
   address: string | null
   mapsUrl: string | null
   embedUrl?: string | null
+  locationEnabled?: boolean
 }
 
 interface EventConfig {
@@ -49,6 +50,7 @@ export const event: EventConfig = {
     time: setting(env.VITE_CEREMONY_TIME),
     name: setting(env.VITE_CHURCH_NAME),
     address: setting(env.VITE_CHURCH_ADDRESS),
+    locationEnabled: env.VITE_CEREMONY_LOCATION_ENABLED !== 'false',
     mapsUrl: setting(env.VITE_CEREMONY_MAPS_URL),
     embedUrl: setting(env.VITE_CEREMONY_EMBED_URL),
   },
@@ -56,6 +58,7 @@ export const event: EventConfig = {
     time: setting(env.VITE_RECEPTION_TIME),
     name: setting(env.VITE_RECEPTION_VENUE),
     address: setting(env.VITE_RECEPTION_ADDRESS),
+    locationEnabled: env.VITE_RECEPTION_LOCATION_ENABLED !== 'false',
     mapsUrl: setting(env.VITE_RECEPTION_MAPS_URL),
     embedUrl: setting(env.VITE_RECEPTION_EMBED_URL),
     dressCode: setting(env.VITE_DRESS_CODE),

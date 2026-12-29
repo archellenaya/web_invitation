@@ -3,7 +3,7 @@ import { event } from '../src/config/event'
 import { calendarSettings, createSchedule, displayTime } from '../src/utils/schedule'
 import { mapLinks } from '../src/utils/maps'
 
-const sample = { ...event, startTime: '10:00', endTime: '13:00' }
+const sample = { date: event.date, timezone: event.timezone, startTime: '10:00', endTime: '13:00' }
 const schedule = createSchedule(sample)
 
 test('Manila boundaries and clamping are independent of local timezone', () => {
@@ -61,4 +61,35 @@ test('malformed calendar overrides fall back to confirmed event details', () => 
   expect(calendarSettings('2027-02-30', 'Invalid/Zone')).toEqual(confirmed)
   expect(calendarSettings('bad date', 'Asia/Manila')).toEqual(confirmed)
   expect(calendarSettings('2027-02-01', 'Asia/Manila').date).toBe('2027-02-01')
+})
+
+test('an end before either gathering cannot trigger an early thank-you', () => {
+  const afternoon = Date.parse('2027-01-23T06:00:00Z')
+  for (const gathering of ['ceremony', 'reception']) {
+    for (const time of ['13:01', '14:00']) {
+      const schedule = createSchedule({ ...sample, [gathering]: { time } })
+      expect(schedule.at(afternoon)).toEqual({ seconds: 0, today: true, ended: false })
+    }
+  }
+})
+
+test('a disabled location hides its map and address fallback independently', () => {
+  const place = { ...blank, address: 'Test Hall', embedUrl: 'https://www.google.com/maps/embed?pb=!1m2' }
+  expect(mapLinks({ ...place, locationEnabled: false }, true)).toEqual({ embed: null, directions: null })
+  expect(mapLinks({ ...place, locationEnabled: true }, false).directions).toContain('Test%20Hall')
+})
+
+test('coordinate embeds accept real bounds and reject impossible pins', () => {
+  const frame = (pin: string) => mapLinks({
+    ...blank, embedUrl: 'https://www.google.com/maps/embed?pb=!1m2!2m1!1s' + pin,
+  }, true).embed
+  expect(frame('7.52,125.63')).toBeTruthy()
+  expect(frame('123.456789,10.1234567')).toBeNull()
+  expect(frame('10,-181')).toBeNull()
+})
+
+test('a confirmed end coinciding with reception takes effect at 2 PM Manila', () => {
+  const shared = createSchedule({ ...sample, endTime: '14:00', reception: { time: '14:00' } })
+  expect(shared.at(Date.parse('2027-01-23T05:59:59Z')).ended).toBe(false)
+  expect(shared.at(Date.parse('2027-01-23T06:00:00Z')).ended).toBe(true)
 })
