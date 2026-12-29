@@ -16,6 +16,7 @@ test('keyboard opening plays the sequence silently and transfers focus', async (
     node.getAnimations({ subtree: true }).map(a => (a as CSSAnimation).animationName))
   expect(sequence).toEqual(expect.arrayContaining(['unwrap', 'unfold', 'rise', 'scatter']))
   await expect(page.getByRole('article')).toBeFocused()
+  await expect(page.getByText(event.messages.welcome)).toBeVisible()
   await expect(page.locator('audio')).toHaveCount(0)
 })
 

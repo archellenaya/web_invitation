@@ -1,0 +1,50 @@
+import { ChevronDown } from 'lucide-react'
+import { Candy } from '../components/decorations/Candy'
+import { Portrait } from '../components/ui/Portrait'
+import { portraits } from '../config/assets'
+import { event } from '../config/event'
+
+export function Hero() {
+  return (
+    <section className="welcome" aria-labelledby="celebrant">
+      <header>
+        <p>{event.messages.welcome}</p>
+        <h1 id="celebrant">{event.celebrant}</h1>
+        <p className="ribbon">{event.title}</p>
+        <time dateTime={event.date}>
+          {new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: event.timezone })
+            .format(new Date(event.date + 'T00:00:00Z'))}
+        </time>
+      </header>
+      <div className="kingdom">
+        <div className="sky" aria-hidden="true">
+          <i className="cloud" /><i className="cloud" />
+          <i className="balloon" /><i className="balloon" />
+          <Candy name="rainbow" />
+          <Candy name="candy-castle" />
+          <Candy name="lollipop" /><Candy name="lollipop" />
+          <span>✦</span><span>✦</span><span>✦</span>
+        </div>
+        {/* Outline in the seated portrait's 384 × 420 reference coordinates. */}
+        <svg width="0" height="0" aria-hidden="true">
+          <clipPath id="sitting" clipPathUnits="objectBoundingBox">
+            <path transform="scale(.002604167 .002380952)" d="
+              M128 20 Q134 18 139 5 L166 0 190 8 208 3 221 19
+              Q244 17 250 51 L247 55 Q271 96 260 122 Q265 151 222 144
+              L209 159 Q235 134 275 167 L267 190 254 207 Q282 239 282 265
+              L318 279 316 290 338 299 337 308 362 332 344 356
+              Q337 373 285 380 L250 418 223 420 196 410 168 420
+              L130 420 105 391 Q42 389 17 368 L20 359 6 338 14 331
+              L11 309 27 300 30 281 Q54 259 86 253 L91 213 73 193
+              L81 166 113 150 145 153 140 135 Q77 119 91 94
+              Q94 43 128 20Z" />
+          </clipPath>
+        </svg>
+        <Portrait photo={portraits[1]} sizes="(max-width: 720px) 48vw, 340px" priority />
+      </div>
+      <a className="read-on" href="#invitation" aria-label="Read the invitation">
+        <ChevronDown aria-hidden="true" />
+      </a>
+    </section>
+  )
+}

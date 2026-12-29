@@ -13,7 +13,7 @@ test('loads the production shell without errors or unconfigured actions', async 
   await expect(main.getByRole('heading', { name: event.celebrant })).toBeVisible()
   await expect(main.getByText(event.title)).toBeVisible()
   await expect(main).toHaveCSS('display', 'grid')
-  await expect(page.locator('a, iframe, audio, form')).toHaveCount(0)
+  await expect(page.locator('a:not([href="#invitation"]), iframe, audio, form')).toHaveCount(0)
   expect(errors).toEqual([])
 })
 
@@ -23,7 +23,8 @@ for (const width of [320, 1280]) {
     await page.goto('/')
     await page.getByRole("button", { name: "Skip animation" }).click()
     await page.waitForLoadState("networkidle")
-    const photo = page.getByRole('img')
+    const photo = page.locator('#invitation').getByRole('img')
+    await photo.scrollIntoViewIfNeeded()
     await expect(photo).toHaveJSProperty('complete', true)
     expect(await photo.evaluate((img: HTMLImageElement) => img.currentSrc))
       .toContain('/384-aria-candyland.webp')

@@ -2,18 +2,18 @@
 
 Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.md) and [implementation plan](IMPLEMENTATION_PLAN.md).
 
-**Overall status** Phase 3 verified. Awaiting Phase 4 approval.
+**Overall status** Phase 4 verified. Awaiting Phase 5 approval.
 
-**Current phase** Phase 3 complete. Phase 4 has not started.
+**Current phase** Phase 4 complete. Phase 5 has not started.
 
-**Implementation progress** 30% (3 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
+**Implementation progress** 40% (4 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
 
 ## Phase completion checklist
 
 - [x] 1. Project initialization and architecture
 - [x] 2. Candyland design system and image asset preparation
 - [x] 3. Animated envelope and website entrance
-- [ ] 4. Hero section and personalized invitation message
+- [x] 4. Hero section and personalized invitation message
 - [ ] 5. Countdown, ceremony, reception and Google Maps
 - [ ] 6. Animated photo gallery and background music
 - [ ] 7. RSVP integration and validation
@@ -89,13 +89,27 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Checked keyboard opening, silent entry, simulated touch and repeat taps, initial and mid-animation skip, reduced motion, missing and cancelled animations, focus, scrolling and existing card and media checks. Reviewed the 390px preview and adjusted confetti placement.
 - No known Phase 3 blockers. Physical devices and other browser engines remain unverified.
 
+## Phase 4 — Hero and personalized invitation
+
+- Both envelope paths lead to a full-screen welcome with configured text, date, responsive seated portrait and layered Candyland scenery. A browser SVG clip makes the area outside Aria’s silhouette transparent. Original files remain unchanged.
+- Added animated clouds, balloons, sparkles and candy, entrance effects, scroll-linked parallax where supported and a keyboard-accessible scroll cue. The framed Candyland portrait now accompanies the three configured invitation paragraphs. Reduced motion preserves the complete static layout.
+- Created `src/sections/Hero.tsx`, `src/sections/InvitationMessage.tsx`, `src/styles/wonderland.css` and `tests/wonderland.spec.ts`.
+- Modified `src/App.tsx`, `src/styles/index.css`, `tests/envelope.spec.ts`, `tests/shell.spec.ts` and `docs/PROGRESS.md`.
+
+### Verification
+
+- `npm run lint`, `npm run typecheck`, `npm test` (3/3 Vitest) and `npm run build` passed.
+- Initial Chromium run exposed delayed scroll restoration and a viewport assertion that counted the clipped white border. Removed global smooth scrolling and checked the full portrait rectangle directly. Final `npm run test:e2e` passed 14/14.
+- Reviewed portrait and landscape previews. Tested copy, photo bounds, scroll link and focus at 360 × 740, 844 × 390 and 1280 × 900, including reduced motion in landscape. Envelope, card and media regressions passed.
+- No known Phase 4 blockers. Physical devices and non-Chromium browsers remain unverified. The silhouette clip is specific to the supplied seated photo.
+
 ## Pending tasks, missing inputs and blockers
 
 Playback is disabled until Phase 6 connects the opening callback to the audio player. Confirm track usage rights before publication.
 
 | Needed for | Outstanding work or decision |
 | --- | --- |
-| Phases 4, 6 and 8 | Reuse registered portraits in the hero and gallery and select the sharing image. |
+| Phases 6 and 8 | Reuse registered portraits in the gallery and select the sharing image. |
 | Phases 5 and 8 | Confirm event start and end, ceremony and reception times, church and reception names, addresses, Maps links, dress code and any additional calendar timing needed. January 23, 2027 and Asia/Manila are confirmed. |
 | Phase 6 | Connect supplied MP3 to opening gesture, floating pause/resume and browser failure handling. |
 | Phase 7 | Obtain the official form URL, confirm private Sheet access and deadline settings, and verify hosted validation, totals, duplicate protection and confirmation behavior. |
@@ -103,8 +117,8 @@ Playback is disabled until Phase 6 connects the opening callback to the audio pl
 
 ## Suggested Git commit message
 
-`feat: add animated Candyland envelope with accessible skip and reduced motion`
+`feat: add Candyland welcome and personalized invitation message`
 
 ## Next recommended action
 
-Wait for Phase 4 approval before building the hero and personalized invitation message.
+Wait for Phase 5 approval before implementing the countdown, ceremony, reception and Google Maps.

@@ -53,11 +53,6 @@
 .portrait { width: 100%; height: auto; object-fit: contain; }
 .frame .portrait { border-radius: inherit; }
 
-.keepsake h1 {
-  margin: 1.6rem auto 1rem;
-  font: bold italic clamp(2rem, 9vw, 3.65rem)/1.12 Georgia, serif;
-  letter-spacing: -.045em;
-}
 
 .ribbon {
   display: inline-block;
@@ -68,7 +63,7 @@
   clip-path: polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);
 }
 
-.keepsake time { display: block; margin-top: 1rem; font-weight: 600; }
+.welcome time { display: block; margin-top: 1rem; font-weight: 600; }
 .candy { position: absolute; pointer-events: none; height: auto; }
 .rainbow { width: 38%; top: 0; left: 31%; transform: translateY(-56%); }
 .candy-cane { width: 28%; left: -9%; top: 20%; transform: rotate(-32deg); }
