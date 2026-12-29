@@ -173,6 +173,14 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Modified `.env` (ignored), `.env.example`, `playwright.config.ts`, `src/config/event.ts`, `src/sections/RSVP.tsx`, `src/utils/rsvp.ts`, `tests/rsvp.spec.ts`, `tests/rsvp.test.ts`, `docs/RSVP.md` and `docs/PROGRESS.md`.
 - Passed `npm run lint`, `npm run typecheck`, `npm test` (21/21), `npm run build`, `npm run test:e2e` (26/26 Chromium) and `git diff --check`. The production browser test intercepted navigation. Hosted confirmation, duplicate protection, direct cutoff and private Sheet contents and permissions remain unverified.
 
+### Phase 7 — Private replies for unsupported counts
+
+- Rechecked the public form without submitting. It still offers Maybe and requires 1–3 adults and 1–3 children. Supported counts continue through Google Forms.
+- Added a local reply preview and copy action for declines and unsupported counts. Guests enter a required name and optional note, then send the reply themselves. Clipboard denial selects the preview for manual copying. No delivery or Sheet entry is claimed.
+- Created `src/components/rsvp/DirectReply.tsx`. Modified `src/sections/RSVP.tsx`, `src/styles/rsvp.css`, `tests/rsvp.spec.ts`, `docs/RSVP.md` and `docs/PROGRESS.md`.
+- Passed `npm run lint`, `npm run typecheck`, `npm test` (21/21), `npm run build`, `npm run test:e2e` (27/27 Chromium) and `git diff --check`. Tested blank names, declines, an adults-only party of four, simulated clipboard success and denial, 320px layout and deadline enforcement.
+- Phase 7 stays open. Only public responder access was available. Hosted edits, actual submission confirmation, direct cutoff, duplicate prevention and private Sheet access remain unverified. Organizers must account for private replies separately.
+
 ## Pending tasks, missing inputs and blockers
 
 Playback is enabled locally and in the build. The supplied MP3’s public usage rights are unconfirmed. Confirm permission before publishing.
@@ -186,7 +194,7 @@ Playback is enabled locally and in the build. The supplied MP3’s public usage 
 
 ## Suggested Git commit message
 
-`fix: connect published RSVP fields and enforce the Manila deadline`
+`feat: offer private RSVP drafts for unsupported Google Forms guest counts`
 
 ## Next recommended action
 

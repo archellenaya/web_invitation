@@ -20,8 +20,7 @@ test('production RSVP respects the configured form, options and Manila cutoff', 
   await expect(panel).toContainText('January 10, 2027')
   if (event.rsvp.countOptions.length) {
     await panel.getByLabel('No', { exact: true }).check()
-    await panel.locator('button').click()
-    await expect(panel.getByRole('alert')).toContainText('reply directly')
+    await expect(panel.getByText('Copy RSVP')).toBeDisabled()
     await expect(page.locator('body')).not.toHaveAttribute('data-handoff')
   }
   await panel.getByLabel('Yes', { exact: true }).check()
@@ -92,4 +91,42 @@ test.describe('isolated RSVP fixture', () => {
     await expect(page.locator('.rsvp button')).toHaveCount(0)
     await expect(page.locator('body')).not.toHaveAttribute('data-opens')
   })
+})
+
+test('unsupported parties can prepare a private reply without submitting', async ({ page }) => {
+  test.skip(!event.rsvp.countOptions.length, 'No hosted count restriction')
+  await page.setViewportSize({ width: 320, height: 700 })
+  await page.clock.setFixedTime(new Date('2027-01-10T15:59:59Z'))
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: {
+      writeText: async (value: string) => {
+        if (document.body.dataset.copy) throw new Error('denied')
+        document.body.dataset.copy = value
+      },
+    } })
+  })
+  await page.goto('/')
+  await page.locator('.skip').click()
+  const panel = page.locator('.rsvp')
+  await panel.getByLabel('No', { exact: true }).check()
+  const name = panel.getByLabel('Guest or family name')
+  const copy = panel.getByText('Copy RSVP')
+  await name.fill('  ')
+  await expect(copy).toBeDisabled()
+  await name.fill('Test family')
+  await panel.getByLabel('Message for Aria (optional)').fill('Happy birthday!')
+  await copy.click()
+  await expect(panel.getByRole('status')).toContainText('Paste and send')
+  await expect(page.locator('body')).toHaveAttribute('data-copy', /Test family.*can’t attend.*Total: 0.*Happy birthday!/s)
+  await panel.getByLabel('Yes', { exact: true }).check()
+  await panel.getByLabel('Adults').fill('4')
+  await name.fill('Another family')
+  await copy.click()
+  await expect(panel.getByRole('status')).toContainText('manually')
+  await expect(panel.getByLabel('Reply preview')).toHaveValue(/Adults: 4 · Children: 0 · Total: 4/)
+  await expect(panel.getByLabel('Reply preview')).toBeFocused()
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBe(320)
+  await page.clock.setFixedTime(new Date('2027-01-10T16:00:00Z'))
+  await copy.click()
+  await expect(panel.getByText('RSVPs are closed.')).toBeVisible()
 })

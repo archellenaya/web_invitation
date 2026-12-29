@@ -1,3 +1,4 @@
+import { DirectReply } from '../components/rsvp/DirectReply'
 import { useEffect, useRef, useState } from 'react'
 import { event } from '../config/event'
 import { cutoff, formLink, guestCounts, responderUrl, supportedParty, type Attendance } from '../utils/rsvp'
@@ -20,6 +21,7 @@ export function RSVP() {
   const [opened, setOpened] = useState(false)
   const locked = useRef(false)
   const counts = guestCounts(answer, adults, children)
+  const direct = counts && !supportedParty(countOptions, counts)
 
   useEffect(() => {
     if (!Number.isFinite(end) || closed) return
@@ -45,9 +47,7 @@ export function RSVP() {
     if (Date.now() >= end) return setClosed(true)
     if (!answer) return setError('Please select Yes or No.')
     if (!counts) return setError('Enter whole numbers of zero or more, with at least one guest attending.')
-    if (!supportedParty(countOptions, counts)) {
-      return setError('Google Forms cannot record these counts yet. Please reply directly to the family instead.')
-    }
+    if (direct) return
     if (!navigator.onLine) return setError('You appear to be offline. Reconnect and try again.')
     locked.current = true
     window.open(formLink(base, entries, answer, counts), '_blank', 'noopener,noreferrer')
@@ -63,9 +63,6 @@ export function RSVP() {
         !base || Number.isNaN(end) ? <p>RSVP details will be available soon.</p> : (
           <>
             {deadlineText && <p>Reply by {deadlineText} (Manila time)</p>}
-            {countOptions.length > 0 && (
-              <p>The form currently accepts {countOptions.join(', ')} for each guest count. For other counts or to decline, please reply directly to the family.</p>
-            )}
             <fieldset onChange={() => setError('')} disabled={opened}>
               <legend>Will you attend?</legend>
               {(['Yes', 'No'] as const).map(option => (
@@ -86,7 +83,10 @@ export function RSVP() {
             </fieldset>
             {answer && <p aria-live="polite">Total guests: <strong>{counts?.total ?? (adults === '0' && children === '0' ? 0 : '—')}</strong></p>}
             {error && <p role="alert">{error}</p>}
-            {opened ? <>
+            {direct ? (
+              <DirectReply key={counts.adults + '-' + counts.children} counts={counts}
+                deadline={end} onExpire={() => setClosed(true)} />
+            ) : opened ? <>
               <p role="status">Check Google Forms for confirmation. If the form didn’t open, allow pop-ups and try again.</p>
               <button onClick={() => { locked.current = false; setOpened(false) }}>Review answers</button>
             </> : <>

@@ -4,7 +4,7 @@
 
 The public responder page has a required full name, attendance with Yes, No and Maybe, two required dropdowns limited to 1–3 each, and an optional message. A read-only prefill check returned the expected attendance, adult and child values. No responses were submitted.
 
-The invitation uses `VITE_RSVP_COUNT_OPTIONS=1,2,3` to avoid sending unsupported counts. Declines, parties with zero in either group and groups exceeding three in either category are directed to the family. Remove Maybe, update the count questions and decline routing as described below, then clear this setting after verifying the new form. Recheck the entry IDs if questions are replaced.
+The invitation uses `VITE_RSVP_COUNT_OPTIONS=1,2,3` to avoid sending unsupported counts. Declines, parties with zero in either group and groups exceeding three in either category can prepare a private reply with their name, attendance, counts, total and optional message. Guests must paste and send it to the family themselves. If clipboard access fails, the site selects the preview for manual copying. The site does not transmit the draft or record it in Sheets. Organizers must reconcile direct replies separately. Remove Maybe, update the count questions and decline routing as described below, then clear this setting after verifying the new form. Recheck the entry IDs if questions are replaced.
 
 The configured `2027-01-10` deadline includes the full Manila day. The site closes at midnight on January 11. Confirm the same cutoff on Google Forms, including direct links.
 

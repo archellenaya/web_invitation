@@ -18,3 +18,14 @@
 .party input { width: 100%; min-height: 48px; border: 2px solid #91659a; border-radius: 1rem; background: white; text-align: center; }
 .rsvp button { background: var(--color-plum); color: white; border-radius: 2rem; padding: .8rem 1.2rem; cursor: pointer; }
 .rsvp [role=alert] { color: #9c1743; font-weight: bold; }
+.direct-reply label { display: grid; text-align: left; padding: .5rem 0; }
+.direct-reply :is(input, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: .65rem;
+  background: white;
+  border: 2px solid #91659a;
+  border-radius: 1rem;
+}
+.direct-reply textarea[readonly] { background: #fff1f7; }
+.direct-reply button:disabled { opacity: .6; cursor: default; }
