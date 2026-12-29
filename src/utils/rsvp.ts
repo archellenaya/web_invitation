@@ -13,8 +13,12 @@ export function responderUrl(value: string | null) {
   }
 }
 
-export function cutoff(value: string | null) {
+export function cutoff(value: string | null): number {
   if (!value) return Infinity
+  // A date alone includes the entire day in Manila (UTC+8).
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return cutoff(value + 'T00:00:00+08:00') + 86400000
+  }
   if (!/^\d{4}-\d\d-\d\dT([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?(Z|[+-]\d\d:\d\d)$/.test(value)) return NaN
   const date = value.slice(0, 10)
   const midnight = new Date(date + 'T00:00:00Z')
@@ -43,4 +47,8 @@ export function formLink(base: string, entries: (string | null)[], answer: Atten
     entries.forEach((key, i) => url.searchParams.set(key, String(values[i])))
   }
   return url.href
+}
+
+export function supportedParty(options: string[], counts: { adults: number; children: number }) {
+  return !options.length || [counts.adults, counts.children].every(n => options.includes(String(n)))
 }

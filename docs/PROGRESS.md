@@ -4,7 +4,7 @@ Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.m
 
 **Overall status** Phase 7 invitation-side checks passed. Live RSVP verification pending.
 
-**Current phase** Phase 7 remains open pending the published form, deadline decision and private Sheet verification.
+**Current phase** Phase 7 remains open pending hosted form corrections and response verification.
 
 **Implementation progress** 60% (6 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
 
@@ -166,6 +166,13 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Passed `npm run lint`, `npm run typecheck`, `npm test` (19/19), `npm run build`, `npm run test:e2e` (26/26 Chromium) and `git diff --check`. Corrected the test button type. Synthetic mobile tests intercepted the handoff and checked blank, negative, fractional, zero, mixed and declining responses, double clicks, offline behavior and exact cutoff.
 - No responses sent. Hosted requirements, edits, combined counts, duplicate prevention, direct-link cutoff, confirmation, recorded values and anonymous denial of Sheet access remain unverified. Phase 8 has not started.
 
+### Phase 7 — Published form and deadline
+
+- Cleaned iframe attributes from the configured responder URL and mapped attendance, adults and children. A read-only Google Forms request returned the three expected synthetic values. No response submitted or hosted settings modified.
+- Interpreted January 10, 2027 as inclusive through the Manila day. Tested the cutoff at 12 AM January 11. Added a configurable guard for the two required 1–3 dropdowns. Unsupported parties and declines are directed to contact the family instead of sending inaccurate counts.
+- Modified `.env` (ignored), `.env.example`, `playwright.config.ts`, `src/config/event.ts`, `src/sections/RSVP.tsx`, `src/utils/rsvp.ts`, `tests/rsvp.spec.ts`, `tests/rsvp.test.ts`, `docs/RSVP.md` and `docs/PROGRESS.md`.
+- Passed `npm run lint`, `npm run typecheck`, `npm test` (21/21), `npm run build`, `npm run test:e2e` (26/26 Chromium) and `git diff --check`. The production browser test intercepted navigation. Hosted confirmation, duplicate protection, direct cutoff and private Sheet contents and permissions remain unverified.
+
 ## Pending tasks, missing inputs and blockers
 
 Playback is enabled locally and in the build. The supplied MP3’s public usage rights are unconfirmed. Confirm permission before publishing.
@@ -174,13 +181,13 @@ Playback is enabled locally and in the build. The supplied MP3’s public usage 
 | --- | --- |
 | Phase 8 | Select the sharing image. |
 | Phases 5 and 8 | Add the resort street address when supplied. Revisit the provisional end before creating calendar entries so the reception has a duration. |
-| Phase 7 | Obtain the official form URL, confirm private Sheet access and deadline settings, and verify hosted validation, totals, duplicate protection and confirmation behavior. |
+| Phase 7 | Remove Maybe and correct both required count dropdowns and decline routing. Verify hosted validation, private Sheet access, cutoff, totals, duplicates and confirmation. |
 | Phases 9 and 10 | Arrange device checks, confirm GitHub repository and production branch, configure Render and verify the production URL. |
 
 ## Suggested Git commit message
 
-`feat: add RSVP validation and configurable Google Forms handoff`
+`fix: connect published RSVP fields and enforce the Manila deadline`
 
 ## Next recommended action
 
-Configure the published form and deadline, verify hosted behavior and private response access, then await Phase 8 approval.
+Follow the organizer steps in RSVP.md and verify the hosted form before requesting Phase 8 approval.

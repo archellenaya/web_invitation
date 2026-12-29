@@ -1,12 +1,38 @@
 import { test, expect } from '@playwright/test'
 import { event } from '../src/config/event'
 
-test('unconfigured RSVP shows no submission action', async ({ page }) => {
-  test.skip(!!event.rsvp.googleFormsUrl, 'A responder link is configured')
+test('production RSVP respects the configured form, options and Manila cutoff', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-10T15:59:59Z'))
+  await page.addInitScript(() => {
+    window.open = url => {
+      document.body.dataset.handoff = String(url)
+      return null
+    }
+  })
   await page.goto('/')
   await page.locator('.skip').click()
-  await expect(page.getByText('RSVP details will be available soon.')).toBeVisible()
-  await expect(page.locator('.rsvp button')).toHaveCount(0)
+  if (!event.rsvp.googleFormsUrl) {
+    await expect(page.getByText('RSVP details will be available soon.')).toBeVisible()
+    await expect(page.locator('.rsvp button')).toHaveCount(0)
+    return
+  }
+  const panel = page.locator('.rsvp')
+  await expect(panel).toContainText('January 10, 2027')
+  if (event.rsvp.countOptions.length) {
+    await panel.getByLabel('No', { exact: true }).check()
+    await panel.locator('button').click()
+    await expect(panel.getByRole('alert')).toContainText('reply directly')
+    await expect(page.locator('body')).not.toHaveAttribute('data-handoff')
+  }
+  await panel.getByLabel('Yes', { exact: true }).check()
+  await panel.getByLabel('Adults').fill('2')
+  await panel.getByLabel('Children').fill('1')
+  await panel.locator('button').click()
+  await expect(page.locator('body')).toHaveAttribute('data-handoff',
+    event.rsvp.googleFormsUrl + '?usp=pp_url&entry.685461291=Yes&entry.962249730=2&entry.458407444=1')
+  await page.clock.setFixedTime(new Date('2027-01-10T16:00:00Z'))
+  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')))
+  await expect(panel.getByText('RSVPs are closed.')).toBeVisible()
 })
 
 test.describe('isolated RSVP fixture', () => {

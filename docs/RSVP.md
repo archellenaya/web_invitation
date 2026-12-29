@@ -1,5 +1,13 @@
 # RSVP setup and verification
 
+## Current published form
+
+The public responder page has a required full name, attendance with Yes, No and Maybe, two required dropdowns limited to 1–3 each, and an optional message. A read-only prefill check returned the expected attendance, adult and child values. No responses were submitted.
+
+The invitation uses `VITE_RSVP_COUNT_OPTIONS=1,2,3` to avoid sending unsupported counts. Declines, parties with zero in either group and groups exceeding three in either category are directed to the family. Remove Maybe, update the count questions and decline routing as described below, then clear this setting after verifying the new form. Recheck the entry IDs if questions are replaced.
+
+The configured `2027-01-10` deadline includes the full Manila day. The site closes at midnight on January 11. Confirm the same cutoff on Google Forms, including direct links.
+
 ## Organizer setup
 
 1. Create a Google Form titled “Will You Join Our Sweet Celebration?” Require a guest or family name with at least one non-whitespace character. Add a required multiple-choice attendance question with exact answers Yes and No.

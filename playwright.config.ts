@@ -16,6 +16,7 @@ export default defineConfig({
     url: 'http://127.0.0.1:5174',
     env: {
       VITE_RSVP_FORM_URL: 'https://docs.google.com/forms/d/e/test-form/viewform',
+      VITE_RSVP_COUNT_OPTIONS: '',
       VITE_RSVP_DEADLINE: '2027-01-15T18:00:00+08:00',
       VITE_RSVP_ATTENDANCE_ENTRY: 'entry.101',
       VITE_RSVP_ADULTS_ENTRY: 'entry.102',

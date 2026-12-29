@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { event } from '../config/event'
-import { cutoff, formLink, guestCounts, responderUrl, type Attendance } from '../utils/rsvp'
+import { cutoff, formLink, guestCounts, responderUrl, supportedParty, type Attendance } from '../utils/rsvp'
 import '../styles/rsvp.css'
 
-const { googleFormsUrl, deadline, entries } = event.rsvp
+const { googleFormsUrl, deadline, entries, countOptions } = event.rsvp
 const base = responderUrl(googleFormsUrl)
 const end = cutoff(deadline)
+const wholeDay = deadline?.length === 10
 const deadlineText = Number.isFinite(end) && new Intl.DateTimeFormat('en-US', {
-  timeZone: event.timezone, dateStyle: 'long', timeStyle: 'short',
-}).format(end)
+  timeZone: event.timezone, dateStyle: 'long', timeStyle: wholeDay ? undefined : 'short',
+}).format(wholeDay ? end - 1 : end)
 
 export function RSVP() {
   const [closed, setClosed] = useState(() => Date.now() >= end)
@@ -44,6 +45,9 @@ export function RSVP() {
     if (Date.now() >= end) return setClosed(true)
     if (!answer) return setError('Please select Yes or No.')
     if (!counts) return setError('Enter whole numbers of zero or more, with at least one guest attending.')
+    if (!supportedParty(countOptions, counts)) {
+      return setError('Google Forms cannot record these counts yet. Please reply directly to the family instead.')
+    }
     if (!navigator.onLine) return setError('You appear to be offline. Reconnect and try again.')
     locked.current = true
     window.open(formLink(base, entries, answer, counts), '_blank', 'noopener,noreferrer')
@@ -59,6 +63,9 @@ export function RSVP() {
         !base || Number.isNaN(end) ? <p>RSVP details will be available soon.</p> : (
           <>
             {deadlineText && <p>Reply by {deadlineText} (Manila time)</p>}
+            {countOptions.length > 0 && (
+              <p>The form currently accepts {countOptions.join(', ')} for each guest count. For other counts or to decline, please reply directly to the family.</p>
+            )}
             <fieldset onChange={() => setError('')} disabled={opened}>
               <legend>Will you attend?</legend>
               {(['Yes', 'No'] as const).map(option => (

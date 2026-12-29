@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { cutoff, formLink, guestCounts, responderUrl } from '../src/utils/rsvp'
+import { cutoff, formLink, guestCounts, responderUrl, supportedParty } from '../src/utils/rsvp'
 
 test('only official responder destinations survive and pre-existing answers are stripped', () => {
   const base = 'https://docs.google.com/forms/d/e/test/viewform'
@@ -35,4 +35,16 @@ test('short forms or invalid mappings open without prefilled fields', () => {
   const short = 'https://forms.gle/abc123'
   expect(formLink(base, ['entry.1', 'entry.1', null], 'Yes', counts)).toBe(base)
   expect(formLink(short, ['entry.1','entry.2','entry.3'], 'Yes', counts)).toBe(short)
+})
+
+test('date-only deadlines include the entire final Manila day', () => {
+  expect(cutoff('2027-01-10')).toBe(Date.parse('2027-01-10T16:00:00Z'))
+  expect(cutoff('2027-02-30')).toBeNaN()
+})
+
+test('hosted count options prevent sending unsupported answers', () => {
+  const choices = ['1', '2', '3']
+  expect(supportedParty(choices, { adults: 2, children: 1 })).toBe(true)
+  for (const children of [0, 4]) expect(supportedParty(choices, { adults: 2, children })).toBe(false)
+  expect(supportedParty([], { adults: 0, children: 0 })).toBe(true)
 })

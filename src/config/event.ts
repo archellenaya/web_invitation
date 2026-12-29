@@ -19,7 +19,7 @@ interface EventConfig {
   endTime: string | null
   ceremony: LocationDetails
   reception: LocationDetails & { dressCode: string | null }
-  rsvp: { deadline: string | null; googleFormsUrl: string | null; entries: (string | null)[] }
+  rsvp: { deadline: string | null; googleFormsUrl: string | null; entries: (string | null)[]; countOptions: string[] }
   musicPath: string | null
   music: { startOn: 'open-invitation'; loop: boolean; volume: number; controls: boolean }
   galleryPaths: string[]
@@ -66,6 +66,7 @@ export const event: EventConfig = {
   rsvp: {
     deadline: setting(env.VITE_RSVP_DEADLINE),
     googleFormsUrl: setting(env.VITE_RSVP_FORM_URL),
+    countOptions: setting(env.VITE_RSVP_COUNT_OPTIONS)?.split(',').map(n => n.trim()) ?? [],
     entries: [
       setting(env.VITE_RSVP_ATTENDANCE_ENTRY),
       setting(env.VITE_RSVP_ADULTS_ENTRY),
