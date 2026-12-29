@@ -19,7 +19,7 @@ interface EventConfig {
   endTime: string | null
   ceremony: LocationDetails
   reception: LocationDetails & { dressCode: string | null }
-  rsvp: { deadline: string | null; googleFormsUrl: string | null }
+  rsvp: { deadline: string | null; googleFormsUrl: string | null; entries: (string | null)[] }
   musicPath: string | null
   music: { startOn: 'open-invitation'; loop: boolean; volume: number; controls: boolean }
   galleryPaths: string[]
@@ -63,7 +63,15 @@ export const event: EventConfig = {
     embedUrl: setting(env.VITE_RECEPTION_EMBED_URL),
     dressCode: setting(env.VITE_DRESS_CODE),
   },
-  rsvp: { deadline: null, googleFormsUrl: null },
+  rsvp: {
+    deadline: setting(env.VITE_RSVP_DEADLINE),
+    googleFormsUrl: setting(env.VITE_RSVP_FORM_URL),
+    entries: [
+      setting(env.VITE_RSVP_ATTENDANCE_ENTRY),
+      setting(env.VITE_RSVP_ADULTS_ENTRY),
+      setting(env.VITE_RSVP_CHILDREN_ENTRY),
+    ],
+  },
   musicPath: '/audio/background-music.mp3',
   music: { startOn: 'open-invitation', loop: true, volume: 0.25, controls: true },
   galleryPaths: portraits.map(photo => photo.src),
@@ -80,5 +88,5 @@ export const event: EventConfig = {
     closing: 'Thank You for Being Part of My Sweetest Adventure!',
     signature: 'With love, Aria Issabelle and Family',
   },
-  features: { maps: env.VITE_MAPS_ENABLED === 'true', gallery: true, music: true, rsvp: false },
+  features: { maps: env.VITE_MAPS_ENABLED === 'true', gallery: true, music: true, rsvp: true },
 }

@@ -1,3 +1,4 @@
+import { responderUrl, cutoff } from '../src/utils/rsvp'
 import { expect, test } from 'vitest'
 import { validTime } from '../src/utils/schedule'
 import { mapLinks } from '../src/utils/maps'
@@ -31,10 +32,11 @@ test('configured schedule and map fields are usable when provided', () => {
   }
 })
 
-test('leaves unconfirmed services unset', () => {
+test('uses an official responder link and unambiguous deadline when configured', () => {
+  if (event.rsvp.googleFormsUrl) expect(responderUrl(event.rsvp.googleFormsUrl)).toBeTruthy()
+  expect(cutoff(event.rsvp.deadline)).not.toBeNaN()
   expect(event).toMatchObject({
-    rsvp: { deadline: null, googleFormsUrl: null },
-    features: { gallery: true, music: true, rsvp: false },
+    features: { gallery: true, music: true, rsvp: true },
   })
 })
 

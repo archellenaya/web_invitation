@@ -1,0 +1,69 @@
+import { test, expect } from '@playwright/test'
+import { event } from '../src/config/event'
+
+test('unconfigured RSVP shows no submission action', async ({ page }) => {
+  test.skip(!!event.rsvp.googleFormsUrl, 'A responder link is configured')
+  await page.goto('/')
+  await page.locator('.skip').click()
+  await expect(page.getByText('RSVP details will be available soon.')).toBeVisible()
+  await expect(page.locator('.rsvp button')).toHaveCount(0)
+})
+
+test.describe('isolated RSVP fixture', () => {
+  test.use({ viewport: { width: 320, height: 700 }, timezoneId: 'America/Los_Angeles' })
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      window.open = (url) => {
+        document.body.dataset.handoff = String(url)
+        document.body.dataset.opens = String(Number(document.body.dataset.opens || 0) + 1)
+        return null
+      }
+    })
+    await page.clock.install({ time: new Date('2027-01-15T09:58:00Z') })
+    await page.clock.pauseAt(new Date('2027-01-15T09:59:00Z'))
+    await page.goto('http://127.0.0.1:5174/')
+    await page.locator('.skip').click()
+    await page.locator('.rsvp').scrollIntoViewIfNeeded()
+  })
+
+  test('validates the party and hands off once without claiming submission', async ({ page }) => {
+    const next = page.getByRole('button', { name: /Continue to Google Forms/ })
+    await next.click()
+    await expect(page.getByRole('alert')).toContainText('Yes or No')
+    await page.getByLabel('Yes', { exact: true }).check()
+    await next.click()
+    await expect(page.getByRole('alert')).toContainText('at least one')
+    for (const value of ['', '-1', '1.5']) {
+      await page.getByLabel('Adults').fill(value)
+      await next.click()
+      await expect(page.getByRole('alert')).toBeVisible()
+    }
+    await page.getByLabel('Adults').fill('2')
+    await page.getByLabel('Children').fill('3')
+    await expect(page.getByText('Total guests: 5')).toBeVisible()
+    await next.evaluate((button: HTMLButtonElement) => { button.click(); button.click() })
+    await expect(page.locator('body')).toHaveAttribute('data-opens', '1')
+    await expect(page.locator('body')).toHaveAttribute('data-handoff',
+      'https://docs.google.com/forms/d/e/test-form/viewform?usp=pp_url&entry.101=Yes&entry.102=2&entry.103=3')
+    await expect(page.locator('.rsvp [role=status]')).toContainText('Check Google Forms')
+    await page.getByText('Review answers').click()
+    await page.getByLabel('No', { exact: true }).check()
+    await expect(page.getByText('Total guests: 0')).toBeVisible()
+    await next.click()
+    await expect(page.locator('body')).toHaveAttribute('data-handoff', /entry.101=No&entry.102=0&entry.103=0$/)
+    expect(await page.evaluate(() => document.body.scrollWidth)).toBe(320)
+  })
+
+  test('offline handoff is retryable and closes at the Manila deadline', async ({ page }) => {
+    await page.getByLabel('No', { exact: true }).check()
+    await page.evaluate(() => Object.defineProperty(navigator, 'onLine', { value: false }))
+    await page.locator('.rsvp button').click()
+    await expect(page.getByRole('alert')).toContainText('offline')
+    await page.clock.fastForward(59999)
+    await expect(page.locator('.rsvp button')).toBeVisible()
+    await page.clock.fastForward(1)
+    await expect(page.getByText('RSVPs are closed.')).toBeVisible()
+    await expect(page.locator('.rsvp button')).toHaveCount(0)
+    await expect(page.locator('body')).not.toHaveAttribute('data-opens')
+  })
+})

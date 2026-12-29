@@ -2,9 +2,9 @@
 
 Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.md) and [implementation plan](IMPLEMENTATION_PLAN.md).
 
-**Overall status** Phase 6 implemented and tested locally. Confirm music rights before publication.
+**Overall status** Phase 7 invitation-side checks passed. Live RSVP verification pending.
 
-**Current phase** Phase 6 implementation complete. Phase 7 awaits approval.
+**Current phase** Phase 7 remains open pending the published form, deadline decision and private Sheet verification.
 
 **Implementation progress** 60% (6 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
 
@@ -157,6 +157,15 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Fixed React touch typing and duplicate navigation in the closed dialog. Final `npm run lint`, `npm run typecheck`, `npm test` (15/15), `npm run build`, `npm run test:e2e` (23/23 Chromium) and `git diff --check` passed.
 - Checked desktop and emulated phone playback, loop rollover, pause/resume, rejection, missing audio, touch navigation, keyboard controls, all five enlarged images and focus restoration. Inspected 320px gallery and dialog screenshots. Physical mobile and non-Chromium checks remain pending.
 
+## Phase 7 — RSVP integration and validation
+
+- Added the themed RSVP section, guest count validation and totals, decline reset, deadline handling, offline feedback and a repeat-opening guard. Unconfigured or invalid settings show a pending notice. The local form URL and deadline remain blank.
+- Official responder links support optional prefill of attendance and counts. Guests enter names and optional messages on Google Forms. Only the hosted confirmation can establish success. No backend, Sheet credentials or submission records were added.
+- Created `src/sections/RSVP.tsx`, `src/utils/rsvp.ts`, `src/styles/rsvp.css`, `tests/rsvp.test.ts`, `tests/rsvp.spec.ts` and [RSVP setup instructions](RSVP.md).
+- Modified `.env` (ignored), `.env.example`, `playwright.config.ts`, `src/App.tsx`, `src/config/event.ts`, `tests/event.test.ts` and `docs/PROGRESS.md`.
+- Passed `npm run lint`, `npm run typecheck`, `npm test` (19/19), `npm run build`, `npm run test:e2e` (26/26 Chromium) and `git diff --check`. Corrected the test button type. Synthetic mobile tests intercepted the handoff and checked blank, negative, fractional, zero, mixed and declining responses, double clicks, offline behavior and exact cutoff.
+- No responses sent. Hosted requirements, edits, combined counts, duplicate prevention, direct-link cutoff, confirmation, recorded values and anonymous denial of Sheet access remain unverified. Phase 8 has not started.
+
 ## Pending tasks, missing inputs and blockers
 
 Playback is enabled locally and in the build. The supplied MP3’s public usage rights are unconfirmed. Confirm permission before publishing.
@@ -170,8 +179,8 @@ Playback is enabled locally and in the build. The supplied MP3’s public usage 
 
 ## Suggested Git commit message
 
-`feat: add swipeable photo gallery and gesture-triggered invitation music`
+`feat: add RSVP validation and configurable Google Forms handoff`
 
 ## Next recommended action
 
-Wait for explicit approval before starting Phase 7 RSVP integration and validation.
+Configure the published form and deadline, verify hosted behavior and private response access, then await Phase 8 approval.

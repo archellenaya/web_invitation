@@ -1,3 +1,4 @@
+import { RSVP } from './sections/RSVP'
 import { Gallery } from './sections/Gallery'
 import { Music, type MusicHandle } from './components/ui/Music'
 import { event } from './config/event'
@@ -28,6 +29,7 @@ export default function App() {
           <Countdown />
           <EventCards />
           {event.features.gallery && <Gallery paths={event.galleryPaths} />}
+          {event.features.rsvp && <RSVP />}
         </article>
       ) : <Envelope onOpenGesture={() => music.current?.start()} onEnter={() => setEntered(true)} />}
       {event.features.music && event.musicPath && <Music ref={music} />}
