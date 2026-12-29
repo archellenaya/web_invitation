@@ -43,8 +43,11 @@ test('date-only deadlines include the entire final Manila day', () => {
 })
 
 test('hosted count options prevent sending unsupported answers', () => {
-  const choices = ['1', '2', '3']
+  const choices = ['0', '1', '2', '3']
   expect(supportedParty(choices, { adults: 2, children: 1 })).toBe(true)
-  for (const children of [0, 4]) expect(supportedParty(choices, { adults: 2, children })).toBe(false)
+  expect(supportedParty(choices, { adults: 2, children: 0 })).toBe(true)
+  expect(supportedParty(choices, { adults: 0, children: 0 })).toBe(true)
+  expect(supportedParty(choices, { adults: 4, children: 0 })).toBe(false)
+  expect(supportedParty(choices, { adults: 0, children: 4 })).toBe(false)
   expect(supportedParty([], { adults: 0, children: 0 })).toBe(true)
 })

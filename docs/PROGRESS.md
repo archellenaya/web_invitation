@@ -4,7 +4,7 @@ Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.m
 
 **Overall status** Phase 7 invitation-side checks passed. Live RSVP verification pending.
 
-**Current phase** Phase 7 remains open pending hosted form corrections and response verification.
+**Current phase** Phase 7 remains open pending hosted response and privacy verification.
 
 **Implementation progress** 60% (6 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
 
@@ -188,6 +188,14 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Modified `src/components/rsvp/DirectReply.tsx`, `src/sections/RSVP.tsx`, `tests/rsvp.spec.ts` and `docs/PROGRESS.md`.
 - Final `npm run lint`, `npm run typecheck`, `npm test` (21/21), `npm run build`, `npm run test:e2e` (28/28 Chromium) and `git diff --check` passed. Corrected a test selector that also matched the draft preview. Live response storage, privacy, duplicates and cutoff remain unverified.
 
+### Phase 7 — Updated hosted form
+
+- Rechecked the published responder page. Attendance is now Yes/No, both Guest Details dropdowns allow 0–3, and No bypasses that section. Read-only Google Forms requests returned the correct prefill values for Yes (2 adults, 0 children) and No (0, 0). No responses were sent.
+- Aligned the local and example count options. Declines and parties with one zero count now use Google Forms. Yes with no attendees stays invalid. More than three in either category still uses the private draft.
+- Modified `.env` (ignored), `.env.example`, `src/sections/RSVP.tsx`, `tests/rsvp.spec.ts`, `tests/rsvp.test.ts`, `docs/RSVP.md` and `docs/PROGRESS.md`.
+- Passed `npm run lint`, `npm run typecheck`, `npm test` (21/21), `npm run build`, `npm run test:e2e` (28/28 Chromium) and `git diff --check`. Production browser tests intercepted navigation and checked both zero-count cases, mixed and maximum counts, declines, larger parties and the deadline.
+- Only responder access was available. Skipped field storage, hosted totals and validation, confirmation, duplicate handling, direct cutoff and response Sheet permissions remain unverified. No changes to hosted settings or Phase 8.
+
 ## Pending tasks, missing inputs and blockers
 
 Playback is enabled locally and in the build. The supplied MP3’s public usage rights are unconfirmed. Confirm permission before publishing.
@@ -196,12 +204,12 @@ Playback is enabled locally and in the build. The supplied MP3’s public usage 
 | --- | --- |
 | Phase 8 | Select the sharing image. |
 | Phases 5 and 8 | Add the resort street address when supplied. Revisit the provisional end before creating calendar entries so the reception has a duration. |
-| Phase 7 | Remove Maybe and correct both required count dropdowns and decline routing. Verify hosted validation, private Sheet access, cutoff, totals, duplicates and confirmation. |
+| Phase 7 | Verify hosted validation, private Sheet access, cutoff, stored counts for declines, totals, duplicates and confirmation. |
 | Phases 9 and 10 | Arrange device checks, confirm GitHub repository and production branch, configure Render and verify the production URL. |
 
 ## Suggested Git commit message
 
-`fix: preserve RSVP drafts and allow retry after form launch errors`
+`fix: align RSVP counts and decline routing with the updated Google Form`
 
 ## Next recommended action
 

@@ -94,7 +94,9 @@ export function RSVP() {
               <p role="status">Check Google Forms for confirmation. If the form didn’t open, allow pop-ups and try again.</p>
               <button onClick={() => { locked.current = false; setOpened(false) }}>Review answers</button>
             </> : <>
-              <p>In Google Forms, check your guest counts, enter your family name and add an optional message for Aria. Choose Submit there to finish.</p>
+              <p>{answer === 'No'
+                ? 'Enter your full name in Google Forms and confirm No. Skip guest details and choose Submit to finish.'
+                : 'Enter your full name in Google Forms, then check your guest counts and add an optional message for Aria. Choose Submit there to finish.'}</p>
               <button onClick={proceed}>Continue to Google Forms ↗</button>
             </>)}
           </>
