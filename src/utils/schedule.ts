@@ -2,6 +2,21 @@ import type { event } from '../config/event'
 
 type Schedule = Pick<typeof event, 'date' | 'timezone' | 'startTime' | 'endTime'>
 
+// Keep malformed overrides from crashing the hero or scheduling a different day.
+export function calendarSettings(date: string | null, timezone: string | null) {
+  const day = new Date(date + 'T00:00:00Z')
+  const validDate = date && Number.isFinite(+day) && day.toISOString().slice(0, 10) === date
+  try {
+    if (timezone) new Intl.DateTimeFormat('en', { timeZone: timezone })
+  } catch {
+    timezone = null
+  }
+  return {
+    date: validDate ? date : '2027-01-23',
+    timezone: timezone ?? 'Asia/Manila',
+  }
+}
+
 export function validTime(value: string | null): value is string {
   return !!value && /^([01]\d|2[0-3]):[0-5]\d$/.test(value)
 }

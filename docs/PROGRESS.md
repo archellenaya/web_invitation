@@ -126,6 +126,13 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Modified `README.md`, `playwright.config.ts`, `src/config/event.ts`, `src/utils/maps.ts`, `tests/event.test.ts`, `tests/schedule.spec.ts`, `tests/schedule.test.ts`, `tests/shell.spec.ts`, `tests/wonderland.spec.ts` and `docs/PROGRESS.md`.
 - Passed `npm run lint`, `npm run typecheck`, `npm test` (9/9), `npm run build`, `npm run test:e2e` (16/16 Chromium) and `git diff --check`. Live venue assignment and schedule verification remain pending. Phase 6 has not started.
 
+### Phase 5 recheck — Calendar configuration
+
+- The repository still has no confirmed times, venues, addresses or dress code. The saved pin remains unassigned as requested. No local settings changed.
+- Reproduced an invalid timezone throwing during schedule initialization. Updated `src/config/event.ts` and `src/utils/schedule.ts` to validate calendar overrides before the hero and countdown consume them. Malformed values fall back to the confirmed January 23, 2027 date or Asia/Manila timezone.
+- Added regression coverage in `tests/schedule.test.ts` and updated `docs/PROGRESS.md`.
+- Passed `npm run lint`, `npm run typecheck`, `npm test` (10/10), `npm run build`, `npm run test:e2e` (16/16 Chromium) and `git diff --check`. Real countdown and destination checks remain pending. Phase 6 has not started.
+
 ## Pending tasks, missing inputs and blockers
 
 Playback is disabled until Phase 6 connects the opening callback to the audio player. Confirm track usage rights before publication.
@@ -140,7 +147,7 @@ Playback is disabled until Phase 6 connects the opening callback to the audio pl
 
 ## Suggested Git commit message
 
-`feat: configure Phase 5 schedule and venue maps through environment variables`
+`fix: guard invitation startup against invalid event dates and timezones`
 
 ## Next recommended action
 

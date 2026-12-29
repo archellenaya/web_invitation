@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { event } from '../src/config/event'
-import { createSchedule, displayTime } from '../src/utils/schedule'
+import { calendarSettings, createSchedule, displayTime } from '../src/utils/schedule'
 import { mapLinks } from '../src/utils/maps'
 
 const sample = { ...event, startTime: '10:00', endTime: '13:00' }
@@ -53,4 +53,12 @@ test('supported destination links work independently of embedded maps', () => {
     const mapsUrl = 'https://www.google.com/maps/' + path
     expect(mapLinks({ ...blank, mapsUrl }, false)).toEqual({ embed: null, directions: mapsUrl })
   }
+})
+
+test('malformed calendar overrides fall back to confirmed event details', () => {
+  const confirmed = { date: '2027-01-23', timezone: 'Asia/Manila' }
+  expect(calendarSettings(null, null)).toEqual(confirmed)
+  expect(calendarSettings('2027-02-30', 'Invalid/Zone')).toEqual(confirmed)
+  expect(calendarSettings('bad date', 'Asia/Manila')).toEqual(confirmed)
+  expect(calendarSettings('2027-02-01', 'Asia/Manila').date).toBe('2027-02-01')
 })

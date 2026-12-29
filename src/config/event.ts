@@ -1,3 +1,4 @@
+import { calendarSettings } from '../utils/schedule'
 import { portraits } from './assets'
 
 interface LocationDetails {
@@ -41,8 +42,7 @@ const setting = (value?: string) => value?.trim() || null
 export const event: EventConfig = {
   celebrant: 'Aria Issabelle',
   title: '1st Birthday & Dedication',
-  date: setting(env.VITE_EVENT_DATE) ?? '2027-01-23',
-  timezone: setting(env.VITE_EVENT_TIMEZONE) ?? 'Asia/Manila',
+  ...calendarSettings(setting(env.VITE_EVENT_DATE), setting(env.VITE_EVENT_TIMEZONE)),
   startTime: setting(env.VITE_EVENT_START_TIME),
   endTime: setting(env.VITE_EVENT_END_TIME),
   ceremony: {
