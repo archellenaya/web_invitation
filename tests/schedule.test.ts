@@ -17,7 +17,7 @@ test('Manila boundaries and clamping are independent of local timezone', () => {
 })
 
 test('missing or invalid settings never create a countdown', () => {
-  expect(createSchedule(event).at(0).seconds).toBeNull()
+  expect(createSchedule({ ...sample, startTime: null }).at(0).seconds).toBeNull()
   expect(createSchedule({ ...sample, startTime: '24:00' }).at(0).seconds).toBeNull()
   expect(createSchedule({ ...sample, date: '2027-02-30' }).at(0).seconds).toBeNull()
   expect(displayTime('00:15')).toBe('12:15 AM')
@@ -25,13 +25,32 @@ test('missing or invalid settings never create a countdown', () => {
   expect(displayTime('14:05')).toBe('2:05 PM')
 })
 
+const blank = { time: null, name: null, address: null, mapsUrl: null }
+
 test('rejects unsafe maps and separates directions from embeds', () => {
   for (const mapsUrl of ['javascript:alert(1)', 'https://www.google.com.evil.test/maps/place/abc', 'https://www.google.com/maps/embed']) {
-    expect(mapLinks({ ...event.ceremony, mapsUrl }, true)).toEqual({ embed: null, directions: null })
+    expect(mapLinks({ ...blank, mapsUrl }, true)).toEqual({ embed: null, directions: null })
   }
-  const place = { ...event.ceremony, address: 'A & B', embedUrl: 'https://www.google.com/maps/embed?pb=!1m1' }
+  const place = { ...blank, address: 'A & B', embedUrl: 'https://www.google.com/maps/embed?pb=!1m1' }
   expect(mapLinks(place, false)).toEqual({
     embed: null, directions: 'https://www.google.com/maps/dir/?api=1&destination=A%20%26%20B',
   })
   expect(mapLinks(place, true).embed).toBe(place.embedUrl)
+})
+
+test('empty destination links cannot override the confirmed address', () => {
+  for (const path of ['dir/', 'place/', 'search/?query=%20', 'embed?pb=!', 'unknown']) {
+    const mapsUrl = 'https://www.google.com/maps/' + path
+    expect(mapLinks({ ...blank, mapsUrl }, true)).toEqual({ embed: null, directions: null })
+    expect(mapLinks({ ...blank, mapsUrl, address: 'Test Hall' }, true).directions)
+      .toBe('https://www.google.com/maps/dir/?api=1&destination=Test%20Hall')
+  }
+})
+
+test('supported destination links work independently of embedded maps', () => {
+  for (const path of ['place/Test', 'search/?api=1&query=Test', 'dir/?api=1&destination=Test',
+    'dir//Test', '@14.5,121.0,10z', '?q=Test']) {
+    const mapsUrl = 'https://www.google.com/maps/' + path
+    expect(mapLinks({ ...blank, mapsUrl }, false)).toEqual({ embed: null, directions: mapsUrl })
+  }
 })

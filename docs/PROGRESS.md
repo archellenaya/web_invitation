@@ -118,6 +118,14 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Tested sample midnight, start, end, clamping, tab resume, invalid settings, lazy frames, two blocked map requests and independent links. The browser fixture used Los Angeles time. No sample event data was added to production.
 - Confirmed live event times and real destinations are unavailable. The checklist stays at four fully verified phases under the plan’s integration rule.
 
+### Phase 5 follow-up — Environment settings and pending pin
+
+- Added public date, timezone, start/end, ceremony and reception details, dress code, map links, embed URLs and map toggle in a local Git-ignored `.env`. Added `.env.example` with blank venue settings. The typed event configuration still supplies safe defaults.
+- Saved the supplied Maps link and matching embed URL as unprefixed local variables. Both returned HTTP 200. Per user direction, neither card is assigned the pin. Confirmed Git ignores the file and the built site excludes the saved pin ID and coordinates.
+- Rejected empty Maps destinations and kept address fallback. Adapted tests to support confirmed settings and exercised populated environment variables on an isolated Vite server instead of replacing the configuration module.
+- Modified `README.md`, `playwright.config.ts`, `src/config/event.ts`, `src/utils/maps.ts`, `tests/event.test.ts`, `tests/schedule.spec.ts`, `tests/schedule.test.ts`, `tests/shell.spec.ts`, `tests/wonderland.spec.ts` and `docs/PROGRESS.md`.
+- Passed `npm run lint`, `npm run typecheck`, `npm test` (9/9), `npm run build`, `npm run test:e2e` (16/16 Chromium) and `git diff --check`. Live venue assignment and schedule verification remain pending. Phase 6 has not started.
+
 ## Pending tasks, missing inputs and blockers
 
 Playback is disabled until Phase 6 connects the opening callback to the audio player. Confirm track usage rights before publication.
@@ -132,7 +140,7 @@ Playback is disabled until Phase 6 connects the opening callback to the audio pl
 
 ## Suggested Git commit message
 
-`feat: add Manila countdown and event cards with optional Google Maps`
+`feat: configure Phase 5 schedule and venue maps through environment variables`
 
 ## Next recommended action
 

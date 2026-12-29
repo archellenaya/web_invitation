@@ -9,11 +9,18 @@ function googleMap(value?: string | null) {
     return null
   }
   if (url.protocol !== 'https:' || url.username || url.password || url.port) return null
-  if (url.hostname === 'maps.app.goo.gl' && url.pathname.length > 1) return url
-  if (url.hostname === 'maps.google.com' && url.searchParams.get('q')) return url
-  if (['google.com', 'www.google.com'].includes(url.hostname) &&
-    /^\/maps(?:\/|\?|$)/.test(url.pathname) &&
-    (url.pathname.length > 6 || url.searchParams.get('q') || url.searchParams.get('query'))) return url
+  const param = (key: string) => url.searchParams.get(key)?.trim()
+  if (url.hostname === 'maps.app.goo.gl' && /^\/[a-zA-Z0-9_-]+\/?$/.test(url.pathname)) return url
+  if (url.hostname === 'maps.google.com' && param('q')) return url
+  if (!['google.com', 'www.google.com'].includes(url.hostname)) return null
+
+  const [, root, action, ...parts] = url.pathname.split('/')
+  if (root !== 'maps') return null
+  if (action === 'embed' && !parts.length && /^!\d+[a-z].+/i.test(param('pb') ?? '')) return url
+  if (action === 'dir' && (param('destination') || parts[1])) return url
+  if ((action === 'place' || action === 'search') && parts[0]) return url
+  if ((!action || action === 'search') && (param('q') || param('query'))) return url
+  if (/^@-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?(?:,|$)/.test(action)) return url
   return null
 }
 

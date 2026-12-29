@@ -1,4 +1,6 @@
 import { expect, test } from 'vitest'
+import { validTime } from '../src/utils/schedule'
+import { mapLinks } from '../src/utils/maps'
 import { event } from '../src/config/event'
 
 test('uses the confirmed invitation details', () => {
@@ -11,15 +13,24 @@ test('uses the confirmed invitation details', () => {
   expect(event.messages.invitation).toHaveLength(3)
 })
 
-test('leaves unconfirmed schedules, destinations and services unset', () => {
-  const location = { time: null, name: null, address: null, mapsUrl: null }
+test('configured schedule and map fields are usable when provided', () => {
+  for (const time of [event.startTime, event.endTime, event.ceremony.time, event.reception.time]) {
+    if (time !== null) expect(validTime(time)).toBe(true)
+  }
+  if (event.startTime && event.endTime) expect(event.startTime < event.endTime).toBe(true)
+  for (const place of [event.ceremony, event.reception]) {
+    if (place.mapsUrl) {
+      const links = mapLinks({ ...place, address: null, embedUrl: null }, true)
+      expect(links.directions ?? links.embed).toBeTruthy()
+    }
+    if (place.embedUrl) expect(mapLinks({ ...place, mapsUrl: null }, true).embed).toBeTruthy()
+  }
+})
+
+test('leaves unconfirmed services unset', () => {
   expect(event).toMatchObject({
-    startTime: null,
-    endTime: null,
-    ceremony: location,
-    reception: { ...location, dressCode: null },
     rsvp: { deadline: null, googleFormsUrl: null },
-    features: { maps: false, gallery: false, music: false, rsvp: false },
+    features: { gallery: false, music: false, rsvp: false },
   })
 })
 

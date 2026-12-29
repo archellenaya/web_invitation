@@ -1,4 +1,7 @@
 import { defineConfig } from '@playwright/test'
+import { loadEnv } from 'vite'
+
+Object.assign(process.env, loadEnv('production', process.cwd(), 'VITE_'))
 
 const baseURL = 'http://127.0.0.1:4173'
 export default defineConfig({
@@ -10,6 +13,21 @@ export default defineConfig({
     url: baseURL,
   }, {
     command: "npm run dev -- --mode fixture --host 127.0.0.1 --port 5174 --strictPort",
-    url: "http://127.0.0.1:5174",
+    url: 'http://127.0.0.1:5174',
+    env: {
+      VITE_EVENT_START_TIME: '10:00',
+      VITE_EVENT_END_TIME: '13:00',
+      VITE_MAPS_ENABLED: 'true',
+      VITE_CEREMONY_TIME: '10:00',
+      VITE_CHURCH_NAME: 'Test chapel',
+      VITE_CEREMONY_MAPS_URL: 'https://maps.app.goo.gl/testChapel',
+      VITE_CEREMONY_EMBED_URL: 'https://www.google.com/maps/embed?pb=!1m1',
+      VITE_RECEPTION_TIME: '11:30',
+      VITE_RECEPTION_VENUE: 'Test hall',
+      VITE_RECEPTION_ADDRESS: 'Test Hall',
+      VITE_RECEPTION_MAPS_URL: '',
+      VITE_RECEPTION_EMBED_URL: 'https://www.google.com/maps/embed?pb=!1m2',
+      VITE_DRESS_CODE: 'Pastel',
+    },
   }],
 })

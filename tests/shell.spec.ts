@@ -13,7 +13,7 @@ test('loads the production shell without errors or unconfigured actions', async 
   await expect(main.getByRole('heading', { name: event.celebrant })).toBeVisible()
   await expect(main.getByText(event.title)).toBeVisible()
   await expect(main).toHaveCSS('display', 'grid')
-  await expect(page.locator('a:not([href="#invitation"]), iframe, audio, form')).toHaveCount(0)
+  await expect(page.locator('a:not([href="#invitation"]):not(.occasion a), iframe:not(.occasion iframe), audio, form')).toHaveCount(0)
   expect(errors).toEqual([])
 })
 

@@ -1,31 +1,35 @@
 import { expect, test } from '@playwright/test'
+import { displayTime } from '../src/utils/schedule'
+import { mapLinks } from '../src/utils/maps'
 import { event } from '../src/config/event'
 
 test.use({ timezoneId: 'America/Los_Angeles', reducedMotion: 'reduce' })
 
 test('production shows only confirmed information', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-21T16:00:00Z'))
   await page.goto('/')
   await page.locator('.skip').click()
-  await expect(page.getByText('Start time to be announced')).toBeVisible()
+  await expect(page.getByRole('timer')).toHaveCount(event.startTime ? 1 : 0)
+  if (!event.startTime) await expect(page.getByText('Start time to be announced')).toBeVisible()
   await expect(page.locator('.occasion h2')).toHaveText(['Dedication Ceremony', 'First Birthday Celebration'])
   await expect(page.locator('.occasion').getByText('January 23, 2027')).toHaveCount(2)
-  await expect(page.locator('.occasion').getByText('To be announced')).toHaveCount(7)
-  await expect(page.locator('.occasion a, iframe, [role=timer]')).toHaveCount(0)
+  for (const [index, place] of [event.ceremony, event.reception].entries()) {
+    const card = page.locator('.occasion').nth(index)
+    const fields = [displayTime(place.time), place.name, place.address]
+    if (index === 1) fields.push(event.reception.dressCode)
+    await expect(card.locator('dd')).toHaveText([
+      'January 23, 2027', ...fields.map(value => value?.trim() || 'To be announced'),
+    ])
+    const { directions, embed } = mapLinks(place, event.features.maps)
+    if (directions) await expect(card.getByRole('link')).toHaveAttribute('href', directions)
+    else await expect(card.locator('a')).toHaveCount(0)
+    if (embed) await expect(card.locator('iframe')).toHaveAttribute('src', embed)
+    else await expect(card.locator('iframe')).toHaveCount(0)
+  }
 })
 
 test('sample schedule ticks, catches up and keeps both directions available without maps', async ({ page }) => {
-  // Intercept the development module only. No test settings ship in the static build.
-  const sample = {
-    ...event, startTime: '10:00', endTime: '13:00',
-    features: { ...event.features, maps: true },
-    ceremony: { time: '10:00', name: 'Test chapel', mapsUrl: 'https://maps.app.goo.gl/testChapel',
-      embedUrl: 'https://www.google.com/maps/embed?pb=!1m1' },
-    reception: { time: '11:30', name: 'Test hall', address: 'Test Hall', dressCode: 'Pastel',
-      embedUrl: 'https://www.google.com/maps/embed?pb=!1m2' },
-  }
-  await page.route('**/src/config/event.ts*', route => route.fulfill({
-    contentType: 'application/javascript', body: 'export const event = ' + JSON.stringify(sample),
-  }))
+  // The isolated Vite server receives sample environment variables from Playwright.
   const blocked: string[] = []
   await page.route('https://www.google.com/**', route => {
     blocked.push(route.request().url())
@@ -50,9 +54,13 @@ test('sample schedule ticks, catches up and keeps both directions available with
   await expect(page.getByText(event.messages.afterEvent)).toBeVisible()
   await expect(page.locator('iframe[loading=lazy]')).toHaveCount(2)
   await page.locator('.occasions').scrollIntoViewIfNeeded()
-  await expect.poll(() => blocked.sort()).toEqual([sample.ceremony.embedUrl, sample.reception.embedUrl])
+  await expect.poll(() => blocked.sort()).toEqual([
+    'https://www.google.com/maps/embed?pb=!1m1', 'https://www.google.com/maps/embed?pb=!1m2',
+  ])
   const links = page.getByRole('link', { name: 'Get Directions' })
-  await expect(links.first()).toHaveAttribute('href', sample.ceremony.mapsUrl)
+  await expect(links.first()).toHaveAttribute('href', 'https://maps.app.goo.gl/testChapel')
   await expect(links.last()).toHaveAttribute('href', /destination=Test%20Hall/)
+  await expect(page.getByText('Test chapel')).toBeVisible()
+  await expect(page.getByText('11:30 AM')).toBeVisible()
   await expect(page.getByText('Pastel')).toBeVisible()
 })

@@ -33,16 +33,33 @@ interface EventConfig {
   features: { maps: boolean; gallery: boolean; music: boolean; rsvp: boolean }
 }
 
+// Vite supplies public variables in the app. Playwright loads them in Node.
+const env = import.meta.env ?? process.env
+const setting = (value?: string) => value?.trim() || null
+
 // Public settings only. Use local HH:mm times and an ISO deadline with offset.
 export const event: EventConfig = {
   celebrant: 'Aria Issabelle',
   title: '1st Birthday & Dedication',
-  date: '2027-01-23',
-  timezone: 'Asia/Manila',
-  startTime: null,
-  endTime: null,
-  ceremony: { time: null, name: null, address: null, mapsUrl: null, embedUrl: null },
-  reception: { time: null, name: null, address: null, mapsUrl: null, embedUrl: null, dressCode: null },
+  date: setting(env.VITE_EVENT_DATE) ?? '2027-01-23',
+  timezone: setting(env.VITE_EVENT_TIMEZONE) ?? 'Asia/Manila',
+  startTime: setting(env.VITE_EVENT_START_TIME),
+  endTime: setting(env.VITE_EVENT_END_TIME),
+  ceremony: {
+    time: setting(env.VITE_CEREMONY_TIME),
+    name: setting(env.VITE_CHURCH_NAME),
+    address: setting(env.VITE_CHURCH_ADDRESS),
+    mapsUrl: setting(env.VITE_CEREMONY_MAPS_URL),
+    embedUrl: setting(env.VITE_CEREMONY_EMBED_URL),
+  },
+  reception: {
+    time: setting(env.VITE_RECEPTION_TIME),
+    name: setting(env.VITE_RECEPTION_VENUE),
+    address: setting(env.VITE_RECEPTION_ADDRESS),
+    mapsUrl: setting(env.VITE_RECEPTION_MAPS_URL),
+    embedUrl: setting(env.VITE_RECEPTION_EMBED_URL),
+    dressCode: setting(env.VITE_DRESS_CODE),
+  },
   rsvp: { deadline: null, googleFormsUrl: null },
   musicPath: '/audio/background-music.mp3',
   music: { startOn: 'open-invitation', loop: true, volume: 0.25, controls: true },
@@ -60,5 +77,5 @@ export const event: EventConfig = {
     closing: 'Thank You for Being Part of My Sweetest Adventure!',
     signature: 'With love, Aria Issabelle and Family',
   },
-  features: { maps: false, gallery: false, music: false, rsvp: false },
+  features: { maps: env.VITE_MAPS_ENABLED === 'true', gallery: false, music: false, rsvp: false },
 }

@@ -18,7 +18,7 @@ for (const [width, height] of [[360, 740], [844, 390], [1280, 900]]) {
     await expect(photo).toHaveCSS('opacity', '1')
     await expect(photo).toHaveJSProperty('complete', true)
     await expect(page.getByRole('link', { name: 'Read the invitation' })).toBeInViewport()
-    await page.getByRole('link').click()
+    await page.getByRole('link', { name: 'Read the invitation' }).click()
     const message = page.getByRole('region', { name: 'Invitation message' })
     await expect(message).toBeFocused()
     await expect(message).toBeInViewport()
