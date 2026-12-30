@@ -15,12 +15,17 @@ test('raw preview tags, noindex and favicon work without scripts', async ({ brow
   if (process.env.VITE_SITE_URL) {
     const site = new URL(process.env.VITE_SITE_URL)
     await expect(meta('og:url')).toHaveAttribute('content', site.href)
-    expect(image).toBe(new URL(process.env.VITE_PREVIEW_IMAGE || event.galleryPaths[0], site).href)
+    expect(image).toBe(new URL((process.env.VITE_PREVIEW_IMAGE || event.galleryPaths[0]).replace('.webp', '.jpg'), site).href)
   }
   const path = new URL(image!, baseURL).pathname
-  expect(event.galleryPaths).toContain(path)
+  expect(event.galleryPaths).toContain(path.replace('.jpg', '.webp'))
+  await expect(meta('og:image:type')).toHaveAttribute('content', 'image/jpeg')
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', image!)
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image')
   for (const asset of [path, '/candy.svg']) {
-    expect((await page.request.get(new URL(asset, baseURL).href)).ok()).toBe(true)
+    const response = await page.request.get(new URL(asset, baseURL).href)
+    expect(response.ok()).toBe(true)
+    if (asset === path) expect(response.headers()['content-type']).toContain('image/jpeg')
   }
   await page.close()
 })

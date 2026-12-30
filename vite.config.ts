@@ -27,25 +27,35 @@ export default defineConfig(({ mode }) => {
   }
   const photo = portraits.find(p => p.src === (env.VITE_PREVIEW_IMAGE || portraits[0].src))
   if (!photo) throw new Error('Choose a registered portrait for VITE_PREVIEW_IMAGE.')
+  const preview = photo.src.replace('.webp', '.jpg')
   const metadata: Record<string, string> = {
     'og:type': 'website',
     'og:title': "Aria Issabelle's 1st Birthday & Dedication",
     'og:description': 'Join us for a magical Candyland celebration!',
-    'og:image': site ? new URL(photo.src, site).href : photo.src,
+    'og:image': site ? new URL(preview, site).href : preview,
+    'og:image:type': 'image/jpeg',
     'og:image:alt': photo.alt,
     'og:image:width': String(photo.width),
     'og:image:height': String(photo.height),
     'event:start_time': env.VITE_EVENT_DATE || '2027-01-23',
   }
   if (site) metadata['og:url'] = site.href
+  const twitter = {
+    'twitter:card': 'summary_large_image',
+    'twitter:title': metadata['og:title'],
+    'twitter:description': metadata['og:description'],
+    'twitter:image': metadata['og:image'],
+    'twitter:image:alt': photo.alt,
+  }
   return {
     server: mode === 'fixture' ? { hmr: false, watch: null } : {},
     plugins: [react(), tailwindcss(), {
       name: 'invitation-preview',
       transformIndexHtml() {
-        return Object.entries(metadata).map(([property, content]) => ({
-          tag: 'meta', attrs: { property, content },
-        }))
+        return [
+          ...Object.entries(metadata).map(([property, content]) => ({ tag: 'meta', attrs: { property, content } })),
+          ...Object.entries(twitter).map(([name, content]) => ({ tag: 'meta', attrs: { name, content } })),
+        ]
       },
     }],
     test: { include: ['tests/**/*.test.ts'] },

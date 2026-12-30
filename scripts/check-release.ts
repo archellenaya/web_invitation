@@ -28,10 +28,10 @@ try {
     }
     await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex')
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', site.href)
-    const image = new URL(env.VITE_PREVIEW_IMAGE || '/images/aria-candyland.webp', site)
+    const image = new URL((env.VITE_PREVIEW_IMAGE || '/images/aria-candyland.webp').replace('.webp', '.jpg'), site)
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', image.href)
     const preview = await page.request.get(new URL(image.pathname, target).href)
-    assert(preview.ok() && preview.headers()['content-type']?.startsWith('image/'), 'Preview image unavailable.')
+    assert(preview.ok() && preview.headers()['content-type']?.startsWith('image/jpeg'), 'Preview image unavailable.')
 
     await page.getByRole('button', { name: 'Open Invitation' }).click()
     await expect(page.locator('.closing')).toBeVisible()
