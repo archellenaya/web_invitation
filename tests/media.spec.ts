@@ -56,6 +56,7 @@ for (const mobile of [false, true]) {
         await modal.getByLabel('Next photo').click()
       }
       await page.keyboard.press('Escape')
+      await expect(gallery.locator('dialog .photo-nav')).toHaveCount(0)
       await expect(opener).toBeFocused()
       await expect(gallery.getByText('1 of 5')).toBeVisible()
       await expect(page.locator('body')).toHaveJSProperty('scrollWidth', mobile ? 360 : 1280)

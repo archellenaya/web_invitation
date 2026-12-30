@@ -235,6 +235,14 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Pushed `f431473aaa260361e454bc4e874ce5d53d70d39a` to `archellenaya/web_invitation` on main and confirmed the remote SHA with `git ls-remote`. Staged diff checks passed. Four post-push HTTPS checks through December 30, 2026 at 08:09 Manila and a cache miss on /index.html still returned the earlier bundle. The expected `/assets/index-CSKeiw9Q.js` returned 404. The portrait and MP3 URLs returned 200, which does not confirm playback or the new UI. Public GitHub checks showed no deployment record.
 - Phase 10 remains incomplete. No authenticated Render workspace was available to inspect or update the existing service, confirm automatic deployments, inspect build logs or trigger a release. Check the connected repo, main, environment and commit in Render, then repeat the [release checks](DEPLOYMENT.md#verify-the-release) including live maps, calendars, media, sharing and RSVP on the new build.
 
+### Phase 10 — Repeatable release verification
+
+- Rechecked GitHub main at `49f9c9e` and the [live site](https://aria-web-invitation.onrender.com/). The HTML still served `index-CF4DWk9u.js` and the earlier noindex page without the expected preview tags.
+- Added `scripts/check-release.ts` and the `npm run check:release` command in `package.json`. Documented live and local modes in `docs/DEPLOYMENT.md` and updated `docs/PROGRESS.md`. Limited Tailwind discovery in `src/styles/index.css` to application sources and the HTML entry. Previously, words in Markdown generated unused CSS that changed the release bundle names.
+- Validated the Blueprint schema and ran a clean `npm ci && npm run build` with its settings and no local environment file. Output matched the workspace build byte for byte. Lint, type checking, 24/24 unit tests, production build, diff checks and the read-only Google Forms check passed. No submissions were sent.
+- The first browser run passed 107/108. Updated `tests/media.spec.ts` to wait for the dialog controls to unmount before checking the remaining photo counter. Repeated the media suite twice (36/36), then passed the complete `npm run test:e2e` suite (108/108 across Chromium, Firefox and WebKit). The clean build still matched after the test and documentation edits.
+- `npm run check:release -- --preview` passed on desktop Chromium and emulated Pixel 7. The same check on Render failed on both profiles at the bundle comparison. Expected `index-BAIEVt7c.js`. The check stops before exercising the rest of a mismatched page. Physical device checks and verification of the current release remain outstanding. No Render connection was available to inspect the active service or its logs.
+
 ## Pending tasks, missing inputs and blockers
 
 The organizer confirmed public MP3 rights and authorized publishing from main, including committing and pushing Phase 10.
@@ -247,7 +255,7 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`chore: configure Render static deployment and document invitation releases`
+`test: verify the Render release against a reproducible production build`
 
 ## Next recommended action
 

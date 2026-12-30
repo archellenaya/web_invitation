@@ -14,9 +14,11 @@ See Render’s [Static Sites guide](https://render.com/docs/static-sites), [Blue
 
 ## Verify the release
 
-Run these read-only checks from the released checkout.
+Use the released checkout with the same public settings as Render. Install Chromium with `npx playwright install chromium` and run these read-only checks. Build first so the comparison uses the current release.
 
 ```sh
+npm run build
+npm run check:release
 git rev-parse HEAD
 git ls-remote origin refs/heads/main
 curl -fsSI https://aria-web-invitation.onrender.com/
@@ -24,6 +26,8 @@ curl -fsS https://aria-web-invitation.onrender.com/
 curl -fsSI https://aria-web-invitation.onrender.com/images/aria-candyland.webp
 npm run check:rsvp
 ```
+
+The release check compares the served JavaScript filename with the local build in desktop Chrome and Pixel 7 emulation. A mismatch stops further checks for that profile and exits unsuccessfully. On a match it checks noindex, social metadata, the preview image, entry, audio, gallery and RSVP presence, both configured map and directions URLs, calendar links, keyboard focus and page width. It does not submit data, verify the actual map pins or establish the deployed Git SHA. To rehearse locally, start `npm run preview` on port 4173 and run `npm run check:release -- --preview` in another terminal. Both modes expect the approved full event configuration.
 
 - Compare the deployed commit to GitHub and compare script and stylesheet names with `dist/index.html`. Verify HTTPS, the correct title, noindex, absolute Open Graph URL and image, event date and a successful image response. Check the actual preview in a private draft without sending it. Noindex does not restrict public access.
 - On desktop and phone, test open and skip, keyboard focus, narrow layouts, reduced motion, gallery, music controls and the closing actions. Verify both map pins and directions. Import both calendar files into a test calendar and check January 23, 2027 at 10 AM Manila with distinct IDs.
