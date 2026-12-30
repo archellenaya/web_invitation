@@ -286,6 +286,14 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Lint, type checking, all 26 Vitest tests, production build and diff checks passed. No deployment.
 - All 120 browser cases passed across runs. After an interrupted run, repeated Firefox and WebKit. WebKit reported an available fallback through document.fonts.check, so the final six typography checks use each FontFace status directly. All six passed on Chromium, Firefox and WebKit.
 
+### E2 — Animated envelope, December 30, 2026
+
+- Updated `src/sections/Envelope.tsx` and `src/styles/envelope.css`. The sealed envelope floats, the heart pulses and decorative glints twinkle for less than five seconds. Framer Motion visibility tracking and the page visibility event pause idle effects. Opening lifts the flap in perspective, raises the rainbow card and scatters striped sweets and sparkles before the background fades into the welcome sky.
+- Only the final scene fade controls entry. Skip stays visible and works during the 2.44-second sequence. Reduced motion, missing animations and cancellation enter immediately. The three-second fallback remains. No changes to the hero, audio players or event settings.
+- Extended `tests/envelope.spec.ts` to cover idle motion, repeated activation with one opening audio request per player, and missing Intersection Observer. Inspected the raised flap, card and confetti in Chromium at 320 × 568. Production JS grew from 78.91 to 79.51 kB gzip compared with E1.
+- Lint, type checking, 26 unit tests, production build and diff checks passed. No physical device testing or deployment.
+- After timeouts in an initial concurrent run, all 45 targeted Playwright cases passed on the final production preview with one worker across Chromium, Firefox and WebKit (envelope, narration, responsive and welcome suites).
+
 ## Pending tasks, missing inputs and blockers
 
 The organizer confirmed public MP3 rights and authorized publishing from main, including committing and pushing Phase 10.
@@ -298,8 +306,8 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`feat: apply self-hosted Candyland typography across the invitation`
+`feat: animate the Candyland envelope and preserve instant skip and audio entry`
 
 ## Next recommended action
 
-Wait for approval of E2 (animated envelope). Keep the Render verification work separate from the enhancement sequence.
+Wait for approval of E3 (Candyland hero). Keep the Render verification work separate from the enhancement sequence.

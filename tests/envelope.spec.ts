@@ -53,3 +53,39 @@ test.describe('touch input', () => {
     expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
   })
 })
+
+test('idle motion pauses without delaying the opening sequence', async ({ page }) => {
+  const mail = page.locator('.mail')
+  await expect(mail).toHaveCSS('animation-name', 'float-letter')
+  await expect(page.locator('.seal svg')).toHaveCSS('animation-name', 'heartbeat')
+  await page.locator('.open').click()
+  await expect(mail).toHaveCSS('animation-play-state', 'paused')
+  await expect(page.locator('.skip')).toBeVisible()
+  await expect(page.getByRole('article')).toBeFocused({ timeout: 3500 })
+})
+
+test('repeated activation and skip start opening audio only once', async ({ page }) => {
+  await page.evaluate(() => {
+    const play = HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play = function () {
+      const key = this.src.includes('envelop_opening') ? 'openingCalls' : 'musicCalls'
+      document.body.dataset[key] = String(Number(document.body.dataset[key] ?? 0) + 1)
+      return play.call(this)
+    }
+  })
+  await page.locator('.open').press('Enter')
+  await page.locator('.open').press('Enter')
+  await page.locator('.skip').press('Enter')
+  await expect(page.getByRole('article')).toBeFocused()
+  await expect(page.locator('body')).toHaveAttribute('data-opening-calls', '1')
+  await expect(page.locator('body')).toHaveAttribute('data-music-calls', '1')
+})
+
+test('missing visibility observer does not block entry', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'IntersectionObserver', { value: undefined })
+  })
+  await page.reload()
+  await page.locator('.skip').click()
+  await expect(page.getByRole('article')).toBeFocused()
+})

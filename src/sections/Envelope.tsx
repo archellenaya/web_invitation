@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { inView } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
 import { Heart, MailOpen } from 'lucide-react'
 import { Candy } from '../components/decorations/Candy'
 import { event } from '../config/event'
@@ -11,6 +12,22 @@ interface Props {
 
 export function Envelope({ onEnter, onOpenGesture }: Props) {
   const scene = useRef<HTMLDivElement>(null)
+  const [visible, setVisible] = useState(true)
+  const [hidden, setHidden] = useState(document.hidden)
+  useEffect(() => {
+    const element = scene.current
+    if (!element || !window.IntersectionObserver) return
+    return inView(element, () => {
+      setVisible(true)
+      return () => setVisible(false)
+    })
+  }, [])
+
+  useEffect(() => {
+    const update = () => setHidden(document.hidden)
+    document.addEventListener('visibilitychange', update)
+    return () => document.removeEventListener('visibilitychange', update)
+  }, [])
   const started = useRef(false)
   const finished = useRef(false)
   const [opening, setOpening] = useState(false)
@@ -37,14 +54,16 @@ export function Envelope({ onEnter, onOpenGesture }: Props) {
     setOpening(true)
     stage.classList.add('opening')
     try {
-      const animations = stage.getAnimations({ subtree: true })
-      if (!animations.length) return finish()
+      // Only the final scene fade controls entry. Decorative motion runs independently.
+      const fade = stage.getAnimations().find(animation =>
+        'animationName' in animation && animation.animationName === 'handoff')
+      if (!fade) return finish()
       const timeout = window.setTimeout(finish, 3000)
       const done = () => {
         window.clearTimeout(timeout)
         finish()
       }
-      Promise.all(animations.map(animation => animation.finished)).then(done, done)
+      fade.finished.then(done, done)
     } catch {
       finish()
     }
@@ -52,7 +71,7 @@ export function Envelope({ onEnter, onOpenGesture }: Props) {
 
   return (
     <div className="entrance">
-      <div className="scene" ref={scene}>
+      <div className="scene" ref={scene} data-paused={!visible || hidden || opening}>
         <header>
           <p>{event.messages.envelope}</p>
           <h1>{event.celebrant}</h1>
@@ -60,6 +79,7 @@ export function Envelope({ onEnter, onOpenGesture }: Props) {
         <div className="mail" aria-hidden="true">
           <Candy name="candy-cane" />
           <Candy name="lollipop" />
+          <div className="glints"><i /><i /><i /><i /></div>
           <div className="paper">
             <Candy name="rainbow" />
             <strong>{event.celebrant}</strong>
@@ -76,7 +96,10 @@ export function Envelope({ onEnter, onOpenGesture }: Props) {
           <div className="seal"><Heart fill="currentColor" /></div>
           <div className="burst">
             {Array.from({ length: 24 }, (_, i) => (
-              <i key={i} style={{ rotate: i * 15 + 'deg' }}>{i % 3 === 0 && '✦'}</i>
+              <i key={i} style={{
+                rotate: i * 15 + 'deg',
+                animationDelay: 1.04 + (i % 5) * .045 + 's',
+              }}>{i % 3 === 0 && '✦'}</i>
             ))}
           </div>
         </div>
