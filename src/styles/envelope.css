@@ -109,13 +109,6 @@
 .glints i:nth-child(2) { right: -9%; top: 62%; width: 4%; }
 .glints i:nth-child(3) { right: 18%; top: -17%; background: #f9ad43; }
 .glints i:nth-child(4) { left: 22%; top: -11%; width: 4%; }
-@media (prefers-reduced-motion: no-preference) {
-  .mail { animation: float-letter 2.4s ease-in-out 2; }
-  .seal svg { animation: heartbeat 1.6s ease-in-out 3; }
-  .glints i { animation: glimmer 2s ease-in-out 2; }
-  .glints i:nth-child(even) { animation-delay: .6s; }
-  .scene[data-paused=true] :is(.mail, .seal svg, .glints i) { animation-play-state: paused; }
-}
 @keyframes float-letter { 50% { transform: translateY(-7px) rotate(-.8deg); } }
 @keyframes heartbeat {
   20%, 42% { transform: scale(1.22); }

@@ -1,3 +1,4 @@
+import { portraits } from '../src/config/assets'
 import { responderUrl, cutoff } from '../src/utils/rsvp'
 import { expect, test } from 'vitest'
 import { validTime } from '../src/utils/schedule'
@@ -40,8 +41,8 @@ test('uses an official responder link and unambiguous deadline when configured',
   })
 })
 
-test('registers five unique supplied portraits and the soundtrack', () => {
-  expect(new Set(event.galleryPaths).size).toBe(5)
+test('registers all unique supplied portraits and the soundtrack', () => {
+  expect(new Set(event.galleryPaths).size).toBe(portraits.length)
   expect(event.musicPath).toBe('/audio/background-music.mp3')
   expect(event.music).toEqual({ startOn: 'open-invitation', loop: true, volume: 0.25, controls: true })
 })

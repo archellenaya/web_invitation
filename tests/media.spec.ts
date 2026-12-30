@@ -1,4 +1,7 @@
 import { expect, test } from './browser'
+import { portraits } from '../src/config/assets'
+
+const total = portraits.length
 
 for (const mobile of [false, true]) {
   test.describe(mobile ? 'phone' : 'desktop', () => {
@@ -34,7 +37,7 @@ for (const mobile of [false, true]) {
       await gallery.scrollIntoViewIfNeeded()
       await expect(opener.locator('img')).toHaveAttribute('loading', 'lazy')
       await gallery.getByLabel('Previous photo').click()
-      await expect(gallery.getByText('5 of 5')).toBeVisible()
+      await expect(gallery.getByText(`${total} of ${total}`)).toBeVisible()
       await gallery.getByLabel('Next photo').click()
       if (mobile && browserName === 'chromium') {
         const cdp = await page.context().newCDPSession(page)
@@ -45,21 +48,21 @@ for (const mobile of [false, true]) {
         }
         await expect(page.getByRole('dialog')).toHaveCount(0)
       } else await opener.press('ArrowRight')
-      await expect(gallery.getByText('2 of 5')).toBeVisible()
+      await expect(gallery.getByText(`2 of ${total}`)).toBeVisible()
       await opener.click()
       const modal = page.getByRole('dialog')
       await expect(modal.getByLabel('Close photo')).toBeFocused()
       await page.keyboard.press('ArrowLeft')
-      await expect(modal.getByText('1 of 5')).toBeVisible()
-      for (let i = 0; i < 5; i++) {
-        await expect(modal.getByText((i + 1) + ' of 5')).toBeVisible()
+      await expect(modal.getByText(`1 of ${total}`)).toBeVisible()
+      for (let i = 0; i < total; i++) {
+        await expect(modal.getByText(`${i + 1} of ${total}`)).toBeVisible()
         await modal.getByRole('img').evaluate((img: HTMLImageElement) => img.decode())
         await modal.getByLabel('Next photo').click()
       }
       await page.keyboard.press('Escape')
       await expect(gallery.locator('dialog .photo-nav')).toHaveCount(0)
       await expect(opener).toBeFocused()
-      await expect(gallery.getByText('1 of 5')).toBeVisible()
+      await expect(gallery.getByText(`1 of ${total}`)).toBeVisible()
       await expect(page.locator('body')).toHaveJSProperty('scrollWidth', mobile ? 360 : 1280)
     })
   })

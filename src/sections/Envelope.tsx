@@ -1,5 +1,4 @@
-import { inView } from 'framer-motion'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Heart, MailOpen } from 'lucide-react'
 import { Candy } from '../components/decorations/Candy'
 import { event } from '../config/event'
@@ -12,22 +11,6 @@ interface Props {
 
 export function Envelope({ onEnter, onOpenGesture }: Props) {
   const scene = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(true)
-  const [hidden, setHidden] = useState(document.hidden)
-  useEffect(() => {
-    const element = scene.current
-    if (!element || !window.IntersectionObserver) return
-    return inView(element, () => {
-      setVisible(true)
-      return () => setVisible(false)
-    })
-  }, [])
-
-  useEffect(() => {
-    const update = () => setHidden(document.hidden)
-    document.addEventListener('visibilitychange', update)
-    return () => document.removeEventListener('visibilitychange', update)
-  }, [])
   const started = useRef(false)
   const finished = useRef(false)
   const [opening, setOpening] = useState(false)
@@ -71,7 +54,7 @@ export function Envelope({ onEnter, onOpenGesture }: Props) {
 
   return (
     <div className="entrance">
-      <div className="scene" ref={scene} data-paused={!visible || hidden || opening}>
+      <div className="scene" ref={scene}>
         <header>
           <p>{event.messages.envelope}</p>
           <h1>{event.celebrant}</h1>

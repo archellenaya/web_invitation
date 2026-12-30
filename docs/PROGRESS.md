@@ -8,6 +8,14 @@ Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.m
 
 **Implementation progress** 90% (9 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
 
+## Continuous Candyland motion · December 30, 2026
+
+- Added `useDecorationMotion` to track individual decorations across the envelope, invitation and lazy sections. CSS loops pause offscreen and in hidden tabs, retain their timing on return and respect reduced motion.
+- Added rocking gifts, a candle flicker aligned to the cake artwork, a pulsing seal, randomized sparkle timing and gentle movement throughout the scenery. Banner artwork moves independently of section headings. The candy path retains its scroll parallax.
+- Kept portraits and event details out of continuous loops. Corrected the existing month-one photo path and used its native landscape dimensions. The three supplied copies are identical, so the thumbnail and gallery share the original URL.
+- Added browser coverage for decorations entering and leaving the viewport independently. Gallery checks now follow the configured photos and image sizes.
+- Verified the production build, lint, type checking, 27 unit tests, all 59 Chromium tests and 18 focused Firefox and WebKit tests.
+
 ## Phase completion checklist
 
 - [x] 1. Project initialization and architecture

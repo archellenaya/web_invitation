@@ -1,3 +1,5 @@
+import { useDecorationMotion } from './hooks/useDecorationMotion'
+import './styles/motion.css'
 import { observeStory } from './components/decorations/observeStory'
 import { CandyTrail } from './components/decorations/CandyTrail'
 import { Narration, type NarrationHandle } from './components/ui/Narration'
@@ -32,11 +34,12 @@ function enterStory(node: HTMLElement | null) {
 }
 
 export default function App() {
+  const motionRoot = useDecorationMotion()
   const [entered, setEntered] = useState(false)
   const narration = useRef<NarrationHandle>(null)
   const music = useRef<MusicHandle>(null)
   return (
-    <main className="storybook grid place-items-center text-center">
+    <main ref={motionRoot} className="storybook grid place-items-center text-center">
       {entered ? (
         <article className="wonderland" tabIndex={-1} ref={enterStory}>
           <Hero />

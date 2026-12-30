@@ -86,8 +86,7 @@
 .direct-reply button:disabled { opacity: .6; cursor: default; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .rsvp > img { animation: cupcake-bob 1.9s ease-in-out 2 paused; }
-  .rsvp[data-floating] > img { animation-play-state: running; }
+
   .attendance-card, .rsvp button {
     transition: translate .18s, scale .18s, border-color .18s, box-shadow .18s;
   }

@@ -93,3 +93,24 @@ test('missing observers leave every section readable and links usable', async ({
     await expect(el).toHaveCSS('opacity', '1')
   }
 })
+
+test('decorations pause independently within a partially visible section', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await page.goto('/')
+  await expect(page.locator('.mail')).toHaveCSS('animation-iteration-count', 'infinite')
+  await page.locator('.skip').click()
+  const ribbon = page.locator('.welcome .ribbon')
+  const balloon = page.locator('.balloons').first()
+  await expect(balloon).toHaveCSS('animation-iteration-count', 'infinite')
+  await ribbon.evaluate(el => window.scrollBy(0, el.getBoundingClientRect().bottom + 12))
+  await expect(ribbon).toHaveCSS('animation-play-state', /^paused(, paused)?$/)
+  await expect(balloon).toHaveCSS('animation-play-state', 'running')
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await expect(ribbon).toHaveCSS('animation-play-state', 'running')
+  for (const selector of ['.gift-box', '.flame', '.heart-candy']) {
+    const item = page.locator(selector).first()
+    await item.evaluate(el => el.scrollIntoView({ block: 'center' }))
+    await expect(item).toHaveCSS('animation-iteration-count', 'infinite')
+    await expect(item).toHaveCSS('animation-play-state', 'running')
+  }
+})

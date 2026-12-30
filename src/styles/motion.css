@@ -1,0 +1,73 @@
+.candy-trail .gift-box { width: 12%; right: 25%; top: 3%; transform-origin: 50% 90%; }
+.cake { position: relative; }
+.wonderland .banner-heading::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/images/decorations/ribbon-banner.webp") center / 100% auto no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mail { animation: float-letter 4.6s ease-in-out infinite paused; }
+  .seal::after { animation: pulse 2.3s ease-in-out infinite paused; }
+  .seal svg { animation: heartbeat 2.3s ease-in-out infinite paused; }
+  .glints i { animation: glimmer var(--period, 2s) var(--phase, 0s) ease-in-out infinite paused; }
+  .magic-sparkles { animation: twinkle var(--period, 1.5s) var(--phase, 0s) ease-in-out infinite alternate paused; }
+  .welcome .ribbon { animation: ribbon-in .55s .52s ease-out backwards paused, wave 6s 1s ease-in-out infinite paused; }
+  .banner-heading::before { animation: wave 5.3s -.8s ease-in-out infinite paused; }
+  .read-on svg { animation: bob 1.3s ease-in-out infinite alternate paused; }
+  .rainbow { animation: shimmer 5s ease-in-out infinite paused; }
+  .sky .rainbow { animation: rainbow-in .95s .12s ease-out backwards paused, shimmer 6s ease-in-out infinite paused; }
+  .candy-castle { animation: bob 3.4s ease-in-out infinite alternate-reverse paused; }
+  .candy-hills { animation: bob 6.7s ease-in-out infinite alternate paused; }
+  .lollipop { animation: swing 5.8s -.7s ease-in-out infinite paused; }
+  .sky .lollipop:nth-child(2) { animation-duration: 6.7s; animation-direction: reverse; }
+  .balloons { animation: balloon-drift 7.8s ease-in-out infinite paused; }
+  .balloons:nth-child(2) { animation-duration: 9.1s; animation-direction: reverse; }
+  .cotton-candy-cloud { animation: drift 17s ease-in-out infinite paused; }
+  .cotton-candy-cloud:nth-child(2) { animation-delay: -8s; animation-duration: 21s; }
+  .candy-cane { animation: swing 7s -2s ease-in-out infinite reverse paused; }
+  .cupcake, .rsvp > img { animation: cupcake-bob 4.8s ease-in-out infinite paused; }
+  .orbit { animation: float-sweet 3.7s ease-in-out infinite alternate paused; }
+  .orbit:last-child { animation-direction: alternate-reverse; animation-duration: 4.3s; }
+  .wrapped-candy { animation: float-sweet 3.1s ease-in-out infinite alternate paused; }
+  .gift-box { animation: swing 4.9s -1s ease-in-out infinite paused; }
+  .sugar-thread { animation: shimmer 4s ease-in-out infinite paused; }
+  .chapel { animation: bob 4.2s ease-in-out infinite alternate paused; }
+  .heart-candy, .love-divider svg { animation: heart-drift 3s ease-in-out infinite alternate paused; }
+  .heart-candy:nth-child(4) { animation-delay: -2s; animation-duration: 3.6s; }
+  .flame {
+    position: absolute;
+    left: 48%;
+    top: 3%;
+    width: 5%;
+    height: 10%;
+    background: radial-gradient(ellipse at 50% 70%, white, #ffdf68 48%, #ff9624);
+    border-radius: 60% 60% 45% 45% / 85% 85% 35% 35%;
+    box-shadow: 0 0 6px #ffba38;
+    transform-origin: bottom;
+    animation: flicker .86s ease-in-out infinite alternate paused;
+  }
+
+  /* Keep each timeline intact while off screen, including during the opening. */
+  .storybook [data-moving], .banner-heading[data-moving]::before,
+  .seal[data-moving]::after { animation-play-state: running; }
+  .storybook .opening .mail, .opening .mail [data-moving], .opening .seal::after { animation-play-state: paused; }
+}
+@keyframes pulse { 20%, 42% { scale: 1.06; } 30%, 60% { scale: 1; } }
+@keyframes bob { to { translate: 0 4px; } }
+@keyframes swing { 25% { rotate: 3deg; } 75% { rotate: -3deg; } }
+@keyframes wave { 25% { rotate: .8deg; } 75% { rotate: -.8deg; } }
+@keyframes balloon-drift {
+  35% { translate: 6% -10%; transform: rotate(3deg); }
+  75% { translate: -4% -4%; transform: rotate(-2deg); }
+}
+@keyframes drift { 50% { translate: 15% 0; } }
+@keyframes twinkle { to { opacity: .35; scale: .82; } }
+@keyframes shimmer { 50% { opacity: .82; } }
+@keyframes flicker {
+  30% { transform: rotate(-9deg) scaleY(.78); opacity: .55; }
+  68% { transform: rotate(6deg) scaleY(1.08); }
+  to { transform: rotate(-3deg) scaleY(.9); opacity: .72; }
+}

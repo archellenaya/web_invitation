@@ -99,7 +99,8 @@ export function Gallery({ paths }: { paths: string[] }) {
           {photos.map((item, i) => (
             <button key={item.src} aria-label={`Photo ${i + 1}: ${item.alt}`}
               aria-current={i === index ? 'true' : undefined} onClick={() => move(i - index)}>
-              <img src={item.src.replace('/images/', '/images/responsive/384-')} width={384} height={420} loading="lazy" alt="" />
+              <img src={item.srcSet ? item.src.replace('/images/', '/images/responsive/384-') : item.src}
+                width={item.width} height={item.height} loading="lazy" alt="" />
             </button>
           ))}
         </div>

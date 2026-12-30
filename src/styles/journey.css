@@ -19,9 +19,10 @@
 .candy-trail:has(+ .closing) .sugar-thread { color: #8861bd; }
 
 /* A wider orbit keeps the extra sweets out of mobile reading columns. */
+.orbit { display: none; }
 @media (min-width: 64rem) {
-  .candy-trail::before, .candy-trail::after {
-    content: "";
+  .candy-trail .orbit {
+    display: block;
     position: absolute;
     width: 14%;
     aspect-ratio: 1;
@@ -30,7 +31,7 @@
     top: -66%;
     rotate: 32deg;
   }
-  .candy-trail::after {
+  .candy-trail .orbit:last-child {
     left: auto;
     right: -12%;
     top: 114%;
@@ -40,13 +41,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .candy-trail::before, .candy-trail::after {
-    animation: float-sweet 2.2s ease-in-out 2 alternate paused;
-  }
-  .candy-trail::after { animation-direction: alternate-reverse; }
-  .candy-trail[data-floating]::before, .candy-trail[data-floating]::after {
-    animation-play-state: running;
-  }
   .gallery[data-paused] .portrait {
     animation-play-state: paused;
   }

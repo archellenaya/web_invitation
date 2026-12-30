@@ -39,7 +39,7 @@ test('hero layers respond to scrolling and live motion preferences', async ({ pa
   const hero = page.locator('.welcome')
   await expect(hero.getByRole('heading', { name: 'Aria Issabelle', exact: true })).toHaveCount(1)
   await expect(hero.locator('h1 span')).toHaveText(['Aria', 'Issabelle'])
-  await expect(hero.locator('.rainbow')).toHaveCSS('animation-name', 'rainbow-in')
+  await expect(hero.locator('.rainbow')).toHaveCSS('animation-name', 'rainbow-in, shimmer')
   await expect(hero.locator('.read-on')).toBeInViewport({ ratio: 1 })
   const layers = hero.locator('[data-depth]')
   await page.evaluate(() => window.scrollTo(0, 140))
@@ -67,7 +67,8 @@ test('Candyland scenery and floating decorations follow the story', async ({ pag
   for (const name of ['candy-hills', 'balloons', 'cotton-candy-cloud']) {
     await expect(page.locator('.sky [data-depth] .' + name).first()).toHaveAttribute('src', '/images/decorations/' + name + '.webp')
   }
-  await expect(page.locator('.gallery h2')).toHaveCSS('background-image', /ribbon-banner/)
+  expect(await page.locator('.gallery h2').evaluate(el =>
+    getComputedStyle(el, '::before').backgroundImage)).toContain('ribbon-banner')
   const path = page.locator('.candy-trail').first()
   await path.evaluate(el => el.scrollIntoView({ block: 'center' }))
   await expect(path.locator('img').first()).toHaveAttribute('src', /candy-path.webp/)

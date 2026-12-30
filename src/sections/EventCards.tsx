@@ -77,7 +77,7 @@ function EventCard({ kinds }: { kinds: Kind[] }) {
     <section aria-label={title} className="occasion">
       <div className="venue-art" aria-hidden="true">
         {kinds.includes('ceremony') && <Candy name="chapel" lazy />}
-        {kinds.includes('reception') && <Candy name="birthday-cake" lazy />}
+        {kinds.includes('reception') && <span className="cake"><Candy name="birthday-cake" lazy /><i className="flame" /></span>}
       </div>
       <h2>{title}</h2>
       <dl>

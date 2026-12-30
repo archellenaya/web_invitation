@@ -1,3 +1,4 @@
+import { portraits } from '../src/config/assets'
 import { test, expect } from './browser'
 import { event } from '../src/config/event'
 
@@ -31,7 +32,7 @@ for (const width of [320, 1280]) {
     expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width)
     await expect(page.locator('.closing')).toBeVisible()
     for (const image of await page.locator('img').all()) {
-      if (await image.getAttribute("loading") === "lazy") await image.scrollIntoViewIfNeeded()
+      if (await image.getAttribute("loading") === "lazy") await image.evaluate(el => el.scrollIntoView({ block: "center" }))
       await expect(image).toHaveJSProperty("complete", true)
       await image.evaluate((node: HTMLImageElement) => node.decode())
     }
@@ -40,15 +41,17 @@ for (const width of [320, 1280]) {
 
 test('decodes each supplied portrait and responsive size', async ({ page }) => {
   await page.goto('/')
-  for (const path of event.galleryPaths) {
-    for (const width of [384, 768, 1097]) {
-      const src = width === 1097 ? path : path.replace('/images/', '/images/responsive/' + width + '-')
+  for (const photo of portraits) {
+    const sources = photo.srcSet?.split(', ') ?? [photo.src + ' ' + photo.width + 'w']
+    for (const source of sources) {
+      const [src, descriptor] = source.split(' ')
+      const width = parseInt(descriptor, 10)
       expect(await page.evaluate(async url => {
         const image = new Image()
         image.src = url
         await image.decode()
         return [image.naturalWidth, image.naturalHeight]
-      }, src)).toEqual([width, Math.round(width * 1200 / 1097)])
+      }, src)).toEqual([width, Math.round(width * photo.height / photo.width)])
     }
   }
 })

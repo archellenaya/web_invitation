@@ -1,4 +1,7 @@
 import { expect, test } from './browser'
+import { portraits } from '../src/config/assets'
+
+const total = portraits.length
 
 test('the card, thumbnails and lightbox share one position through rapid changes', async ({ page }) => {
   await page.goto('/')
@@ -6,10 +9,11 @@ test('the card, thumbnails and lightbox share one position through rapid changes
   const gallery = page.locator('.gallery')
   const card = gallery.locator('.photo-frame')
   const thumbs = gallery.locator('.thumbnails button')
-  await expect(thumbs).toHaveCount(5)
+  await expect(thumbs).toHaveCount(total)
   await gallery.evaluate(el => el.scrollIntoView({ block: 'center' }))
-  for (const image of await thumbs.locator('img').all()) {
-    await expect(image).toHaveAttribute('src', /responsive\/384-/)
+  for (const [index, image] of (await thumbs.locator('img').all()).entries()) {
+    const photo = portraits[index]
+    await expect(image).toHaveAttribute('src', photo.srcSet ? /responsive\/384-/ : photo.src)
     await expect(image).toHaveAttribute('loading', 'lazy')
   }
   await thumbs.nth(3).click()
@@ -18,7 +22,7 @@ test('the card, thumbnails and lightbox share one position through rapid changes
   await expect(thumbs.nth(3)).toHaveAttribute('aria-current', 'true')
   await expect(gallery.locator('.candy-pages i').nth(3)).toHaveClass('current')
   await card.focus()
-  for (let i = 0; i < 7; i++) await page.keyboard.press('ArrowLeft')
+  for (let i = 0; i < total + 2; i++) await page.keyboard.press('ArrowLeft')
   await expect(thumbs.nth(1)).toHaveAttribute('aria-current', 'true')
   await expect(gallery).toHaveCSS('--direction', '-1')
   await card.press('Enter')
@@ -58,11 +62,11 @@ test('vertical and cancelled gestures preserve the photo, horizontal swipes wrap
   await gesture(60, 130)
   await gesture(90, 0, true)
   await gesture(-20, 0)
-  await expect(page.getByText('1 of 5')).toBeVisible()
+  await expect(page.getByText(`1 of ${total}`)).toBeVisible()
   await gesture(90, 5)
-  await expect(page.getByText('5 of 5')).toBeVisible()
+  await expect(page.getByText(`${total} of ${total}`)).toBeVisible()
   await gesture(-100, 5)
-  await expect(page.getByText('1 of 5')).toBeVisible()
+  await expect(page.getByText(`1 of ${total}`)).toBeVisible()
   await page.setViewportSize({ width: 568, height: 320 })
   await card.press('Enter')
   const dialog = page.getByRole('dialog')
