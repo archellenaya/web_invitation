@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
 const decorations = [
-  '.loading-lollipop', '.loading-sparkle',
+  '.progress-sparkles', '.loading-lollipop', '.loading-sparkle',
   '.candy', '.mail', '.seal', '.seal svg', '.glints i', '.ribbon', '.banner-heading',
   '.read-on svg', '.love-divider svg', '.flame', '.sugar-thread',
 ].join(', ')

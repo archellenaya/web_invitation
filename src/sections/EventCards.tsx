@@ -105,7 +105,7 @@ function EventCard({ kinds }: { kinds: Kind[] }) {
 
 export function EventCards() {
   return (
-    <div data-narration="details" className="occasions">
+    <div id="event-details" tabIndex={-1} role="region" aria-label="Event details" data-narration="details" className="occasions">
       {sharedVenue ? <EventCard kinds={['ceremony', 'reception']} /> : <>
         <EventCard kinds={['ceremony']} />
         <EventCard kinds={['reception']} />

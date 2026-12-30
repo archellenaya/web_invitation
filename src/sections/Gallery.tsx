@@ -79,7 +79,7 @@ export function Gallery({ photos }: { photos: readonly GalleryImage[] }) {
   )
 
   return (
-    <section data-narration="gallery" className="gallery" aria-labelledby="gallery-title" onKeyDown={keyboard}
+    <section id="gallery" tabIndex={-1} data-narration="gallery" className="gallery" aria-labelledby="gallery-title" onKeyDown={keyboard}
       style={{ '--ratio': photo.width / photo.height, '--slide': slide, '--direction': direction } as CSSProperties}>
       <h2 className="banner-heading" id="gallery-title">Our Little Sweetheart</h2>
       <div className={multiple ? 'photo-stack' : undefined}>

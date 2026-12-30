@@ -1,0 +1,201 @@
+.candy-rail {
+  --rail-height: clamp(308px, 46dvh, 420px);
+  position: fixed;
+  z-index: 4;
+  right: max(1rem, env(safe-area-inset-right));
+  top: 50%;
+  translate: 0 -50%;
+  height: var(--rail-height);
+  width: 48px;
+  pointer-events: none;
+}
+.storybook:has(dialog[open]) .candy-rail { display: none; }
+
+.scroll-meter {
+  position: absolute;
+  inset: 22px auto 22px 50%;
+  width: 7px;
+  translate: -50% 0;
+  border-radius: 1rem;
+  background: linear-gradient(#ed7cb3, #b58be8, #7ccdc7, #ffbd72, #ed7cb3);
+  box-shadow: 0 0 0 3px #fffc, 0 3px 10px #8a356145;
+}
+.scroll-meter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(135deg, #fff9 0 4px, transparent 4px 10px);
+}
+.scroll-rider {
+  position: absolute;
+  inset: 0;
+  transform: translateY(var(--travel, 0%));
+}
+.scroll-rider img {
+  position: absolute;
+  width: 36px;
+  max-width: none;
+  top: -18px;
+  right: 10px;
+  rotate: 25deg;
+  filter: drop-shadow(0 1px 2px #8b315c55);
+}
+.progress-sparkles {
+  position: absolute;
+  right: 41px;
+  top: -21px;
+  font-size: 1rem;
+  color: #eb8a11;
+  text-shadow: 0 0 3px white;
+}
+.progress-sparkles::after {
+  content: "✦";
+  position: absolute;
+  font-size: .75rem;
+  color: #a84bb1;
+  left: 21px;
+  top: 21px;
+}
+.section-toggle { display: none; }
+.section-links {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.section-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 44px;
+  border-radius: 2rem;
+  pointer-events: auto;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-plum);
+}
+.section-links a::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #f9a8ca;
+  box-shadow: 0 1px 4px #732b5966;
+}
+.section-links a:nth-child(3n+2)::before { background: #b296eb; }
+.section-links a:nth-child(3n)::before { background: #61c7bd; }
+.section-links a[aria-current]::before {
+  background: #ac2664;
+  box-shadow: 0 0 0 3px #ac2664, 0 0 0 5px white;
+}
+.section-links a span {
+  position: absolute;
+  right: 100%;
+  white-space: nowrap;
+  padding: .45rem .85rem;
+  border-radius: 2rem;
+  background: white;
+  box-shadow: 0 2px 8px #64204324;
+  opacity: 0;
+  pointer-events: none;
+}
+.section-links a:is(:hover, :focus-visible) span { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .progress-sparkles { animation: twinkle 1.4s ease-in-out infinite alternate paused; }
+  .section-links a span { transition: opacity .15s; }
+}
+
+/* Keep a narrow, non-interactive track beside the reading column on small screens. */
+@media (max-width: 1149px), (max-height: 539px) {
+  .candy-rail {
+    --controls: 72px;
+    --bottom: calc(var(--controls) + max(1rem, env(safe-area-inset-bottom)));
+    --rail-height: clamp(56px, 21dvh, 140px);
+    top: auto;
+    bottom: var(--bottom);
+    right: env(safe-area-inset-right);
+    translate: none;
+    height: auto;
+  }
+  .scroll-meter {
+    position: relative;
+    inset: auto;
+    margin: 16px 10px 16px auto;
+    translate: none;
+    width: 5px;
+    height: var(--rail-height);
+    box-shadow: 0 0 0 2px #fffc, 0 1px 6px #8a356140;
+  }
+  .scroll-rider img { width: 24px; top: -12px; right: -8px; }
+  .progress-sparkles { right: 12px; top: -15px; font-size: .75rem; }
+  .progress-sparkles::after { left: 2px; top: 16px; font-size: .55rem; }
+  .section-toggle {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 3px;
+    color: var(--color-plum);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  /* Keep a full 48px tap area while exposing only a slim tab beside the timer. */
+  .section-toggle::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 3px 0 3px auto;
+    width: 25px;
+    border-radius: 1rem 0 0 1rem;
+    background: linear-gradient(145deg, white, #ffe1ef);
+    border: 2px solid white;
+    border-right: none;
+    box-shadow: 0 2px 9px #69285736;
+  }
+  .section-links {
+    display: none;
+    pointer-events: auto;
+    position: absolute;
+    bottom: 0;
+    right: 40px;
+    width: min(13rem, 100vw - 5rem - env(safe-area-inset-right));
+    height: auto;
+    max-height: calc(100dvh - var(--bottom) - max(8px, env(safe-area-inset-top)));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .45rem;
+    background: #fffafc;
+    border: 2px solid white;
+    border-radius: 1.5rem;
+    box-shadow: 0 6px 24px #69285740;
+  }
+  .section-toggle[aria-expanded=true] + .section-links { display: flex; }
+  .section-links a { justify-content: flex-start; gap: .9rem; padding: 0 1rem; }
+  .section-links a:is(:hover, :focus-visible, [aria-current]) { background: #ffe2f0; }
+  .section-links a span {
+    position: static;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+  }
+}
+@media (max-width: 440px) {
+  .candy-rail { --controls: 176px; }
+}
+
+@media (min-width: 441px) and (max-height: 460px) {
+  .section-toggle[aria-expanded=true] + .section-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: min(21rem, 100vw - 5rem - env(safe-area-inset-right));
+  }
+}
+@media (max-width: 440px) and (max-height: 380px) {
+  .candy-rail { --rail-height: max(32px, 100dvh - var(--bottom) - 96px); }
+}

@@ -1,3 +1,4 @@
+import { CandyScrollProgress } from './components/ui/CandyScrollProgress'
 import { LoadingScreen } from './components/ui/LoadingScreen'
 import { useEssentialAssets } from './hooks/useEssentialAssets'
 import { CandyEffects } from './components/decorations/CandyEffects'
@@ -47,6 +48,7 @@ export default function App() {
   return (
     <CandyEffects>
       <main ref={motionRoot} className="storybook grid place-items-center text-center">
+        {entered && <CandyScrollProgress />}
         {!loading.ready ? (
           <LoadingScreen completed={loading.completed} total={loading.total} />
         ) : entered ? (

@@ -1,4 +1,6 @@
 export const interaction = {
+  enableScrollProgress: true,
+  enableSectionNavigation: true,
   enableLoadingScreen: true,
   loadingTimeout: 4000, // milliseconds
   enablePersonalizedGreeting: true,

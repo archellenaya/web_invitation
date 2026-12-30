@@ -51,7 +51,7 @@ export function Closing({ guest }: { guest: string }) {
   }
 
   return (
-    <footer data-narration="closing" className="closing">
+    <footer id="closing" tabIndex={-1} aria-label="Closing" data-narration="closing" className="closing">
       <div className="farewell">
         <Candy name="heart-candy" lazy /><Candy name="magic-sparkles" lazy />
         <Portrait photo={portraits[3]} sizes="(max-width: 480px) 55vw, 240px" />

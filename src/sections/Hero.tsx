@@ -8,7 +8,7 @@ import { event } from '../config/event'
 
 export function Hero({ guest }: { guest: string }) {
   return (
-    <section data-narration="welcome" className="welcome" aria-labelledby="celebrant">
+    <section id="welcome" tabIndex={-1} data-narration="welcome" className="welcome" aria-labelledby="celebrant">
       <header>
         <GuestGreeting guest={guest} section="welcome" />
         <h1 id="celebrant" aria-label={event.celebrant}>

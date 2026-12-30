@@ -64,7 +64,7 @@ export function RSVP() {
   }
 
   return (
-    <section data-narration="rsvp" className="rsvp" aria-labelledby="rsvp-title">
+    <section id="rsvp" tabIndex={-1} data-narration="rsvp" className="rsvp" aria-labelledby="rsvp-title">
       <Candy name="cupcake" lazy />
       <h2 id="rsvp-title">Will You Join Our Sweet Celebration?</h2>
       {closed ? <p role="status">RSVPs are closed.</p> :

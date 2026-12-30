@@ -67,7 +67,7 @@ export function Countdown() {
     Seconds: seconds % 60,
   }
   return (
-    <section ref={section} data-narration="details" className="countdown" aria-labelledby="countdown-title">
+    <section ref={section} id="countdown" tabIndex={-1} data-narration="details" className="countdown" aria-labelledby="countdown-title">
       <div className="sugar-burst" aria-hidden="true">
         {Array.from({ length: 16 }, (_, i) => (
           <span key={i} style={{ transform: `rotate(${i * 22.5}deg)` }} />
