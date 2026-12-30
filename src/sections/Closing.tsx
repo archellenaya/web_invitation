@@ -3,7 +3,6 @@ import { ArrowUp, Share2 } from 'lucide-react'
 import { event } from '../config/event'
 import { portraits } from '../config/assets'
 import { Candy } from '../components/decorations/Candy'
-import { observeSweets } from '../components/decorations/observeSweets'
 import { Portrait } from '../components/ui/Portrait'
 import '../styles/closing.css'
 
@@ -42,7 +41,7 @@ export function Closing() {
 
   return (
     <footer data-narration="closing" className="closing">
-      <div className="farewell" ref={observeSweets}>
+      <div className="farewell">
         <Candy name="heart-candy" lazy /><Candy name="magic-sparkles" lazy />
         <Portrait photo={portraits[3]} sizes="(max-width: 480px) 55vw, 240px" />
         <Candy name="heart-candy" lazy /><Candy name="magic-sparkles" lazy />

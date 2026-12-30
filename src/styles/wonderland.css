@@ -82,9 +82,6 @@
   .stardust .magic-sparkles:nth-child(even) { animation-delay: .45s; }
   .read-on svg { animation: bob .62s 1.05s ease-in-out 6 alternate; }
   .welcome[data-paused] .sky *, .welcome[data-paused] .read-on svg { animation-play-state: paused; }
-  @supports (animation-timeline: view()) {
-    #invitation { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
-  }
 }
 @keyframes bob { to { translate: 0 6px; } }
 @keyframes name-in { from { opacity: 0; transform: translateY(.25em) scale(.93); } }
@@ -120,7 +117,6 @@
 .candy-trail > img:first-child { width: clamp(4rem, 10vw, 6rem); margin: auto; }
 .candy-trail .wrapped-candy { width: 15%; left: 10%; top: 12%; rotate: -18deg; }
 .candy-trail .magic-sparkles { width: 11%; right: 12%; bottom: 14%; }
-.candy-trail:nth-of-type(even) { transform: scaleX(-1); }
 .wonderland .candy-trail + :is(.countdown, .gallery, .closing) { margin-top: 0; }
 
 .wonderland .banner-heading {

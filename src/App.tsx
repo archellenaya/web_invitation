@@ -1,3 +1,4 @@
+import { observeStory } from './components/decorations/observeStory'
 import { CandyTrail } from './components/decorations/CandyTrail'
 import { Narration, type NarrationHandle } from './components/ui/Narration'
 import { Music, type MusicHandle } from './components/ui/Music'
@@ -11,6 +12,7 @@ import { Envelope } from './sections/Envelope'
 import { Hero } from './sections/Hero'
 import { InvitationMessage } from './sections/InvitationMessage'
 import './styles/wonderland.css'
+import './styles/journey.css'
 
 const GuestExtras = lazy(() => import('./sections/GuestExtras').catch(() => ({
   default: function LoadFailure() {
@@ -22,6 +24,13 @@ const GuestExtras = lazy(() => import('./sections/GuestExtras').catch(() => ({
   },
 })))
 
+function enterStory(node: HTMLElement | null) {
+  if (!node) return
+  node.focus({ preventScroll: true })
+  window.scrollTo(0, 0)
+  return observeStory(node)
+}
+
 export default function App() {
   const [entered, setEntered] = useState(false)
   const narration = useRef<NarrationHandle>(null)
@@ -29,12 +38,7 @@ export default function App() {
   return (
     <main className="storybook grid place-items-center text-center">
       {entered ? (
-        <article className="wonderland" tabIndex={-1} ref={node => {
-          if (node) {
-            node.focus({ preventScroll: true })
-            window.scrollTo(0, 0)
-          }
-        }}>
+        <article className="wonderland" tabIndex={-1} ref={enterStory}>
           <Hero />
           <InvitationMessage />
           <CandyTrail />

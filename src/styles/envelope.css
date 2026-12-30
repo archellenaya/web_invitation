@@ -184,7 +184,4 @@
 }
 @keyframes sky-wash { from { opacity: 0; } }
 .entrance .skip { position: relative; }
-@media (prefers-reduced-motion: no-preference) {
-  .keepsake { animation: arrive .35s ease-out; }
-}
 @keyframes arrive { from { opacity: 0; transform: translateY(10px); } }

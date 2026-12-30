@@ -1,5 +1,4 @@
-import { inView, scroll } from 'framer-motion'
-import { Fragment, useEffect, useRef } from 'react'
+import { Fragment } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { Candy } from '../components/decorations/Candy'
 import { Portrait } from '../components/ui/Portrait'
@@ -7,52 +6,8 @@ import { portraits } from '../config/assets'
 import { event } from '../config/event'
 
 export function Hero() {
-  const hero = useRef<HTMLElement>(null)
-  useEffect(() => {
-    const section = hero.current
-    if (!section || !window.IntersectionObserver) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const layers = section.querySelectorAll<HTMLElement>('[data-depth]')
-    let visible = false
-    let stop: (() => void) | undefined
-
-    function sync() {
-      if (!section) return
-      const active = visible && !document.hidden
-      section.toggleAttribute('data-paused', !active)
-      stop?.()
-      stop = undefined
-      if (reduced.matches) {
-        layers.forEach(layer => layer.style.removeProperty('transform'))
-      } else if (active) {
-        stop = scroll((progress: number) => {
-          layers.forEach(layer => {
-            layer.style.transform = `translateY(${progress * Number(layer.dataset.depth)}%)`
-          })
-        }, { target: section, offset: ['start start', 'end start'] })
-      }
-    }
-
-    const disconnect = inView(section, () => {
-      visible = true
-      sync()
-      return () => {
-        visible = false
-        sync()
-      }
-    })
-    reduced.addEventListener('change', sync)
-    document.addEventListener('visibilitychange', sync)
-    return () => {
-      disconnect()
-      stop?.()
-      reduced.removeEventListener('change', sync)
-      document.removeEventListener('visibilitychange', sync)
-    }
-  }, [])
-
   return (
-    <section ref={hero} data-narration="welcome" className="welcome" aria-labelledby="celebrant">
+    <section data-narration="welcome" className="welcome" aria-labelledby="celebrant">
       <header>
         <p>{event.messages.welcome}</p>
         <h1 id="celebrant" aria-label={event.celebrant}>

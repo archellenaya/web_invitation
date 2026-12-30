@@ -311,6 +311,14 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Updated `tests/{wonderland,schedule,closing,envelope}.spec.ts` for artwork, visibility, both venue configurations and portrait selection. The opening test now excludes later narration clips from the music count. Inspected 320, 390, 568 landscape, 768 and 1280 px previews. No physical device or deployment checks.
 - Passed `npm run lint`, `npm run typecheck`, `npm test` (26 tests), `npm run build`, `git diff --check` and byte comparisons of built artwork. The fresh Playwright run passed 131 of 135 cases. Firefox manual retry passed on rerun (132 unique passes). Firefox desktop and phone music playback and narration ducking remain unverified. Both MP3 requests returned HTTP 206, then Firefox reported OnMediaSinkAudioError. Virtual audio output did not resolve all three failures. Chromium and WebKit passed all cases. Recheck Firefox with working audio output.
 
+### E4 — Immersive scroll transitions and staggered reveals, December 30, 2026
+
+- Updated `src/App.tsx`, `src/sections/{Hero,Closing}.tsx` and `src/components/decorations/{Candy,CandyTrail}.tsx`. Replaced `observeSweets.ts` with `observeStory.ts`. One visibility observer handles the article and sections added after lazy loading. The existing narration observer and audio players remain independent.
+- Added `src/styles/journey.css` and updated `src/styles/{envelope,wonderland}.css`. Translucent sky, peach, cream, mint, lavender and pink colors blend over the Candyland landscape. Dotted curves connect the path and sweets. Framer Motion offsets the path and side artwork at different rates. Browsers with scroll timelines also move the distant landscape.
+- Staggered entrances run once per section using the Web Animations API. Focus, leaving the viewport, hiding the tab or enabling reduced motion cancels unfinished reveals. Without observers the content remains visible. Maps, event configuration, RSVP inputs, audio and portrait sources are unchanged.
+- Added `tests/journey.spec.ts` for stagger order, rapid and reverse scrolling, lazy content, focus, hidden tabs, reduced motion and missing observers. Updated `tests/closing.spec.ts` to wait for the lazy portrait request before decoding it. Inspected local previews at 320, 390, 568 landscape, 768 and 1280 px with no horizontal overflow. Physical device performance remains unverified. No deployment.
+- Lint, type checking, 26 unit tests, production build and diff checks passed. Main bundle grew from 85.35 to 85.92 kB gzip. All 144 Playwright cases passed across runs in Chromium, Firefox and WebKit. The first run passed 136. Targeted reruns verified portrait loading and Firefox MP3 playback using a temporary virtual audio output.
+
 ## Pending tasks, missing inputs and blockers
 
 The organizer confirmed public MP3 rights and authorized publishing from main, including committing and pushing Phase 10.
@@ -323,8 +331,8 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`feat: integrate Candyland scenery, candy trails and celebration artwork`
+`feat: add scroll-driven Candyland transitions and staggered section reveals`
 
 ## Next recommended action
 
-Wait for approval of E4 (scroll journey). Keep the Render verification work separate from the enhancement sequence.
+Wait for approval of E5 (animated countdown). Keep the Render verification work separate from the enhancement sequence.

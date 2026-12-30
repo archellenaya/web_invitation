@@ -1,0 +1,65 @@
+/* Let the landscape show through each wash as the story passes over it. */
+.wonderland {
+  background: linear-gradient(
+    #bde4ff70, transparent 12%, #fff3d83d 20%, #ffcca879 31%,
+    #fff2ce6b 43%, #b4f5de80 61%, #d9cbff87 79%, #ffbfdf80 100%
+  );
+}
+
+.candy-trail .sugar-thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #d67096;
+  opacity: .65;
+}
+.candy-trail:has(+ .gallery) { color: #318e83; transform: scaleX(-1); }
+.candy-trail:has(+ .gallery) .sugar-thread { color: inherit; }
+.candy-trail:has(+ .closing) .sugar-thread { color: #8861bd; }
+
+/* A wider orbit keeps the extra sweets out of mobile reading columns. */
+@media (min-width: 64rem) {
+  .candy-trail::before, .candy-trail::after {
+    content: "";
+    position: absolute;
+    width: 14%;
+    aspect-ratio: 1;
+    background: center / contain no-repeat url("/images/decorations/wrapped-candy.webp");
+    left: -13%;
+    top: -66%;
+    rotate: 32deg;
+  }
+  .candy-trail::after {
+    left: auto;
+    right: -12%;
+    top: 114%;
+    width: 10%;
+    rotate: -40deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .candy-trail::before, .candy-trail::after {
+    animation: float-sweet 2.2s ease-in-out 2 alternate paused;
+  }
+  .candy-trail::after { animation-direction: alternate-reverse; }
+  .candy-trail[data-floating]::before, .candy-trail[data-floating]::after {
+    animation-play-state: running;
+  }
+  .countdown[data-paused] dd, .gallery[data-paused] .portrait {
+    animation-play-state: paused;
+  }
+  @supports (animation-timeline: scroll()) {
+    .storybook:has(.wonderland)::before {
+      animation: landscape-glide linear both;
+      animation-timeline: scroll(root);
+      transform-origin: center bottom;
+    }
+  }
+}
+
+@keyframes landscape-glide {
+  from { transform: scale(1.075) translateY(4%); }
+  to { transform: scale(1); }
+}
