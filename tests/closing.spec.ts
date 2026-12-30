@@ -80,44 +80,48 @@ test('a shared celebration downloads once with both event names and the Manila s
   expect(ids.size).toBe(available)
 })
 
-for (const mode of ['native', 'cancel', 'clipboard', 'denied']) {
-  test('closing keyboard navigation and sharing — ' + mode, async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 740 })
-    await page.addInitScript(mode => {
-      Object.defineProperty(navigator, 'share', { value: mode === 'native' || mode === 'cancel'
-        ? async (payload: ShareData) => {
-          if (mode === 'cancel') throw new DOMException('Canceled', 'AbortError')
-          document.body.dataset.shared = payload.url
-        } : undefined })
-      Object.defineProperty(navigator, 'clipboard', { value: {
-        writeText: async (text: string) => {
-          if (mode === 'denied') throw new Error('Denied')
-          document.body.dataset.copied = text
-        },
-      } })
-    }, mode)
-    await page.goto('/?tracking=ignore')
-    await page.locator('.skip').click()
-    const closing = page.locator('.closing')
-    await closing.scrollIntoViewIfNeeded()
-    await expect(closing.getByRole('heading')).toHaveText(event.messages.closing)
-    await expect(closing.getByText(event.messages.signature)).toBeVisible()
-    const portrait = closing.getByRole('img')
-    await expect.poll(() => portrait.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
-    await portrait.evaluate((img: HTMLImageElement) => img.decode())
-    const expected = process.env.VITE_SITE_URL ? new URL(process.env.VITE_SITE_URL).href : new URL('/', page.url()).href
-    await closing.getByRole('button', { name: 'Share Invitation' }).press('Enter')
-    if (mode === 'native') await expect(page.locator('body')).toHaveAttribute('data-shared', expected)
-    if (mode === 'clipboard') await expect(page.locator('body')).toHaveAttribute('data-copied', expected)
-    if (mode === 'denied') await expect(closing.getByLabel('Invitation link')).toHaveValue(expected)
-    if (mode === 'cancel') {
-      await expect(closing.getByRole('status')).toBeEmpty()
-      await expect(page.locator('body')).not.toHaveAttribute('data-copied')
-    }
-    await closing.getByText('Back to Top').press('Enter')
-    await expect(page.getByRole('article')).toBeFocused()
-    expect(await page.evaluate(() => window.scrollY)).toBe(0)
-  })
+for (const guest of ['', 'Enaya & Díaz Family']) {
+  for (const mode of ['native', 'cancel', 'clipboard', 'denied']) {
+    test('closing keyboard navigation and sharing — ' + mode + (guest ? ' personalized' : ''), async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 740 })
+      await page.addInitScript(mode => {
+        Object.defineProperty(navigator, 'share', { value: mode === 'native' || mode === 'cancel'
+          ? async (payload: ShareData) => {
+            if (mode === 'cancel') throw new DOMException('Canceled', 'AbortError')
+            document.body.dataset.shared = payload.url
+          } : undefined })
+        Object.defineProperty(navigator, 'clipboard', { value: {
+          writeText: async (text: string) => {
+            if (mode === 'denied') throw new Error('Denied')
+            document.body.dataset.copied = text
+          },
+        } })
+      }, mode)
+      await page.goto('/?tracking=ignore' + (guest ? '&guest=++' + encodeURIComponent(guest) + '&guest=ignore' : ''))
+      await page.locator('.skip').click()
+      const closing = page.locator('.closing')
+      await closing.scrollIntoViewIfNeeded()
+      await expect(closing.getByRole('heading')).toHaveText(event.messages.closing)
+      await expect(closing.getByText(event.messages.signature)).toBeVisible()
+      const portrait = closing.getByRole('img')
+      await expect.poll(() => portrait.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+      await portrait.evaluate((img: HTMLImageElement) => img.decode())
+      const link = new URL(process.env.VITE_SITE_URL || '/', page.url())
+      if (guest) link.searchParams.set('guest', guest)
+      const expected = link.href
+      await closing.getByRole('button', { name: 'Share Invitation' }).press('Enter')
+      if (mode === 'native') await expect(page.locator('body')).toHaveAttribute('data-shared', expected)
+      if (mode === 'clipboard') await expect(page.locator('body')).toHaveAttribute('data-copied', expected)
+      if (mode === 'denied') await expect(closing.getByLabel('Invitation link')).toHaveValue(expected)
+      if (mode === 'cancel') {
+        await expect(closing.getByRole('status')).toBeEmpty()
+        await expect(page.locator('body')).not.toHaveAttribute('data-copied')
+      }
+      await closing.getByText('Back to Top').press('Enter')
+      await expect(page.getByRole('article')).toBeFocused()
+      expect(await page.evaluate(() => window.scrollY)).toBe(0)
+    })
+  }
 }
 
 test('closing motion pauses offscreen and responds to reduced motion', async ({ page }) => {

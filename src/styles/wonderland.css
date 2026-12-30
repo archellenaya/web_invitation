@@ -65,7 +65,7 @@
 #invitation p:first-of-type { font-family: var(--font-heading); font-weight: 500; font-size: clamp(1.2rem, 4vw, 1.4rem); }
 #invitation .candy-cane, #invitation .lollipop { top: 12%; }
 @media (prefers-reduced-motion: no-preference) {
-  .welcome header > p:first-child { animation: arrive .45s ease-out backwards; }
+  .welcome header > p:first-child:not(.guest-greeting) { animation: arrive .45s ease-out backwards; }
   .welcome h1 span { animation: name-in .65s cubic-bezier(.2,.8,.28,1.32) backwards; }
   .welcome time { animation: arrive .5s .72s backwards; }
   .kingdom .portrait { animation: arrive .68s .18s ease-out backwards; }

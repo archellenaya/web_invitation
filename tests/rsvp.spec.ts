@@ -55,7 +55,7 @@ test.describe('isolated RSVP fixture', () => {
       }
     })
     await page.clock.install({ time: new Date('2027-01-15T09:58:00Z') })
-    await page.goto('http://127.0.0.1:5174/')
+    await page.goto('http://127.0.0.1:5174/?guest=John%20and%20Mary')
     await page.locator('.skip').click()
     await page.locator('.rsvp').scrollIntoViewIfNeeded()
     await page.clock.pauseAt(new Date('2027-01-15T09:59:00Z'))

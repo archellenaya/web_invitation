@@ -1,15 +1,16 @@
 import { Fragment } from 'react'
 import { ChevronDown } from 'lucide-react'
+import { GuestGreeting } from '../components/ui/GuestGreeting'
 import { Candy } from '../components/decorations/Candy'
 import { Portrait } from '../components/ui/Portrait'
 import { portraits } from '../config/assets'
 import { event } from '../config/event'
 
-export function Hero() {
+export function Hero({ guest }: { guest: string }) {
   return (
     <section data-narration="welcome" className="welcome" aria-labelledby="celebrant">
       <header>
-        <p>{event.messages.welcome}</p>
+        <GuestGreeting guest={guest} section="welcome" />
         <h1 id="celebrant" aria-label={event.celebrant}>
           {event.celebrant.split(' ').map((word, index) => (
             <Fragment key={index}>

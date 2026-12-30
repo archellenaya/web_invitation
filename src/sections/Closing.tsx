@@ -13,15 +13,18 @@ function selectLink(input: HTMLInputElement) {
   })
 }
 
-export function Closing() {
+export function Closing({ guest }: { guest: string }) {
   const [status, setStatus] = useState('')
   const [manual, setManual] = useState('')
   const [busy, setBusy] = useState(false)
 
   async function share() {
     if (busy) return
-    const url = document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.content
+    const base = document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.content
       || window.location.origin + window.location.pathname
+    const invitation = new URL(base)
+    if (guest) invitation.searchParams.set('guest', guest)
+    const url = invitation.href
     const text = document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content
     setBusy(true)
     setStatus('')

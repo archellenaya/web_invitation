@@ -1,3 +1,4 @@
+import { useGuestName } from './hooks/useGuestName'
 import { useDecorationMotion } from './hooks/useDecorationMotion'
 import './styles/motion.css'
 import { observeStory } from './components/decorations/observeStory'
@@ -34,6 +35,7 @@ function enterStory(node: HTMLElement | null) {
 }
 
 export default function App() {
+  const guest = useGuestName()
   const motionRoot = useDecorationMotion()
   const [entered, setEntered] = useState(false)
   const narration = useRef<NarrationHandle>(null)
@@ -42,16 +44,16 @@ export default function App() {
     <main ref={motionRoot} className="storybook grid place-items-center text-center">
       {entered ? (
         <article className="wonderland" tabIndex={-1} ref={enterStory}>
-          <Hero />
+          <Hero guest={guest} />
           <InvitationMessage />
           <CandyTrail />
           <Countdown />
           <EventCards />
           <Suspense fallback={<p role="status">Loading invitation details…</p>}>
-            <GuestExtras />
+            <GuestExtras guest={guest} />
           </Suspense>
         </article>
-      ) : <Envelope onOpenGesture={() => {
+      ) : <Envelope guest={guest} onOpenGesture={() => {
         music.current?.start()
         narration.current?.start()
       }} onEnter={() => setEntered(true)} />}

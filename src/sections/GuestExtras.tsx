@@ -5,13 +5,13 @@ import { Closing } from './Closing'
 import { Gallery } from './Gallery'
 import { RSVP } from './RSVP'
 
-export default function GuestExtras() {
+export default function GuestExtras({ guest }: { guest: string }) {
   return (
     <>
       {event.features.gallery && galleryImages.length > 0 && <><CandyTrail /><Gallery photos={galleryImages} /></>}
       {event.features.rsvp && <RSVP />}
       <CandyTrail />
-      <Closing />
+      <Closing guest={guest} />
     </>
   )
 }

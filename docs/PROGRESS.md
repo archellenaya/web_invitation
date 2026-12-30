@@ -10,14 +10,14 @@ Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.m
 
 ## Interactive invitation enhancements · December 30, 2026
 
-**Planning complete. Awaiting Phase 1 approval.** No implementation phases have started. This sequence is separate from the original release checklist and the pending E10 audio menu.
+**Phase 1 complete.** Waiting for Phase 2 approval. This sequence is separate from the original release checklist and the pending E10 audio menu.
 
-Reviewed the project documents, React entry and lazy sections, greeting and sharing paths, motion observers, gallery, media players, event settings, artwork, fonts, audio and test coverage. The current sharing URL drops query parameters. Some candy artwork has hidden ancestors. Countdown and event details share a narration key. Music and narration already persist outside the envelope and story switch. These findings inform the [six-phase plan](IMPLEMENTATION_PLAN.md#interactive-invitation-enhancements).
+Reviewed the project documents, React entry and lazy sections, greeting and sharing paths, motion observers, gallery, media players, event settings, artwork, fonts, audio and test coverage. Before Phase 1, the sharing URL dropped query parameters. Some candy artwork has hidden ancestors. Countdown and event details share a narration key. Music and narration already persist outside the envelope and story switch. These findings inform the [six-phase plan](IMPLEMENTATION_PLAN.md#interactive-invitation-enhancements).
 
 | Phase | Deliverable | Status |
 | --- | --- | --- |
-| 1 | Personalized envelope and welcome greetings, safe sharing and initial settings | Awaiting approval |
-| 2 | Accessible interactive candies, bounded particles and optional sound | Pending |
+| 1 | Personalized envelope and welcome greetings, safe sharing and initial settings | Complete |
+| 2 | Accessible interactive candies, bounded particles and optional sound | Awaiting approval |
 | 3 | Essential asset preload and timed loading screen | Pending |
 | 4 | Scroll progress and optional section navigation | Pending |
 | 5 | Replay with preserved preferences and reset narration | Pending |
@@ -26,6 +26,14 @@ Reviewed the project documents, React entry and lazy sections, greeting and shar
 **Planning files** — [MASTER_SPECIFICATION.md](MASTER_SPECIFICATION.md#17-interactive-invitation-enhancements), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md#interactive-invitation-enhancements) and this progress record. The working tree already contained gallery changes. Planning leaves those changes intact.
 
 **Verification** — Checked document links, phase coverage, configuration names and whitespace. Application tests, lint, type checking and production build are reserved for approved implementation work. No deployment or live RSVP submission.
+
+### Phase 1 — Personalized guest greetings
+
+- Added `src/config/interaction.ts`, `src/hooks/useGuestName.ts`, `src/components/ui/GuestGreeting.tsx` and `src/styles/greeting.css`. The first guest value is normalized, bounded to 48 visible characters by default and rendered as text. Two short staggered lines respect reduced motion. Blank names retain the original copy.
+- Updated `src/App.tsx`, `src/sections/{Envelope,Hero,GuestExtras,Closing}.tsx` and `src/styles/wonderland.css`. The same guest value reaches native sharing, clipboard and manual copy. Tracking parameters are dropped. The name never supplies RSVP data or authentication.
+- Added `tests/guest.test.ts` and `tests/guest.spec.ts`. Extended `tests/closing.spec.ts` and `tests/rsvp.spec.ts` to exercise personalized sharing and fixture handoffs. Updated this tracker and [guest link instructions](EVENT_CONFIGURATION.md#personalized-greetings).
+- Passed lint, TypeScript, production build, diff checks, 33 unit tests and all 198 browser tests across Chromium, Firefox and WebKit. The production entry script measured 87.26 kB gzip and lazy GuestExtras measured 7.43 kB gzip.
+- Reviewed 320 × 568 Chromium screenshots for a family name and a long unbroken name. Both greetings wrapped within the envelope and hero. Physical device and in-app browser checks remain pending. Browser sharing was simulated. No deployment or live RSVP submission.
 
 ## Independent monthly gallery · December 30, 2026
 
@@ -400,8 +408,8 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`docs: plan six phases of interactive Candyland invitation enhancements`
+`feat: personalize envelope and welcome greetings and preserve guest links when sharing`
 
 ## Next recommended action
 
-Wait for approval of interactive invitation Phase 1, personalized guest greetings. Keep E10 and Render verification separate.
+Wait for approval of interactive invitation Phase 2, interactive candies and particle effects. Keep E10 and Render verification separate.

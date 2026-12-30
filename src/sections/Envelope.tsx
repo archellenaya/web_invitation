@@ -1,15 +1,17 @@
 import { useRef, useState } from 'react'
 import { Heart, MailOpen } from 'lucide-react'
+import { GuestGreeting } from '../components/ui/GuestGreeting'
 import { Candy } from '../components/decorations/Candy'
 import { event } from '../config/event'
 import '../styles/envelope.css'
 
 interface Props {
+  guest: string
   onEnter: () => void
   onOpenGesture?: () => void
 }
 
-export function Envelope({ onEnter, onOpenGesture }: Props) {
+export function Envelope({ guest, onEnter, onOpenGesture }: Props) {
   const scene = useRef<HTMLDivElement>(null)
   const started = useRef(false)
   const finished = useRef(false)
@@ -56,7 +58,7 @@ export function Envelope({ onEnter, onOpenGesture }: Props) {
     <div className="entrance">
       <div className="scene" ref={scene}>
         <header>
-          <p>{event.messages.envelope}</p>
+          <GuestGreeting guest={guest} section="envelope" />
           <h1>{event.celebrant}</h1>
         </header>
         <div className="mail" aria-hidden="true">

@@ -6,6 +6,14 @@ Use [the example environment file](../.env.example) as the template for an ignor
 
 [The event configuration](../src/config/event.ts) contains the celebrant, title, messages, signature, media paths, volume and feature flags. Keep the page title and description in [index.html](../index.html) and the Open Graph text in [vite.config.ts](../vite.config.ts) consistent with any copy edits. Review tests that assert approved text or specific dates when those details change.
 
+## Personalized greetings
+
+Append `?guest=Enaya%20Family` to the invitation URL to greet the Enaya Family. For two guests, use `?guest=John%20and%20Mary`. Encode a literal ampersand as `%26` and a plus sign as `%2B`. The envelope and welcome section read the first `guest` value on page load. A missing or blank name keeps the original messages.
+
+[Interaction settings](../src/config/interaction.ts) control personalization. Set `enablePersonalizedGreeting` to `false` to use generic greetings and sharing. The default `maximumGuestNameLength` is 48, capped at 100. Modern browsers count grapheme clusters. Older browsers fall back to Unicode code points. Set `animationIntensity` from 0 to 1 to adjust the greeting entrance. Zero or the browser’s reduced-motion setting disables the effect.
+
+Share Invitation includes the displayed name in the link and drops unrelated query parameters. Anyone with the URL can see or change the name, including people receiving a forwarded link. Use the base URL for a generic invitation. Avoid sensitive details in URLs. The name has no effect on RSVP, access or identity.
+
 ## Schedule and directions
 
 | Setting | Meaning |

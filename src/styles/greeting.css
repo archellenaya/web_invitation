@@ -1,0 +1,15 @@
+.guest-greeting {
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.guest-greeting span { display: block; }
+.guest-greeting span:first-child { color: #922e65; font-weight: 700; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .guest-greeting[data-animate] span { animation: greet .42s ease-out backwards; }
+  .guest-greeting[data-animate] span + span { animation-delay: .14s; }
+}
+@keyframes greet {
+  from { opacity: 0; transform: translateY(var(--greeting-lift)); }
+}
