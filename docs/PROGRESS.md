@@ -294,6 +294,14 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Lint, type checking, 26 unit tests, production build and diff checks passed. No physical device testing or deployment.
 - After timeouts in an initial concurrent run, all 45 targeted Playwright cases passed on the final production preview with one worker across Chromium, Firefox and WebKit (envelope, narration, responsive and welcome suites).
 
+### E3 — Magical Candyland hero, December 30, 2026
+
+- Updated `src/sections/Hero.tsx` and `src/styles/wonderland.css`. Framer Motion tracks scroll depth for the distant clouds and rainbow, middle castle and balloons, and foreground lollipops. Aria’s original portrait, mask and responsive image sources are unchanged. Decorative layers ignore pointer input.
+- The name appears word by word as one accessible heading. The ribbon, date and scroll cue follow. Short CSS animations reveal the rainbow, drift the clouds, float the balloons and castle, swing the sweets and twinkle around the portrait. Offscreen and hidden scenes stop tracking scroll and pause the decorative animation. Reduced motion displays the finished scene. Entry remains independent of audio playback.
+- Extended `tests/wonderland.spec.ts` for the accessible heading, opposing scroll directions, live reduced-motion changes and offscreen suspension. Inspected Chromium previews at 320, 390, 568 landscape, 768 and 1280 px. Adjusted short-phone spacing to clear the audio controls. Physical devices remain unverified.
+- Passed lint, type checking, 26 unit tests, production build, diff checks and 48 Playwright checks covering the envelope, typography, responsive layouts and hero across Chromium, Firefox and WebKit. Main JS increased from 79.51 to 85.56 kB gzip with Framer Motion scroll support. No deployment.
+- Six additional narration cases passed across runs. WebKit timed out with the default headless audio environment. Both WebKit tests passed unchanged using an isolated GStreamer registry and no PulseAudio server. Physical Safari audio remains unverified.
+
 ## Pending tasks, missing inputs and blockers
 
 The organizer confirmed public MP3 rights and authorized publishing from main, including committing and pushing Phase 10.
@@ -306,8 +314,8 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`feat: animate the Candyland envelope and preserve instant skip and audio entry`
+`feat: layer the Candyland hero with parallax and a staggered welcome`
 
 ## Next recommended action
 
-Wait for approval of E3 (Candyland hero). Keep the Render verification work separate from the enhancement sequence.
+Wait for approval of E4 (scroll journey). Keep the Render verification work separate from the enhancement sequence.

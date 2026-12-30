@@ -31,3 +31,29 @@ for (const [width, height] of [[360, 740], [844, 390], [1280, 900]]) {
     if (width === 844) expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
   })
 }
+
+test('hero layers respond to scrolling and live motion preferences', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto('/')
+  await page.locator('.skip').click()
+  const hero = page.locator('.welcome')
+  await expect(hero.getByRole('heading', { name: 'Aria Issabelle', exact: true })).toHaveCount(1)
+  await expect(hero.locator('h1 span')).toHaveText(['Aria', 'Issabelle'])
+  await expect(hero.locator('.rainbow')).toHaveCSS('animation-name', 'rainbow-in')
+  await expect(hero.locator('.read-on')).toBeInViewport({ ratio: 1 })
+  const layers = hero.locator('[data-depth]')
+  await page.evaluate(() => window.scrollTo(0, 140))
+  await expect.poll(() => layers.evaluateAll(nodes => nodes.map(node => {
+    const matrix = new DOMMatrix(getComputedStyle(node).transform)
+    return Math.sign(matrix.m42)
+  }))).toEqual([1, 1, -1])
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(hero.locator('.rainbow')).toHaveCSS('animation-name', 'none')
+  await expect.poll(() => layers.evaluateAll(nodes =>
+    nodes.every(node => getComputedStyle(node).transform === 'none'))).toBe(true)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.locator('.closing').evaluate(el => el.scrollIntoView())
+  await expect(hero.locator('.balloon').first()).toHaveCSS('animation-play-state', 'paused')
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await expect(hero.locator('.balloon').first()).toHaveCSS('animation-play-state', 'running')
+})
