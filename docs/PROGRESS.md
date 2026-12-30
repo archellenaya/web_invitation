@@ -243,6 +243,12 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - The first browser run passed 107/108. Updated `tests/media.spec.ts` to wait for the dialog controls to unmount before checking the remaining photo counter. Repeated the media suite twice (36/36), then passed the complete `npm run test:e2e` suite (108/108 across Chromium, Firefox and WebKit). The clean build still matched after the test and documentation edits.
 - `npm run check:release -- --preview` passed on desktop Chromium and emulated Pixel 7. The same check on Render failed on both profiles at the bundle comparison. Expected `index-BAIEVt7c.js`. The check stops before exercising the rest of a mismatched page. Physical device checks and verification of the current release remain outstanding. No Render connection was available to inspect the active service or its logs.
 
+### Phase 10 — Legacy Render settings
+
+- After pushing `8bbb241`, the site served another build, `index-CbS3k7xA.js`, with a relative preview image, no canonical URL, disabled maps, sample venues, a 14:00 reception and missing hosted RSVP settings. The deployed SHA could not be established from its HTML.
+- Modified `vite.config.ts`, `docs/DEPLOYMENT.md` and `docs/PROGRESS.md`. Render production builds without a site URL use the complete approved public example instead of mixing it with placeholder host values. Explicitly configured Blueprint builds retain their settings.
+- Repeated lint, type checking, 24/24 unit tests and the production build. Clean builds with the Blueprint and a simulated legacy Render environment both matched the verified `index-BAIEVt7c.js` release byte for byte across dist. Public rollout still requires verification.
+
 ## Pending tasks, missing inputs and blockers
 
 The organizer confirmed public MP3 rights and authorized publishing from main, including committing and pushing Phase 10.
@@ -255,7 +261,7 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`test: verify the Render release against a reproducible production build`
+`fix: restore approved event settings on legacy Render builds`
 
 ## Next recommended action
 

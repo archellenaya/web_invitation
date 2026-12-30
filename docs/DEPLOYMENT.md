@@ -2,6 +2,10 @@
 
 The target is [aria-web-invitation.onrender.com](https://aria-web-invitation.onrender.com/) from [archellenaya/web_invitation](https://github.com/archellenaya/web_invitation), branch `main`. Check [progress](PROGRESS.md) for the last verified release. A successful GitHub push alone does not prove a deployment.
 
+## Legacy Render environments
+
+For production builds on Render (`RENDER=true`) without `VITE_SITE_URL`, Vite uses all public event settings from the approved `.env.example` together. This replaces stale sample fields, including explicit placeholder overrides. The two shared map references resolve from the same file. To switch to host-managed settings, set the **entire** Blueprint environment including the site URL in one update. Adding just the URL disables this fallback. Keep the approved public example and Blueprint synchronized. Local development and fixture settings are unaffected.
+
 ## Configure the service
 
 1. Sign in to the Render workspace that owns the existing hostname. Locate the Static Site and record its service ID, current successful deploy, commit and public environment settings. Confirm the GitHub integration has access to this repository. Check whether a Blueprint already manages the site.

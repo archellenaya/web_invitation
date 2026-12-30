@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { parseEnv } from 'node:util'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vitest/config'
@@ -5,6 +7,17 @@ import { loadEnv } from 'vite'
 import { portraits } from './src/config/assets.ts'
 
 export default defineConfig(({ mode }) => {
+  // Older Render services still have sample venues and no canonical URL.
+  // Use the complete approved profile together to avoid mixing two schedules.
+  if (mode === 'production' && process.env.RENDER === 'true' && !process.env.VITE_SITE_URL) {
+    const profile = parseEnv(readFileSync('.env.example', 'utf8'))
+    for (const [key, value] of Object.entries(profile)) {
+      if (key.startsWith('VITE_') && value !== undefined) {
+        process.env[key] = value.replace(/\$\{(SAVED_MAPS_URL|SAVED_EMBED_URL)\}/g,
+          (_, name: string) => profile[name] ?? '')
+      }
+    }
+  }
   const env = loadEnv(mode, process.cwd())
   const site = env.VITE_SITE_URL ? new URL(env.VITE_SITE_URL) : null
   if (site && (site.protocol !== 'https:' || site.username || site.password || site.search || site.hash)) {
