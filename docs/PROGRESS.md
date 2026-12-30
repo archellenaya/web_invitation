@@ -333,6 +333,13 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Extended `tests/journey.spec.ts` and `tests/schedule.spec.ts` to check each reveal, stationary maps, custom instructions and swatch interaction. Inspected touch previews at 320, 360, 382, 390, 568 landscape, 768 and 1280 px. Selection did not change panel height or cause horizontal overflow. Physical device checks remain pending. No deployment.
 - Lint, type checking, 26 unit tests, production build and diff checks passed. All 150 browser tests passed with temporary virtual audio output. After the final prompt and narrow-panel layout adjustments, the rebuilt site passed all 30 targeted journey, schedule and responsive checks in Chromium, Firefox and WebKit. Main JavaScript grew from 86.25 to 86.48 kB gzip.
 
+### E7 — Interactive photo album, December 30, 2026
+
+- Updated `src/sections/Gallery.tsx` and `src/styles/media.css`. The stacked album uses the existing five portraits with their original proportions and alternative text. Lazy thumbnails request the existing 384 px WebP variants. The active thumbnail, wrapped-candy indicator, count and native dialog share one photo index.
+- Horizontal swipes, arrow keys and navigation buttons wrap in both directions. A Framer Motion spring drives directional slide transitions with an easing fallback. The dialog animates open and closed, returns focus to the photo and honors reduced motion. Regular vertical gestures remain available for page scrolling.
+- Extended `tests/gallery.test.ts` and added `tests/gallery.spec.ts` for single and empty albums, rapid changes, gestures, keyboard focus, sizing, lightbox behavior and fixed audio controls. Inspected touch previews at 320, 360, 390, 440, 441, 568 landscape, 640, 768 and 1280 px. Adjusted spacing to prevent the fixed controls from covering the last thumbnail or next arrow. Physical Android and iOS checks remain pending. No deployment.
+- Lint, type checking, 27 unit tests, production build and diff checks passed. After the initial run stopped, separate final runs passed all 159 browser cases (53 each in Chromium, Firefox and WebKit) with temporary virtual audio output. Main JavaScript grew from 86.48 to 86.50 kB gzip and lazy GuestExtras from 4.31 to 6.37 kB gzip.
+
 ## Pending tasks, missing inputs and blockers
 
 The organizer confirmed public MP3 rights and authorized publishing from main, including committing and pushing Phase 10.
@@ -345,8 +352,8 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`feat: animate event details and add accessible dress code swatches`
+`feat: add a stacked Candyland album with spring swipes and thumbnail navigation`
 
 ## Next recommended action
 
-Wait for approval of E7 (photo album). Keep the Render verification work separate from the enhancement sequence.
+Wait for approval of E8 (RSVP interactions). Keep the Render verification work separate from the enhancement sequence.

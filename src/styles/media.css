@@ -55,9 +55,97 @@ html:has(.gallery dialog[open]) { overflow: hidden; }
 }
 .music-control:hover { background: #922e65; color: white; }
 .music-control:disabled { cursor: default; background: #655467; }
-@media (prefers-reduced-motion: no-preference) {
-  .gallery .portrait { animation: arrive .3s ease-out; }
+.photo-stack {
+  position: relative;
+  isolation: isolate;
+  perspective: 60rem;
+  margin-block: 2.25rem 1.65rem;
 }
+.photo-stack::before, .photo-stack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 5px solid white;
+  border-radius: 2.5rem;
+  background: var(--color-mint);
+  box-shadow: 0 6px 14px #69285726;
+  transform: translateZ(-1rem) rotate(-7deg);
+}
+.photo-stack::after {
+  background: var(--color-lavender);
+  transform: translateZ(-.5rem) rotate(6deg);
+}
+.gallery .photo-frame, .enlargement {
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.enlargement { width: fit-content; margin: auto; border-radius: 1.6rem; }
+.candy-pages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .7rem;
+  height: 1.25rem;
+}
+.candy-pages i {
+  position: relative;
+  width: .6rem;
+  height: .6rem;
+  border-radius: 50%;
+  background: var(--color-lavender);
+  box-shadow: inset 0 -2px #69285730, 0 0 0 1px white;
+}
+.candy-pages .current {
+  background: repeating-linear-gradient(60deg, #d33983 0 4px, white 4px 6px);
+  scale: 1.35;
+}
+.candy-pages .current::before, .candy-pages .current::after {
+  content: "";
+  position: absolute;
+  inset: 10% 105% 10% auto;
+  width: 45%;
+  background: #d33983;
+  clip-path: polygon(0 0, 100% 36%, 100% 64%, 0 100%);
+}
+.candy-pages .current::after { inset-inline: 105% auto; rotate: 180deg; }
+.thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(6px, 2vw, 12px);
+  margin-top: 1.4rem;
+}
+.thumbnails button {
+  width: clamp(48px, 14vw, 66px);
+  background: white;
+  padding: 3px;
+  border-radius: 24%;
+  box-shadow: 0 4px 8px #69285721;
+}
+.thumbnails img { width: 100%; height: auto; border-radius: 20%; }
+.thumbnails button[aria-current] {
+  box-shadow: 0 0 0 3px #ab326f, 0 6px 12px #69285736;
+  translate: 0 -5px;
+}
+.thumbnails button:focus-visible { outline-offset: 6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .gallery .portrait { animation: album-slide .45s cubic-bezier(.2,.85,.35,1.13); }
+  @supports (animation-timing-function: linear(0, 1)) {
+    .gallery .portrait { animation: album-slide var(--slide); }
+  }
+  .thumbnails button, .candy-pages i { transition: translate .25s ease, scale .25s ease; }
+  .thumbnails button:hover { translate: 0 -5px; }
+  .gallery dialog[open] { animation: album-open .24s ease-out; }
+  .gallery dialog[open]::backdrop { animation: album-dim .24s ease-out; transition: opacity .17s; }
+  .gallery dialog[data-closing]::backdrop { opacity: 0; }
+}
+@keyframes album-slide {
+  from { transform: perspective(50rem) translateX(calc(var(--direction) * 38%)) rotateY(calc(var(--direction) * 15deg)); opacity: .45; }
+  to { transform: perspective(50rem) translateX(0) rotateY(0); opacity: 1; }
+}
+@keyframes album-open { from { opacity: 0; transform: scale(.93); } }
+@keyframes album-dim { from { opacity: 0; } }
 
 .voice-controls {
   position: fixed;
@@ -95,4 +183,29 @@ html:has(.gallery dialog[open]) { overflow: hidden; }
     flex-direction: column;
   }
   .voice-controls [role=status]:not(:empty) { right: 3.5rem; bottom: 0; }
+}
+
+/* Keep album controls clear of the fixed audio buttons as the page scrolls. */
+@media (max-width: 760px) {
+  .gallery {
+    --audio-space: 188px;
+    --album-width: min(396px, 100vw - var(--audio-space) - 10px);
+  }
+  .gallery > .photo-nav, .thumbnails {
+    position: relative;
+    width: var(--album-width);
+    margin-inline: auto;
+    left: min(0px, (100vw - var(--album-width)) / 2 - var(--audio-space));
+  }
+  .gallery > .photo-nav { gap: 1rem; }
+  .thumbnails { gap: clamp(4px, (var(--album-width) - 220px) / 16, 10px); }
+  .thumbnails button {
+    flex: 1 1 44px;
+    max-width: 66px;
+    min-width: 44px;
+  }
+  .photo-frame svg { left: 1.5rem; right: auto; }
+}
+@media (max-width: 440px) {
+  .gallery { --audio-space: 74px; }
 }
