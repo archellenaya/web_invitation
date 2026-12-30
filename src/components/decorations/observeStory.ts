@@ -7,7 +7,7 @@ const parts = [
   '.venue-art img', '.occasion dl > div',
   '.gallery h2', '.gallery .photo-frame', '.gallery .photo-nav',
   '.rsvp > img', '.rsvp h2', '.rsvp legend',
-  '.farewell', '.closing h2', '.closing h2 + p',
+  '.farewell', '.closing h2', '.closing .signature', '.love-divider',
   '.candy-trail > img:first-child',
 ].join(', ')
 
@@ -15,8 +15,20 @@ function reveal(scene: HTMLElement) {
   if (!scene.animate || scene.matches(':focus-within')) return []
   const targets = scene.matches('.occasion h2, .dress-code, .occasion a')
     ? [scene] : Array.from(scene.querySelectorAll<HTMLElement>(parts))
-  return targets.map((part, index) =>
-    part.animate([
+  const closing = scene.classList.contains('closing')
+  return targets.map((part, index) => {
+    if (closing) {
+      const start = part.matches('.signature')
+        ? 'translateX(-12px) rotate(-3deg)' : 'translateY(12px) scale(.96)'
+      return part.animate([
+        { opacity: .4, transform: start },
+        { opacity: 1, transform: 'none' },
+      ], {
+        id: 'storybook-reveal', duration: 600, delay: index * 210,
+        fill: 'backwards', easing: 'cubic-bezier(.2,.8,.25,1)',
+      })
+    }
+    return part.animate([
       { opacity: .45, transform: part.matches('.venue-art img')
         ? `translateY(18px) rotate(${index ? 7 : -7}deg) scale(.8)` : 'translateY(14px)' },
       { opacity: 1, transform: 'translateY(0)' },
@@ -26,7 +38,8 @@ function reveal(scene: HTMLElement) {
       delay: part.matches('.occasion h2, .occasion a.calendar') ? 120 : Math.min(index, 4) * 85,
       fill: 'backwards',
       easing: 'cubic-bezier(.2,.75,.25,1)',
-    }))
+    })
+  })
 }
 
 function followScroll(scene: HTMLElement) {

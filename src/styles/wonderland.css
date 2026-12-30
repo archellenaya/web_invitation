@@ -133,12 +133,11 @@
   text-shadow: 0 1px 1px white;
 }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.candy-trail, .farewell) .candy {
+  .candy-trail .candy {
     animation: float-sweet 2.25s ease-in-out 2 alternate;
     animation-play-state: paused;
   }
-  :is(.candy-trail, .farewell) .magic-sparkles { animation-name: twinkle; animation-duration: 1.2s; animation-iteration-count: 4; }
-  .farewell .heart-candy:nth-child(4) { animation-direction: alternate-reverse; }
+  .candy-trail .magic-sparkles { animation-name: twinkle; animation-duration: 1.2s; animation-iteration-count: 4; }
   [data-floating] .candy { animation-play-state: running; }
 }
 @keyframes float-sweet { to { transform: translateY(-12%) rotate(9deg); } }

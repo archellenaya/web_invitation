@@ -118,3 +118,86 @@ for (const mode of ['native', 'cancel', 'clipboard', 'denied']) {
     expect(await page.evaluate(() => window.scrollY)).toBe(0)
   })
 }
+
+test('closing motion pauses offscreen and responds to reduced motion', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('.skip').click()
+  const closing = page.locator('.closing')
+  const portrait = closing.locator('.portrait')
+  await closing.evaluate(el => el.scrollIntoView())
+  await expect(portrait).toHaveCSS('animation-name', 'farewell-float')
+  await expect(portrait).toHaveCSS('animation-play-state', 'running')
+  await expect(closing.locator('.magic-sparkles').first()).toHaveCSS('animation-name', 'twinkle')
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await expect(portrait).toHaveCSS('animation-play-state', 'paused')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await closing.evaluate(el => el.scrollIntoView())
+  await expect(portrait).toHaveCSS('animation-name', 'none')
+  await expect(closing.locator('.signature')).toHaveCSS('opacity', '1')
+  await expect(closing.getByRole('button').first()).toHaveCSS('transition-duration', '0s')
+})
+
+test('keyboard sharing keeps one request active and recovers from a rejected native sheet', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { value: () => {
+      document.body.dataset.requests = String(Number(document.body.dataset.requests || 0) + 1)
+      return new Promise((_, reject) => {
+        window.addEventListener('reject-share', () => reject(new Error('Unavailable')), { once: true })
+      })
+    } })
+    Object.defineProperty(navigator, 'clipboard', { value: {
+      writeText: async () => { throw new Error('Denied') },
+    } })
+  })
+  await page.goto('/')
+  await page.locator('.skip').click()
+  const closing = page.locator('.closing')
+  const share = closing.getByRole('button', { name: 'Share Invitation' })
+  await closing.evaluate(el => el.scrollIntoView())
+  await share.press('Enter')
+  await expect(share).toHaveAttribute('aria-busy', 'true')
+  await expect(share).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('body')).toHaveAttribute('data-requests', '1')
+  await page.evaluate(() => window.dispatchEvent(new Event('reject-share')))
+  await expect(share).toBeEnabled()
+  const link = closing.getByLabel('Invitation link')
+  await link.click()
+  await expect.poll(() => link.evaluate((input: HTMLInputElement) =>
+    input.selectionStart === 0 && input.selectionEnd === input.value.length)).toBe(true)
+  await closing.getByRole('button', { name: 'Back to Top' }).click()
+  await expect(page.getByRole('article')).toBeFocused()
+})
+
+test.describe('closing touch controls', () => {
+  test.use({ hasTouch: true, reducedMotion: 'reduce', viewport: { width: 320, height: 568 } })
+
+  test('both actions remain clear of audio buttons at the end of the page', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'share', { value: async () => {
+        document.body.dataset.tapped = 'true'
+      } })
+    })
+    await page.goto('/')
+    await page.locator('.skip').tap()
+    const closing = page.locator('.closing')
+    await closing.evaluate(el => el.scrollIntoView())
+    await closing.getByRole('button', { name: 'Share Invitation' }).tap()
+    await expect(page.locator('body')).toHaveAttribute('data-tapped', 'true')
+    for (const width of [320, 360, 390, 568, 768, 1280]) {
+      await page.setViewportSize({ width, height: width === 568 ? 320 : 740 })
+      expect(await closing.evaluate(el => {
+        window.scrollTo(0, document.body.scrollHeight)
+        const audio = document.querySelectorAll('.voice-controls, .music-control')
+        const limit = Math.min(...Array.from(audio, item => item.getBoundingClientRect().top))
+        return Array.from(el.querySelectorAll('button')).every(button => {
+          const box = button.getBoundingClientRect()
+          return box.top >= 0 && box.bottom <= limit && box.height >= 44
+        })
+      }), width + 'px').toBe(true)
+    }
+    await closing.getByRole('button', { name: 'Back to Top' }).tap()
+    await expect(page.getByRole('article')).toBeFocused()
+    expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  })
+})

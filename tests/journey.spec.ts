@@ -44,7 +44,10 @@ test('staggered reveals run once, including lazy sections, without moving maps',
   await gallery.evaluate(el => el.scrollIntoView({ block: 'center' }))
   await expect(gallery.locator('h2')).toHaveAttribute('data-runs', '1')
   await page.locator('.closing').evaluate(el => el.scrollIntoView())
-  await expect(page.locator('.closing h2')).toHaveAttribute('data-runs', '1')
+  await expect(page.locator('.closing .love-divider')).toHaveAttribute('data-runs', '1')
+  const stages = await page.locator('.closing > [data-runs]').evaluateAll(nodes =>
+    nodes.map(n => [n.className || n.tagName, Number(n.dataset.delay)]))
+  expect(stages).toEqual([['farewell', 0], ['H2', 210], ['signature', 420], ['love-divider', 630]])
   await page.evaluate(() => {
     window.scrollTo(0, 0)
     document.querySelector('.rsvp')?.scrollIntoView()

@@ -347,6 +347,13 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Extended `tests/rsvp.spec.ts` for touch, keyboard navigation, focus, reduced motion and audio control clearance. Checked touch previews at 320, 360, 390, 568 landscape, 768 and 1280 px. Adjusted the form width and position to keep the controls clear. Physical device testing remains pending. No deployment.
 - Passed lint, type checking, 27 unit tests, the production build and diff checks. After correcting WebKit focus feedback, all 165 browser tests passed in separate runs (55 each in WebKit, Firefox and Chromium) with temporary virtual audio output. Main JavaScript grew from 86.50 to 86.51 kB gzip and lazy GuestExtras from 6.37 to 6.80 kB gzip.
 
+### E9 — Magical farewell, December 30, 2026
+
+- Updated `src/sections/Closing.tsx`, `src/components/decorations/observeStory.ts` and `src/styles/{closing,wonderland}.css`. The existing portrait floats between two candy hearts and twinkling sparkles. The portrait, configured thank-you, signature and heart divider enter in sequence. Motion pauses out of view, ends within five seconds and respects reduced motion.
+- Added hover, focus and press feedback to Share Invitation and Back to Top. Kept focus during sharing, prevented duplicate share requests and preserved cancellation, clipboard and manual-copy behavior. WebKit placed the caret after click handling in the fallback field. The focused field now selects the entire URL on the next frame.
+- Extended `tests/closing.spec.ts` and `tests/journey.spec.ts` for stage order, reduced motion, offscreen pause, repeated activation, rejected sharing, link selection, focus return and touch clearance. Checked local layouts at 320, 360, 390, 568 landscape, 768 and 1280 px. No horizontal overflow. Physical device checks remain pending. Sharing was simulated. No deployment.
+- Passed lint, type checking, production build, diff checks and 27 unit tests. All 174 browser cases passed across runs with temporary virtual audio output. Chromium and Firefox passed 58 each. WebKit passed 57 of 58 initially and all 12 targeted closing and journey checks after the link selection fix. Main JavaScript grew from 86.51 to 86.61 kB gzip and lazy GuestExtras from 6.80 to 6.92 kB gzip.
+
 ## Pending tasks, missing inputs and blockers
 
 The organizer confirmed public MP3 rights and authorized publishing from main, including committing and pushing Phase 10.
@@ -359,8 +366,8 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`feat: add accessible Candyland RSVP cards and animated guest fields`
+`feat: animate Aria’s farewell and improve invitation sharing controls`
 
 ## Next recommended action
 
-Wait for approval of E9 (farewell). Keep the Render verification work separate from the enhancement sequence.
+Wait for approval of E10 (audio menu and final review). Keep the Render verification work separate from the enhancement sequence.

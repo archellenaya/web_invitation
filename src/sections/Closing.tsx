@@ -1,10 +1,17 @@
 import { useState } from 'react'
-import { ArrowUp, Share2 } from 'lucide-react'
+import { ArrowUp, Heart, Share2 } from 'lucide-react'
 import { event } from '../config/event'
 import { portraits } from '../config/assets'
 import { Candy } from '../components/decorations/Candy'
 import { Portrait } from '../components/ui/Portrait'
 import '../styles/closing.css'
+
+function selectLink(input: HTMLInputElement) {
+  // WebKit can place the caret after the click handler has run.
+  requestAnimationFrame(() => {
+    if (document.activeElement === input) input.setSelectionRange(0, input.value.length)
+  })
+}
 
 export function Closing() {
   const [status, setStatus] = useState('')
@@ -12,6 +19,7 @@ export function Closing() {
   const [busy, setBusy] = useState(false)
 
   async function share() {
+    if (busy) return
     const url = document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.content
       || window.location.origin + window.location.pathname
     const text = document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content
@@ -47,12 +55,13 @@ export function Closing() {
         <Candy name="heart-candy" lazy /><Candy name="magic-sparkles" lazy />
       </div>
       <h2>{event.messages.closing}</h2>
-      <p>{event.messages.signature}</p>
-      <button onClick={share} disabled={busy}><Share2 aria-hidden="true" size={19} /> Share Invitation</button>
+      <p className="signature">{event.messages.signature}</p>
+      <div className="love-divider" aria-hidden="true"><Heart size={16} fill="currentColor" /></div>
+      <button className="share-invitation" onClick={share} aria-disabled={busy} aria-busy={busy}><Share2 aria-hidden="true" size={19} /> Share Invitation</button>
       <p role="status">{status}</p>
       {manual && <input readOnly aria-label="Invitation link" value={manual}
-        onFocus={e => e.target.select()} onClick={e => e.currentTarget.select()} />}
-      <button onClick={() => {
+        onFocus={e => selectLink(e.currentTarget)} onClick={e => selectLink(e.currentTarget)} />}
+      <button className="return-top" onClick={() => {
         document.querySelector<HTMLElement>('article.wonderland')?.focus({ preventScroll: true })
         window.scrollTo(0, 0)
       }}><ArrowUp aria-hidden="true" size={18} /> Back to Top</button>
