@@ -24,6 +24,21 @@ test('staggered reveals run once, including lazy sections, without moving maps',
 
   await page.locator('.occasions').evaluate(el => el.scrollIntoView({ block: 'start' }))
   await expect(page.locator('.occasion h2').first()).toHaveAttribute('data-runs', '1')
+  for (const card of await page.locator('.occasion').all()) {
+    await card.locator('.venue-art').scrollIntoViewIfNeeded()
+    for (const image of await card.locator('.venue-art img').all()) {
+      await expect(image).toHaveAttribute('data-runs', '1')
+    }
+    await card.locator('dl').scrollIntoViewIfNeeded()
+    const rows = card.locator('dl > div')
+    await expect(rows.last()).toHaveAttribute('data-runs', '1')
+    const offsets = await rows.evaluateAll(nodes => nodes.map(n => Number(n.dataset.delay)))
+    expect(offsets.every((delay, i) => !i || delay > offsets[i - 1])).toBe(true)
+    for (const action of await card.locator('a').all()) {
+      await action.scrollIntoViewIfNeeded()
+      await expect(action).toHaveAttribute('data-runs', '1')
+    }
+  }
   await expect(page.locator('iframe[data-runs], [data-runs] iframe')).toHaveCount(0)
   const gallery = page.locator('.gallery')
   await gallery.evaluate(el => el.scrollIntoView({ block: 'center' }))

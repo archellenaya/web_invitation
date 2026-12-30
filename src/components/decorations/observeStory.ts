@@ -4,7 +4,7 @@ import { scroll } from 'framer-motion'
 const parts = [
   '.keepsake > .frame', '.keepsake > p',
   '.countdown h2', '.countdown dl > div',
-  '.venue-art', '.occasion h2', '.occasion dl', '.dress-code',
+  '.venue-art img', '.occasion dl > div',
   '.gallery h2', '.gallery .photo-frame', '.gallery .photo-nav',
   '.rsvp > img', '.rsvp h2', '.rsvp legend',
   '.farewell', '.closing h2', '.closing h2 + p',
@@ -13,14 +13,17 @@ const parts = [
 
 function reveal(scene: HTMLElement) {
   if (!scene.animate || scene.matches(':focus-within')) return []
-  return Array.from(scene.querySelectorAll<HTMLElement>(parts), (part, index) =>
+  const targets = scene.matches('.occasion h2, .dress-code, .occasion a')
+    ? [scene] : Array.from(scene.querySelectorAll<HTMLElement>(parts))
+  return targets.map((part, index) =>
     part.animate([
-      { opacity: .45, transform: 'translateY(14px)' },
+      { opacity: .45, transform: part.matches('.venue-art img')
+        ? `translateY(18px) rotate(${index ? 7 : -7}deg) scale(.8)` : 'translateY(14px)' },
       { opacity: 1, transform: 'translateY(0)' },
     ], {
       id: 'storybook-reveal',
       duration: 480,
-      delay: Math.min(index, 4) * 85,
+      delay: part.matches('.occasion h2, .occasion a.calendar') ? 120 : Math.min(index, 4) * 85,
       fill: 'backwards',
       easing: 'cubic-bezier(.2,.75,.25,1)',
     }))
@@ -82,17 +85,28 @@ export function observeStory(article: HTMLElement) {
       sync(scene)
     }
   })
+  // A pair of event cards can span several phone screens. Reveal each group in view.
+  function scenes(node: HTMLElement) {
+    return node.matches('.occasions')
+      ? node.querySelectorAll<HTMLElement>('.venue-art, h2, dl, .dress-code, a') : [node]
+  }
   function watch() {
-    for (const scene of article.children) observer.observe(scene)
+    for (const node of article.children) {
+      if (node instanceof HTMLElement) {
+        for (const scene of scenes(node)) observer.observe(scene)
+      }
+    }
   }
   watch()
   const additions = new MutationObserver(records => {
     for (const record of records) {
       for (const node of record.removedNodes) {
         if (!(node instanceof HTMLElement)) continue
-        observer.unobserve(node)
-        visible.delete(node)
-        sync(node)
+        for (const scene of scenes(node)) {
+          observer.unobserve(scene)
+          visible.delete(scene)
+          sync(scene)
+        }
       }
     }
     watch()

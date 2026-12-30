@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { calendarFile } from '../utils/calendar'
-import { CalendarPlus, Navigation } from 'lucide-react'
+import { CalendarPlus, Check, Navigation } from 'lucide-react'
 import { Candy } from '../components/decorations/Candy'
 import { event, sharedVenue } from '../config/event'
 import { mapLinks } from '../utils/maps'
@@ -32,17 +32,29 @@ const dressColors = new Map([
 ])
 
 function DressCode() {
+  const [selected, setSelected] = useState<string | null>(null)
   const code = event.reception.dressCode?.trim()
   if (!code) return 'To be announced'
 
-  const colors = code.split(/,\s*(?:or\s+)?|\s+or\s+/i).map(name => dressColors.get(name.trim().toLowerCase()))
+  const colors = code.split(/,\s*(?:or\s+)?|\s+or\s+/i).map(token => {
+    const name = token.trim()
+    return { name, backgroundColor: dressColors.get(name.toLowerCase()) }
+  })
   return (
     <>
       {code}
-      {colors.every(Boolean) && (
-        <span className="dress-palette" aria-hidden="true">
-          {colors.map((backgroundColor, index) => <span key={index} style={{ backgroundColor }} />)}
-        </span>
+      {colors.every(color => color.backgroundColor) && (
+        <>
+          <div className="dress-palette" role="group" aria-label="Dress code colors">
+            {colors.map(({ name, backgroundColor }, index) => (
+              <button key={index} type="button" aria-label={name} aria-pressed={selected === name}
+                style={{ backgroundColor }} onClick={() => setSelected(selected === name ? null : name)}>
+                {selected === name && <Check size={24} strokeWidth={3} aria-hidden="true" />}
+              </button>
+            ))}
+          </div>
+          <p role="status">{selected ?? 'Select a color to see its name'}</p>
+        </>
       )}
     </>
   )

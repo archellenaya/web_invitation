@@ -85,6 +85,7 @@ test('sample schedule ticks, catches up and keeps both directions available with
   await expect(page.getByText('Test chapel')).toBeVisible()
   await expect(page.getByText('11:30 AM')).toBeVisible()
   await expect(page.getByText('Pastel')).toBeVisible()
+  await expect(page.locator('.dress-code button')).toHaveCount(0)
 })
 
 test('only changing digits roll and zero celebrates once on a narrow screen', async ({ page }) => {
@@ -119,4 +120,36 @@ test('only changing digits roll and zero celebrates once on a narrow screen', as
   await page.locator('.skip').click()
   await expect(scene).toBeVisible()
   await expect(scene).not.toHaveClass(/celebrating/)
+})
+
+test.describe('dress code', () => {
+  test.use({ hasTouch: true, viewport: { width: 320, height: 568 } })
+
+  test('swatches show a named preview by touch, keyboard and pointer', async ({ page }) => {
+    test.skip(event.reception.dressCode !== 'Pastel Pink, Lavender, Baby Blue, Mint Green, or Peach',
+      'This check uses the five configured party colors')
+    await page.goto('/')
+    await page.locator('.skip').click()
+    const panel = page.locator('.dress-code')
+    const buttons = panel.getByRole('button')
+    const name = panel.getByRole('status')
+    await expect(buttons).toHaveCount(5)
+    await panel.evaluate(node => node.scrollIntoView({ block: 'center' }))
+    const height = await panel.evaluate(el => el.getBoundingClientRect().height)
+    await panel.getByRole('button', { name: 'Pastel Pink' }).tap()
+    await expect(name).toHaveText('Pastel Pink')
+    await buttons.first().focus()
+    await page.keyboard.press('Tab')
+    await expect(buttons.nth(1)).toBeFocused()
+    await page.keyboard.press('Space')
+    await expect(name).toHaveText('Lavender')
+    await expect(buttons.first()).toHaveAttribute('aria-pressed', 'false')
+    await expect(buttons.nth(1)).toHaveAttribute('aria-pressed', 'true')
+    await buttons.last().click()
+    await expect(name).toHaveText('Peach')
+    expect(await panel.evaluate(el => el.getBoundingClientRect().height)).toBe(height)
+    await buttons.last().press('Enter')
+    await expect(panel.locator('[aria-pressed=true]')).toHaveCount(0)
+    await expect(panel).toHaveCSS('opacity', '1')
+  })
 })

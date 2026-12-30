@@ -326,6 +326,13 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Extended `tests/schedule.spec.ts` and `tests/responsive.spec.ts`. Checked 320, 360, 390, 568 landscape, 768 and 1280 px previews with touch emulation and three-digit days. A shorter landscape ribbon and scroll margin keep the centered countdown clear of the audio buttons at 568 × 320. Physical Android and iOS checks remain pending. No deployment.
 - Passed lint, type checking, 26 unit tests, the production build, diff checks and all 147 Playwright tests across Chromium, Firefox and WebKit with temporary virtual audio output. Rebuilt after the landscape adjustment and passed all 18 schedule and responsive checks again. Main JavaScript grew from 85.92 to 86.25 kB gzip.
 
+### E6 — Event details and interactive dress code, December 30, 2026
+
+- Updated `src/components/decorations/observeStory.ts` to reveal the chapel and cake individually, stagger the detail rows and animate the directions and calendar links as each group comes into view. The map and its ancestors stay stationary. The E4 observer retains its reduced-motion, focus, hidden-tab and offscreen handling.
+- Updated `src/sections/EventCards.tsx` and `src/styles/schedule.css`. The centered dress panel keeps the configured wording. Its five buttons display the selected name, checkmark and pressed state. Selecting the same color again clears the preview. The selection stays local and does not change the RSVP. Missing or custom dress instructions retain their text fallback.
+- Extended `tests/journey.spec.ts` and `tests/schedule.spec.ts` to check each reveal, stationary maps, custom instructions and swatch interaction. Inspected touch previews at 320, 360, 382, 390, 568 landscape, 768 and 1280 px. Selection did not change panel height or cause horizontal overflow. Physical device checks remain pending. No deployment.
+- Lint, type checking, 26 unit tests, production build and diff checks passed. All 150 browser tests passed with temporary virtual audio output. After the final prompt and narrow-panel layout adjustments, the rebuilt site passed all 30 targeted journey, schedule and responsive checks in Chromium, Firefox and WebKit. Main JavaScript grew from 86.25 to 86.48 kB gzip.
+
 ## Pending tasks, missing inputs and blockers
 
 The organizer confirmed public MP3 rights and authorized publishing from main, including committing and pushing Phase 10.
@@ -338,8 +345,8 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`feat: roll changing countdown digits and celebrate the event start`
+`feat: animate event details and add accessible dress code swatches`
 
 ## Next recommended action
 
-Wait for approval of E6 (event details and interactive dress code swatches). Keep the Render verification work separate from the enhancement sequence.
+Wait for approval of E7 (photo album). Keep the Render verification work separate from the enhancement sequence.
