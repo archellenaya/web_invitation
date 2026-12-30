@@ -340,6 +340,13 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Extended `tests/gallery.test.ts` and added `tests/gallery.spec.ts` for single and empty albums, rapid changes, gestures, keyboard focus, sizing, lightbox behavior and fixed audio controls. Inspected touch previews at 320, 360, 390, 440, 441, 568 landscape, 640, 768 and 1280 px. Adjusted spacing to prevent the fixed controls from covering the last thumbnail or next arrow. Physical Android and iOS checks remain pending. No deployment.
 - Lint, type checking, 27 unit tests, production build and diff checks passed. After the initial run stopped, separate final runs passed all 159 browser cases (53 each in Chromium, Firefox and WebKit) with temporary virtual audio output. Main JavaScript grew from 86.48 to 86.50 kB gzip and lazy GuestExtras from 4.31 to 6.37 kB gzip.
 
+### E8 — Interactive RSVP cards, December 30, 2026
+
+- Updated `src/sections/RSVP.tsx` and `src/styles/rsvp.css`. Large mint and pink cards retain native Yes and No radio controls. A checkmark marks the choice, and an outline identifies keyboard focus even after touch input. The cupcake bobs twice in view. Hover, press, selection and conditional field effects respect reduced motion.
+- Guest inputs expand for Yes. Choosing No clears both counts and immediately makes the collapsing fields inert. Kept the form, direct reply draft, Manila deadline, validation, exact prefilled Google Forms handoff, retry behavior and confirmation wording. No live response was sent.
+- Extended `tests/rsvp.spec.ts` for touch, keyboard navigation, focus, reduced motion and audio control clearance. Checked touch previews at 320, 360, 390, 568 landscape, 768 and 1280 px. Adjusted the form width and position to keep the controls clear. Physical device testing remains pending. No deployment.
+- Passed lint, type checking, 27 unit tests, the production build and diff checks. After correcting WebKit focus feedback, all 165 browser tests passed in separate runs (55 each in WebKit, Firefox and Chromium) with temporary virtual audio output. Main JavaScript grew from 86.50 to 86.51 kB gzip and lazy GuestExtras from 6.37 to 6.80 kB gzip.
+
 ## Pending tasks, missing inputs and blockers
 
 The organizer confirmed public MP3 rights and authorized publishing from main, including committing and pushing Phase 10.
@@ -352,8 +359,8 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`feat: add a stacked Candyland album with spring swipes and thumbnail navigation`
+`feat: add accessible Candyland RSVP cards and animated guest fields`
 
 ## Next recommended action
 
-Wait for approval of E8 (RSVP interactions). Keep the Render verification work separate from the enhancement sequence.
+Wait for approval of E9 (farewell). Keep the Render verification work separate from the enhancement sequence.

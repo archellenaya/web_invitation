@@ -45,7 +45,7 @@ test('production RSVP respects the configured form, options and Manila cutoff', 
 })
 
 test.describe('isolated RSVP fixture', () => {
-  test.use({ viewport: { width: 320, height: 700 }, timezoneId: 'America/Los_Angeles' })
+  test.use({ viewport: { width: 320, height: 700 }, hasTouch: true, timezoneId: 'America/Los_Angeles' })
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       window.open = (url) => {
@@ -59,6 +59,54 @@ test.describe('isolated RSVP fixture', () => {
     await page.locator('.skip').click()
     await page.locator('.rsvp').scrollIntoViewIfNeeded()
     await page.clock.pauseAt(new Date('2027-01-15T09:59:00Z'))
+  })
+
+  test('attendance cards support touch, arrow keys and reduced motion', async ({ page }) => {
+    const panel = page.locator('.rsvp')
+    const yes = panel.getByRole('radio', { name: 'Yes' })
+    const no = panel.getByRole('radio', { name: 'No' })
+    const fields = panel.locator('.party-fields')
+    await expect(panel.locator('img')).toHaveCSS('animation-play-state', 'running')
+    await expect(panel.getByRole('spinbutton')).toHaveCount(0)
+    await yes.tap()
+    await expect(yes).toBeChecked()
+    await expect(panel.locator('input:checked + span .choice-check')).toBeVisible()
+    await expect(fields).toHaveCSS('transition-property', /grid-template-rows/)
+    await panel.getByLabel('Adults').fill('2')
+    await yes.focus()
+    await page.keyboard.press('ArrowRight')
+    await expect(no).toBeChecked()
+    await expect(no).toBeFocused()
+    await expect(panel.locator('input:checked + span')).toHaveCSS('outline-style', 'solid')
+    await expect(panel.getByRole('spinbutton')).toHaveCount(0)
+    await page.keyboard.press('Tab')
+    await expect(panel.getByRole('button', { name: /Continue/ })).toBeFocused()
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await no.focus()
+    await page.keyboard.press('ArrowLeft')
+    await expect(yes).toBeChecked()
+    await expect(panel.getByLabel('Adults')).toHaveValue('0')
+    await expect(panel.locator('img')).toHaveCSS('animation-name', 'none')
+    await expect(fields).toHaveCSS('transition-duration', '0s')
+    await expect(page.locator('body')).not.toHaveAttribute('data-opens')
+  })
+
+  test('attendance cards and guest fields keep clear of audio controls', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.getByLabel('Yes', { exact: true }).check()
+    for (const width of [320, 360, 390, 440, 441, 568, 768, 1280]) {
+      await page.setViewportSize({ width, height: width === 568 ? 320 : 700 })
+      const fits = await page.locator('.rsvp').evaluate(panel => {
+        const audio = document.querySelectorAll('.voice-controls, .music-control')
+        const limit = Math.min(...Array.from(audio, el => el.getBoundingClientRect().left))
+        return panel.scrollWidth <= panel.clientWidth &&
+          Array.from(panel.querySelectorAll('input, button')).every(el => {
+            const box = el.getBoundingClientRect()
+            return box.left >= 0 && box.right < limit && box.height >= 44
+          })
+      })
+      expect(fits, width + 'px').toBe(true)
+    }
   })
 
   test('validates the party and hands off once without claiming submission', async ({ page }) => {

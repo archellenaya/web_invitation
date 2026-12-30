@@ -1,3 +1,4 @@
+import { Check, Heart, PartyPopper } from 'lucide-react'
 import { DirectReply } from '../components/rsvp/DirectReply'
 import { useEffect, useRef, useState } from 'react'
 import { event } from '../config/event'
@@ -71,21 +72,30 @@ export function RSVP() {
             {deadlineText && <p>Reply by {deadlineText}</p>}
             <fieldset onChange={() => setError('')} disabled={opened}>
               <legend>Will you attend?</legend>
-              {(['Yes', 'No'] as const).map(option => (
-                <label key={option}>
-                  <input type="radio" name="attendance" checked={answer === option}
-                    onChange={() => {
-                      setAnswer(option)
-                      if (option === 'No') { setAdults('0'); setChildren('0') }
-                    }} /> {option}
-                </label>
-              ))}
-              {answer === 'Yes' && <div className="party">
-                <label>Adults<input type="number" min="0" step="1" inputMode="numeric"
-                  value={adults} onChange={e => setAdults(e.target.value)} /></label>
-                <label>Children<input type="number" min="0" step="1" inputMode="numeric"
-                  value={children} onChange={e => setChildren(e.target.value)} /></label>
-              </div>}
+              <div className="attendance">
+                {(['Yes', 'No'] as const).map(option => (
+                  <label key={option}>
+                    <input type="radio" name="attendance" value={option} checked={answer === option}
+                      onChange={() => {
+                        setAnswer(option)
+                        if (option === 'No') { setAdults('0'); setChildren('0') }
+                      }} />
+                    <span className="attendance-card">
+                      {option === 'Yes' ? <PartyPopper aria-hidden="true" /> : <Heart aria-hidden="true" />}
+                      {option}
+                      <Check className="choice-check" aria-hidden="true" />
+                    </span>
+                  </label>
+                ))}
+              </div>
+              <div className="party-fields" inert={answer !== 'Yes'}>
+                <div className="party">
+                  <label>Adults<input type="number" min="0" step="1" inputMode="numeric"
+                    value={adults} onChange={e => setAdults(e.target.value)} /></label>
+                  <label>Children<input type="number" min="0" step="1" inputMode="numeric"
+                    value={children} onChange={e => setChildren(e.target.value)} /></label>
+                </div>
+              </div>
             </fieldset>
             {answer && <p aria-live="polite">Total guests: <strong>{counts?.total ?? (adults === '0' && children === '0' ? 0 : '—')}</strong></p>}
             {error && <p role="alert">{error}</p>}

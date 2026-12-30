@@ -7,13 +7,68 @@
   border-radius: 3rem;
   box-shadow: 0 0 0 4px var(--color-lavender), 0 12px 24px #69285718;
 }
-.rsvp > img { margin: -3.3rem auto .75rem; }
+.rsvp > img { width: 7rem; margin: -4rem auto .5rem; transform-origin: 50% 85%; }
 .rsvp h2 { font-size: clamp(1.8rem, 5vw, 2.4rem); }
 .rsvp p, .rsvp fieldset, .rsvp button { margin-top: 1rem; }
 .rsvp legend { margin: auto; font-weight: bold; }
 .rsvp label { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .5rem; }
-.rsvp input[type=radio] { width: 1.3rem; height: 1.3rem; accent-color: var(--color-plum); }
-.party { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.attendance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 3vw, 1.25rem);
+  margin: .875rem 0 .5rem;
+}
+.attendance label { position: relative; display: block; padding: 0; }
+.attendance input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.attendance-card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  padding: 1rem .5rem .875rem;
+  font: 600 1.5rem/1.1 var(--font-heading);
+  border: 3px solid white;
+  border-radius: 1.6rem;
+  background: linear-gradient(#ffffff80, transparent), var(--color-mint);
+  box-shadow: inset 0 -5px #69285712, 0 3px 0 #69285724;
+}
+.attendance input[value="No"] + .attendance-card {
+  background: linear-gradient(#ffffff80, transparent), var(--color-cotton);
+}
+.attendance-card > svg:first-child { width: 2rem; height: 2rem; }
+.choice-check {
+  position: absolute;
+  top: .45rem;
+  right: .45rem;
+  padding: .2rem;
+  stroke-width: 3;
+  background: var(--color-plum);
+  color: white;
+  border-radius: 50%;
+  visibility: hidden;
+}
+.attendance input:checked + .attendance-card { border-color: var(--color-plum); }
+.attendance input:checked + .attendance-card .choice-check { visibility: visible; }
+.attendance input:focus + .attendance-card { outline: 3px solid var(--color-plum); outline-offset: 4px; }
+.attendance input:disabled { cursor: default; }
+.attendance input:disabled:not(:checked) + .attendance-card { opacity: .65; }
+
+.party-fields { display: grid; grid-template-rows: 1fr; }
+.party-fields[inert] { grid-template-rows: 0fr; opacity: 0; visibility: hidden; }
+.party {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 0;
+  overflow: hidden;
+}
 .party label { flex-direction: column; }
 .party input { width: 100%; min-height: 48px; border: 2px solid #91659a; border-radius: 1rem; background: white; text-align: center; }
 .rsvp button { background: var(--color-plum); color: white; border-radius: 2rem; padding: .8rem 1.2rem; cursor: pointer; }
@@ -29,3 +84,49 @@
 }
 .direct-reply textarea[readonly] { background: #fff1f7; }
 .direct-reply button:disabled { opacity: .6; cursor: default; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rsvp > img { animation: cupcake-bob 1.9s ease-in-out 2 paused; }
+  .rsvp[data-floating] > img { animation-play-state: running; }
+  .attendance-card, .rsvp button {
+    transition: translate .18s, scale .18s, border-color .18s, box-shadow .18s;
+  }
+  @media (hover: hover) {
+    .attendance input:enabled:hover + .attendance-card, .rsvp button:enabled:hover {
+      translate: 0 -3px;
+      box-shadow: 0 6px 12px #6928572e;
+    }
+  }
+  .attendance input:enabled:active + .attendance-card, .rsvp button:enabled:active { scale: .96; }
+  .attendance input:checked + .attendance-card .choice-check {
+    animation: choice-pop .35s cubic-bezier(.2, .9, .35, 1.5);
+  }
+  .party-fields { transition: grid-template-rows .28s ease, opacity .2s ease, visibility .28s; }
+  .party-fields:focus-within { transition: none; }
+  .direct-reply, .rsvp p[aria-live], .direct-reply label:has(textarea[readonly]) {
+    animation: reply-in .24s ease-out;
+  }
+}
+@keyframes cupcake-bob {
+  30% { translate: 0 -7px; rotate: -5deg; }
+  65% { translate: 0 -4px; rotate: 4deg; }
+}
+@keyframes choice-pop { from { transform: scale(.3) rotate(-25deg); } }
+@keyframes reply-in { from { opacity: .5; translate: 0 5px; } }
+
+/* Keep form inputs and instructions clear of the fixed audio controls. */
+@media (max-width: 790px) {
+  .rsvp {
+    --audio-width: 11rem;
+    width: min(32rem, 100vw - var(--audio-width) - 1rem);
+    margin-left: clamp(1rem, 100vw - 32rem - var(--audio-width), (100vw - 32rem) / 2);
+    padding-inline: clamp(.75rem, 3vw, 1.5rem);
+  }
+  .rsvp button { max-width: 100%; }
+  .rsvp h2 { font-size: clamp(1.55rem, 5vw, 2rem); }
+  .attendance-card > svg:first-child { width: 1.7rem; height: 1.7rem; }
+  .choice-check { width: 1.25rem; height: 1.25rem; top: .35rem; right: .35rem; }
+}
+@media (max-width: 440px) {
+  .rsvp { --audio-width: 4.25rem; }
+}
