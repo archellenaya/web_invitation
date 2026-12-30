@@ -17,8 +17,6 @@
   font-weight: 600;
 }
 .welcome h1 {
-  font: bold italic 1rem/1.12 Georgia, serif;
-  letter-spacing: -.045em;
   margin: .25rem auto .6rem;
   font-size: clamp(2.5rem, 11vw, 5.6rem);
   color: #a32d69;
@@ -86,8 +84,8 @@
   box-shadow: 0 4px 12px #a02b6726;
 }
 #invitation { margin: 7rem auto 0; scroll-margin-top: 5rem; }
-#invitation p { margin: 1.5rem 10% 0; font: 1.125rem/1.55 Georgia, serif; }
-#invitation p:first-of-type { font-weight: bold; font-style: italic; font-size: 1.35rem; }
+#invitation p { margin: 1.5rem 10% 0; font-size: clamp(1rem, 3.5vw, 1.125rem); line-height: 1.6; }
+#invitation p:first-of-type { font-family: var(--font-heading); font-weight: 500; font-size: clamp(1.2rem, 4vw, 1.4rem); }
 #invitation .candy-cane, #invitation .lollipop { top: 12%; }
 @media (prefers-reduced-motion: no-preference) {
   .welcome header, .kingdom .portrait { animation: arrive .8s ease-out backwards; }

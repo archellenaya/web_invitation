@@ -4,7 +4,7 @@
 }
 .countdown { margin-block: 6rem 3rem; }
 .countdown h2, .occasion h2 {
-  font: bold italic clamp(1.65rem, 4vw, 2.25rem)/1.2 Georgia, serif;
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
   margin-bottom: 1rem;
 }
 .countdown dl, .occasions { display: grid; gap: clamp(.4rem, 2vw, 1.5rem); }
@@ -20,7 +20,7 @@
 }
 .countdown dl div:nth-child(even) { background-color: var(--color-mint); }
 .countdown dt { font-size: clamp(.75rem, 2vw, 1rem); }
-.countdown dd { font: bold clamp(1.4rem, 5vw, 3rem) Georgia, serif; }
+.countdown dd { font-size: clamp(1.4rem, 5vw, 3rem); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) {
   .countdown dd { animation: tick .24s ease-out; }
 }

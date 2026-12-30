@@ -8,7 +8,7 @@
   box-shadow: 0 0 0 4px var(--color-lavender), 0 12px 24px #69285718;
 }
 .rsvp > img { margin: -3.3rem auto .75rem; }
-.rsvp h2 { font: bold italic clamp(1.8rem, 5vw, 2.4rem)/1.12 Georgia, serif; }
+.rsvp h2 { font-size: clamp(1.8rem, 5vw, 2.4rem); }
 .rsvp p, .rsvp fieldset, .rsvp button { margin-top: 1rem; }
 .rsvp legend { margin: auto; font-weight: bold; }
 .rsvp label { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .5rem; }

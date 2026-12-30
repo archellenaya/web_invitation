@@ -1,7 +1,29 @@
 @import "tailwindcss" source("../");
 @source "../../index.html";
 
+@font-face {
+  font-family: "Berkshire Swash";
+  src: url("/fonts/berkshire-swash-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+}
+@font-face {
+  font-family: Fredoka;
+  src: url("/fonts/fredoka-latin-wght-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 300 700;
+}
+@font-face {
+  font-family: Nunito;
+  src: url("/fonts/nunito-latin-wght-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 200 1000;
+}
+
 @theme {
+  --font-display: "Berkshire Swash", serif;
+  --font-heading: Fredoka, "Trebuchet MS", sans-serif;
+  --font-sans: Nunito, Arial, sans-serif;
   --color-cotton: #ffb6d9;
   --color-bubblegum: #ff69b4;
   --color-lavender: #cdb4ff;
@@ -17,11 +39,28 @@
   padding: 5rem 0;
   overflow: clip;
   color: var(--color-plum);
-  font-family: ui-rounded, "Trebuchet MS", sans-serif;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, .95rem + .25vw, 1.125rem);
+  font-weight: 500;
   background:
     radial-gradient(circle, white 1.6px, transparent 2px) 0 0 / 32px 32px,
     repeating-linear-gradient(105deg, #ffffff30 0 24px, transparent 24px 48px),
     linear-gradient(160deg, var(--color-sky-pastel), #efddff 45%, var(--color-cotton));
+}
+
+@layer base {
+  h1, .paper strong, .closing h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  h2, h3, .countdown dl, .ribbon, .photo-nav span {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  h2, h3 { text-wrap: balance; }
+  button, input, select, textarea { font-family: var(--font-sans); }
 }
 
 .keepsake {
@@ -60,7 +99,7 @@
   background: var(--color-cotton);
   padding: .65rem 2em;
   font-size: clamp(.82rem, 3.7vw, 1.2rem);
-  font-weight: 700;
+  font-weight: 600;
   clip-path: polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);
 }
 

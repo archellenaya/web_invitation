@@ -15,7 +15,7 @@
 .farewell svg:nth-child(2) { top: 12%; right: -2%; }
 .farewell svg:last-child { top: 65%; left: -10%; }
 .farewell svg:nth-child(2), .farewell svg:last-child { width: 13%; color: #cc8044; fill: var(--color-lemon); }
-.closing h2 { margin: 1rem auto; font: bold italic clamp(1.8rem,5vw,2.6rem)/1.12 Georgia, serif; }
+.closing h2 { margin: 1rem auto; font-size: clamp(1.8rem,5vw,2.6rem); }
 .closing button {
   display: flex;
   align-items: center;

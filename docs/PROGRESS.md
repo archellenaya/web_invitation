@@ -272,11 +272,19 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 
 ## Storybook enhancements — planning review, December 30, 2026
 
-**Planning complete. E1 awaits approval.** No enhancement code, dependencies or assets changed. Original release tracking remains separate.
+**Planning complete.** The planning pass changed documentation only. Original release tracking remains separate.
 
 - Reviewed the existing components, styles, audio lifecycle and browser coverage at `b86972a`. Added §16 to `docs/MASTER_SPECIFICATION.md`, the E1–E10 sequence to `docs/IMPLEMENTATION_PLAN.md` and this entry to `docs/PROGRESS.md`.
 - Baseline passed lint, type checking, 26 Vitest tests, production build, diff checks and five Chromium checks in `responsive.spec.ts` and `wonderland.spec.ts`. The main JS and CSS filenames in the public HTML matched the local build. This check does not verify the deployed revision or live guest flows.
-- The current styles use Georgia and system fonts. Framer Motion is installed. E1 will establish responsive font metrics before artwork and motion change. Check physical Android and iOS performance during implementation.
+- The original styles used Georgia and system fonts. Framer Motion was already installed. Check physical Android and iOS performance during implementation.
+
+### E1 — Responsive typography, December 30, 2026
+
+- Approved and implemented the typography phase only. Updated `index.html` and `src/styles/{index,envelope,wonderland,schedule,media,rsvp,closing}.css`. Berkshire Swash sets Aria’s name and the closing title. Fredoka sets headings, countdown values and playful labels. Nunito covers prose, event details and controls.
+- Added three Latin WOFF2 files and their SIL Open Font License 1.1 notices under `public/fonts/` from Fontsource. The two variable fonts cover all requested weights. Preload Berkshire Swash and Nunito for the envelope. Fredoka loads on demand. No new runtime dependencies or external font requests.
+- Added `tests/typography.spec.ts` for local and blocked fonts. Checked wrapping and overflow at 320, 390, 568 landscape, 768 and 1280 px. Inspected the 320 px envelope and welcome. Chromium measured zero unexpected layout shift in the local opening flow on cold and repeat loads. Font transfers totaled 88,828 bytes cold and 900 bytes on repeat. Physical devices and slow mobile networks remain unverified.
+- Lint, type checking, all 26 Vitest tests, production build and diff checks passed. No deployment.
+- All 120 browser cases passed across runs. After an interrupted run, repeated Firefox and WebKit. WebKit reported an available fallback through document.fonts.check, so the final six typography checks use each FontFace status directly. All six passed on Chromium, Firefox and WebKit.
 
 ## Pending tasks, missing inputs and blockers
 
@@ -290,8 +298,8 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`docs: plan phased Candyland storybook enhancements and acceptance checks`
+`feat: apply self-hosted Candyland typography across the invitation`
 
 ## Next recommended action
 
-Wait for approval of E1 (typography). Keep the Render verification work separate from the enhancement sequence.
+Wait for approval of E2 (animated envelope). Keep the Render verification work separate from the enhancement sequence.

@@ -1,7 +1,7 @@
 .gallery { margin: 6rem auto 0; width: min(84vw, 25rem); }
 .gallery h2 {
   margin-bottom: 1.8rem;
-  font: bold italic clamp(1.8rem, 6vw, 2.55rem)/1.15 Georgia, serif;
+  font-size: clamp(1.8rem, 6vw, 2.55rem);
   text-shadow: 0 2px white;
 }
 .gallery button, .music-control {
