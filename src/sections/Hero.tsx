@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react'
 import { GuestGreeting } from '../components/ui/GuestGreeting'
 import { Candy } from '../components/decorations/Candy'
 import { Portrait } from '../components/ui/Portrait'
-import { portraits } from '../config/assets'
+import { heroPhoto, heroSizes } from '../config/assets'
 import { event } from '../config/event'
 
 export function Hero({ guest }: { guest: string }) {
@@ -59,7 +59,7 @@ export function Hero({ guest }: { guest: string }) {
               Q94 43 128 20Z" />
           </clipPath>
         </svg>
-        <Portrait photo={portraits[1]} sizes="(max-width: 720px) 48vw, 340px" priority />
+        <Portrait photo={heroPhoto} sizes={heroSizes} priority />
       </div>
       <a className="read-on" href="#invitation" aria-label="Read the invitation">
         <ChevronDown aria-hidden="true" />

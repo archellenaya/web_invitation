@@ -46,8 +46,10 @@ export function Music({ ref }: { ref: Ref<MusicHandle> }) {
 
   async function start() {
     const track = audio.current
-    if (!track) return
+    if (!track || !event.musicPath) return
     try {
+      // WebKit can fetch a media URL even with preload="none".
+      if (!track.hasAttribute('src')) track.src = event.musicPath
       // iOS may ignore media element volume. Route that track through a gain node.
       if (!gain.current && !ducked.current) track.volume = event.music.volume
       if (!gain.current && track.volume === 1 && event.music.volume !== 1 && window.AudioContext) {
@@ -77,7 +79,7 @@ export function Music({ ref }: { ref: Ref<MusicHandle> }) {
   const label = unavailable ? 'Music unavailable' : playing ? 'Pause music' : 'Play music'
   return (
     <>
-      <audio ref={audio} preload="none" loop={event.music.loop} src={event.musicPath ?? undefined}
+      <audio ref={audio} preload="none" loop={event.music.loop}
         onPlaying={() => setStatus('playing')}
         onPause={() => setStatus(audio.current?.error ? 'unavailable' : 'paused')}
         onError={() => setStatus('unavailable')} />

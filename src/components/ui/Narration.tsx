@@ -3,7 +3,10 @@ import { RotateCcw, Volume2, VolumeX } from 'lucide-react'
 import { event, type NarrationKey } from '../../config/event'
 import type { MusicHandle } from './Music'
 
-export interface NarrationHandle { start: () => void }
+export interface NarrationHandle {
+  start: () => void
+  preloadOpening: () => HTMLAudioElement
+}
 
 function observeSections(select: (key: NarrationKey) => void) {
   const article = document.querySelector('article')
@@ -59,7 +62,10 @@ export function Narration({ ref, entered, music }: Props) {
     music.current?.duck(false)
     played.current.add(key)
     setMessage('')
-    track.src = event.narration.paths[key]
+    // Reuse the opening request. Reassigning src would cancel the buffered clip.
+    if (manual || track.error || track.getAttribute('src') !== event.narration.paths[key]) {
+      track.src = event.narration.paths[key]
+    }
     track.volume = event.narration.volume
 
     function finish(error = '') {
@@ -93,6 +99,12 @@ export function Narration({ ref, entered, music }: Props) {
   }, [music])
 
   useImperativeHandle(ref, () => ({
+    preloadOpening() {
+      const track = voice.current ??= new Audio()
+      track.preload = 'auto'
+      if (!track.src) track.src = event.narration.paths.opening
+      return track
+    },
     start() {
       setStarted(true)
       play('opening')

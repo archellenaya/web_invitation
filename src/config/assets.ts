@@ -19,6 +19,9 @@ export const portraits = Object.entries(descriptions).map(([name, alt]) => {
   }
 })
 
+export const heroPhoto = portraits[1]
+export const heroSizes = '(max-width: 720px) 48vw, 340px'
+
 export const decorations = [
   'rainbow', 'candy-cane', 'candy-castle', 'lollipop', 'cupcake',
   'candy-hills', 'cotton-candy-cloud', 'balloons', 'wrapped-candy', 'magic-sparkles',

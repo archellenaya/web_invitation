@@ -1,0 +1,63 @@
+.storybook:has(.loading-screen) { padding: 1rem; }
+.loading-screen {
+  width: min(100%, 24rem);
+  padding: 1rem 0;
+  background: radial-gradient(ellipse closest-side, #fff9, transparent);
+}
+.loading-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(7rem, 24svh, 11rem);
+  aspect-ratio: 1;
+  margin: 0 auto 1rem;
+}
+.loading-lollipop { width: 100%; height: auto; }
+.loading-sweet {
+  width: 54%;
+  aspect-ratio: 1;
+  border: 5px solid white;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#e76599 0deg 18deg, #fff5eb 18deg 36deg);
+}
+.loading-sparkle {
+  position: absolute;
+  top: 8%;
+  left: -6%;
+  color: #ffac35;
+  font: 2rem/1 serif;
+  text-shadow: 0 0 7px white;
+}
+.loading-sparkle:nth-of-type(2) { left: 95%; top: 22%; color: #aa69cd; font-size: 1.5rem; }
+.loading-sparkle:nth-of-type(3) { left: 84%; top: 76%; color: #df5898; }
+.loading-sparkle:nth-of-type(4) { left: 2%; top: 65%; font-size: 1.3rem; color: #c665ad; }
+.loading-screen p {
+  font: 400 clamp(1.5rem, 6vw, 2rem)/1.22 var(--font-display);
+  text-wrap: balance;
+  text-shadow: 0 2px white;
+}
+.loading-track {
+  width: min(70vw, 15rem);
+  height: 1.25rem;
+  margin: 1.35rem auto 0;
+  padding: 3px;
+  border-radius: 2rem;
+  background: white;
+  box-shadow: 0 3px 10px #823d7424, 0 0 0 2px #f4adcb;
+}
+.loading-track div {
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+  background: repeating-linear-gradient(120deg, #ec659c 0 10px, #ffb9da 10px 16px, #bd82db 16px 26px, #ffe1ee 26px 32px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loading-lollipop { animation: candy-spin 3s linear infinite paused; }
+  .loading-sparkle { animation: sugar-float 1.4s ease-in-out infinite alternate paused; }
+  .loading-sparkle:nth-of-type(even) { animation-delay: -.8s; animation-duration: 1.8s; }
+  .loading-track div { transition: transform .15s ease-out; }
+  .entrance { animation: envelope-arrival .32s ease-out; }
+}
+@keyframes candy-spin { to { transform: rotate(1turn); } }
+@keyframes sugar-float { to { transform: translateY(-10px) scale(.75); opacity: .45; } }
+@keyframes envelope-arrival { from { opacity: 0; } }

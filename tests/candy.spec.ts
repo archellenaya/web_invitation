@@ -69,6 +69,7 @@ test.describe('touch and reduced motion', () => {
   test('every candy responds even without audio and leaves navigation usable', async ({ page }) => {
     await page.route('**/candy-pop.mp3', route => route.abort())
     await page.goto('/')
+    await expect(page.locator('.open')).toBeVisible()
     for (const section of ['.mail', '.wonderland']) {
       if (section === '.wonderland') {
         await page.locator('.skip').tap()

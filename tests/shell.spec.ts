@@ -70,6 +70,7 @@ test('supplied track decodes without starting playback', async ({ page }) => {
 
 test('shared control styles support visible keyboard focus and touch', async ({ page }) => {
   await page.goto('/')
+  await expect(page.locator('.open')).toBeVisible()
   await page.keyboard.press('Tab')
   const button = page.getByRole('button', { name: 'Open Invitation' })
   await expect(button).toBeFocused()

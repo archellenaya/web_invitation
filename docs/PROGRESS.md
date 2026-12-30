@@ -10,7 +10,7 @@ Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.m
 
 ## Interactive invitation enhancements · December 30, 2026
 
-**Phase 2 complete.** Waiting for Phase 3 approval. This sequence is separate from the original release checklist and the pending E10 audio menu.
+**Phase 3 complete.** Waiting for Phase 4 approval. This sequence is separate from the original release checklist and the pending E10 audio menu.
 
 Reviewed the project documents, React entry and lazy sections, greeting and sharing paths, motion observers, gallery, media players, event settings, artwork, fonts, audio and test coverage. Before Phase 1, the sharing URL dropped query parameters. Phase 2 moved candy controls out of hidden accessibility subtrees. Countdown and event details share a narration key. Music and narration already persist outside the envelope and story switch. These findings inform the [six-phase plan](IMPLEMENTATION_PLAN.md#interactive-invitation-enhancements).
 
@@ -18,8 +18,8 @@ Reviewed the project documents, React entry and lazy sections, greeting and shar
 | --- | --- | --- |
 | 1 | Personalized envelope and welcome greetings, safe sharing and initial settings | Complete |
 | 2 | Accessible interactive candies, bounded particles and optional sound | Complete |
-| 3 | Essential asset preload and timed loading screen | Awaiting approval |
-| 4 | Scroll progress and optional section navigation | Pending |
+| 3 | Essential asset preload and timed loading screen | Complete |
+| 4 | Scroll progress and optional section navigation | Awaiting approval |
 | 5 | Replay with preserved preferences and reset narration | Pending |
 | 6 | Integration, accessibility and performance verification | Pending |
 
@@ -43,6 +43,15 @@ Reviewed the project documents, React entry and lazy sections, greeting and shar
 - Added `tests/candy.spec.ts` and adjusted control and image selectors in `tests/{closing,rsvp,wonderland}.spec.ts`. Updated this tracker, the master specification, implementation plan and [settings guide](EVENT_CONFIGURATION.md#candy-interactions).
 - Passed lint, TypeScript, production build, diff checks, 33 unit tests and 207 Playwright cases (69 each in Chromium, Firefox and WebKit). Verified in Chromium that both music and narration playback advanced during a balloon tap. Main JavaScript measured 88.53 kB gzip and lazy GuestExtras 7.40 kB gzip.
 - Checked touch targets at 320, 390, 1024 and 1280 px in Chromium. Adjusted edge hit areas and the desktop candy near the countdown. Physical device and in-app browser audio checks remain pending. No deployment or live RSVP submission.
+
+### Phase 3 — Animated loading screen and essential assets
+
+- Added `src/components/ui/LoadingScreen.tsx`, `src/hooks/useEssentialAssets.ts` and `src/styles/loading.css`. The opening scene uses the supplied lollipop, floating sparkles and a striped progress bar with an accessible task count. The loader handles failed resources and exits after at most four seconds by default. Cached loads have no minimum wait.
+- Updated `src/App.tsx`, `src/config/{assets,interaction}.ts`, `src/sections/Hero.tsx` and `src/hooks/useDecorationMotion.ts`. The loader shares the hero’s responsive sources and the existing visibility observer. Envelope controls mount only after readiness. Reduced motion disables all movement.
+- Updated `src/components/ui/{Narration,Music}.tsx`. Reuse the opening clip on the existing narration player. WebKit fetched music with preload set to none, so the music player now receives its URL on guest activation. The gallery, maps, candy sound and later clips never gate entry.
+- Added `tests/loading.spec.ts` for delayed requests, real progress, hidden tabs, timeout recovery, failed downloads, reduced motion, disabled loading and keyboard focus. Updated `tests/{candy,shell}.spec.ts` to wait for envelope readiness. Updated this record and the [opening settings guide](EVENT_CONFIGURATION.md#opening-screen).
+- Passed lint, TypeScript, production build, diff checks and 33 unit tests. The full Playwright run passed 218 of 219 checks. The Chromium candy test counted controls before the envelope mounted. After adding the readiness check, all three Chromium candy tests passed on rerun. All 219 browser cases passed across runs, including 12 loader checks. Main JavaScript measured 89.39 kB gzip and lazy GuestExtras 7.40 kB gzip.
+- Inspected Chromium previews at 320 × 568, 568 × 320 and 800 × 600. Warm-cache checks reached the personalized envelope in all three engines without the optional font loading or image decode APIs. Physical phones and in-app browsers remain unverified. No deployment or live RSVP submission.
 
 ## Independent monthly gallery · December 30, 2026
 
@@ -417,8 +426,8 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`feat: add interactive candies with sparkle bursts and independent pop audio`
+`feat: preload essential invitation assets with an accessible Candyland loading screen`
 
 ## Next recommended action
 
-Wait for approval of interactive invitation Phase 3, the loading screen and essential asset preloading. Keep E10 and Render verification separate.
+Wait for approval of interactive invitation Phase 4, scroll progress and section navigation. Keep E10 and Render verification separate.

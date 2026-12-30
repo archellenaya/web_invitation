@@ -1,3 +1,5 @@
+import { LoadingScreen } from './components/ui/LoadingScreen'
+import { useEssentialAssets } from './hooks/useEssentialAssets'
 import { CandyEffects } from './components/decorations/CandyEffects'
 import { useGuestName } from './hooks/useGuestName'
 import { useDecorationMotion } from './hooks/useDecorationMotion'
@@ -41,10 +43,13 @@ export default function App() {
   const [entered, setEntered] = useState(false)
   const narration = useRef<NarrationHandle>(null)
   const music = useRef<MusicHandle>(null)
+  const loading = useEssentialAssets(narration)
   return (
     <CandyEffects>
       <main ref={motionRoot} className="storybook grid place-items-center text-center">
-        {entered ? (
+        {!loading.ready ? (
+          <LoadingScreen completed={loading.completed} total={loading.total} />
+        ) : entered ? (
           <article className="wonderland" tabIndex={-1} ref={enterStory}>
             <Hero guest={guest} />
             <InvitationMessage />

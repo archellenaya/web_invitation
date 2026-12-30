@@ -14,6 +14,14 @@ Append `?guest=Enaya%20Family` to the invitation URL to greet the Enaya Family. 
 
 Share Invitation includes the displayed name in the link and drops unrelated query parameters. Anyone with the URL can see or change the name, including people receiving a forwarded link. Use the base URL for a generic invitation. Avoid sensitive details in URLs. The name has no effect on RSVP, access or identity.
 
+## Opening screen
+
+[Interaction settings](../src/config/interaction.ts) enable the Candyland loading screen by default. Set `enableLoadingScreen` to `false` to show the envelope immediately and bypass the opening preload tasks. Set `loadingTimeout` in milliseconds to change the maximum wait. The default is 4000 ms. Cached assets can finish sooner.
+
+The progress bar counts settled tasks, including failed requests. It tracks the background, eight decorations, the browser-selected hero portrait, the opening narration clip and two font faces where the Font Loading API is available. A timeout opens the envelope with the assets available so far. The loader does not wait for gallery images, maps, later narration or the candy sound. Music and narration playback require a guest gesture.
+
+If you change the opening artwork, update `openingArt` in [useEssentialAssets.ts](../src/hooks/useEssentialAssets.ts). Keep `heroPhoto` and `heroSizes` in [assets.ts](../src/config/assets.ts) aligned with the hero layout. The loader and hero share the same responsive image settings.
+
 ## Candy interactions
 
 Guests can tap, click or use Enter or Space on a candy. The **Candy sounds** toggle appears under Skip animation and below the invitation message. Its pressed state means sound is enabled. The preference is saved locally when storage is available and remains independent of music and narration.

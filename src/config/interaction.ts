@@ -1,4 +1,6 @@
 export const interaction = {
+  enableLoadingScreen: true,
+  loadingTimeout: 4000, // milliseconds
   enablePersonalizedGreeting: true,
   enableInteractiveCandies: true,
   enableCandySoundEffects: true,
