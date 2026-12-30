@@ -9,12 +9,10 @@
 }
 .farewell { width: min(55vw, 240px); position: relative; margin: auto; }
 .farewell .portrait { border-radius: 40% 40% 25% 25%; }
-.farewell svg { position: absolute; color: #ee598d; fill: #ffb6d9; width: 18%; height: auto; }
-.farewell svg:first-child { left: -8%; top: 28%; rotate: -20deg; }
-.farewell svg:nth-child(4) { right: -9%; top: 58%; rotate: 18deg; }
-.farewell svg:nth-child(2) { top: 12%; right: -2%; }
-.farewell svg:last-child { top: 65%; left: -10%; }
-.farewell svg:nth-child(2), .farewell svg:last-child { width: 13%; color: #cc8044; fill: var(--color-lemon); }
+.farewell .heart-candy { width: 27%; left: -14%; top: 24%; rotate: -18deg; }
+.farewell .heart-candy:nth-child(4) { left: auto; right: -14%; top: 58%; rotate: 18deg; }
+.farewell .magic-sparkles { width: 23%; top: 9%; right: -6%; }
+.farewell .magic-sparkles:last-child { top: 65%; left: -12%; }
 .closing h2 { margin: 1rem auto; font-size: clamp(1.8rem,5vw,2.6rem); }
 .closing button {
   display: flex;
@@ -30,8 +28,3 @@
 .closing button:last-child { text-decoration: underline; }
 .closing [role=status]:not(:empty) { margin-top: 1rem; }
 .closing input { width: 90%; padding: .75rem; border: 1px solid; border-radius: .75rem; }
-@media (prefers-reduced-motion: no-preference) {
-  .farewell svg { animation: bob 2s ease-in-out 2 alternate; }
-  .farewell svg:nth-child(2), .farewell svg:last-child { animation: twinkle 1.4s ease-in-out 2 alternate; }
-  .farewell svg:nth-child(4) { animation-delay: -1s; }
-}

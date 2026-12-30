@@ -29,7 +29,7 @@ export function Countdown() {
   }
   return (
     <section data-narration="details" className="countdown" aria-labelledby="countdown-title">
-      <h2 id="countdown-title" aria-live="polite">
+      <h2 className={today || ended ? undefined : 'banner-heading'} id="countdown-title" aria-live="polite">
         {ended ? event.messages.afterEvent : today ? event.messages.eventDay : 'A Sweet Celebration'}
       </h2>
       {!ended && seconds === null && <p>Start time to be announced</p>}

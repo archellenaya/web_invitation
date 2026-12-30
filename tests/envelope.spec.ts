@@ -68,6 +68,7 @@ test('repeated activation and skip start opening audio only once', async ({ page
   await page.evaluate(() => {
     const play = HTMLMediaElement.prototype.play
     HTMLMediaElement.prototype.play = function () {
+      if (this.src.includes('/narration/') && !this.src.includes('envelop_opening')) return play.call(this)
       const key = this.src.includes('envelop_opening') ? 'openingCalls' : 'musicCalls'
       document.body.dataset[key] = String(Number(document.body.dataset[key] ?? 0) + 1)
       return play.call(this)

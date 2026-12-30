@@ -19,4 +19,8 @@ export const portraits = Object.entries(descriptions).map(([name, alt]) => {
   }
 })
 
-export const decorations = ['rainbow', 'candy-cane', 'candy-castle', 'lollipop', 'cupcake'] as const
+export const decorations = [
+  'rainbow', 'candy-cane', 'candy-castle', 'lollipop', 'cupcake',
+  'candy-hills', 'cotton-candy-cloud', 'balloons', 'wrapped-candy', 'magic-sparkles',
+  'chapel', 'birthday-cake', 'heart-candy',
+] as const

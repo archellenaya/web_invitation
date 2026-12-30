@@ -1,3 +1,4 @@
+import { CandyTrail } from './components/decorations/CandyTrail'
 import { Narration, type NarrationHandle } from './components/ui/Narration'
 import { Music, type MusicHandle } from './components/ui/Music'
 import { event } from './config/event'
@@ -36,6 +37,7 @@ export default function App() {
         }}>
           <Hero />
           <InvitationMessage />
+          <CandyTrail />
           <Countdown />
           <EventCards />
           <Suspense fallback={<p role="status">Loading invitation details…</p>}>

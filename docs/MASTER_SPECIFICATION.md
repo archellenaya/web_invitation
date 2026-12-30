@@ -133,7 +133,7 @@ Do not autoplay audio before user interaction.
 
 Create a full-screen hero section with:
 
-- A magical Candyland castle background
+- The Candyland landscape with a layered candy castle
 - Floating lollipops
 - Animated clouds
 - Floating balloons
@@ -205,7 +205,7 @@ Display:
 
 Include:
 
-- Decorative pastel church illustration
+- Supplied Fundamental Baptist church illustration (chapel.webp)
 - Google Maps embed when configured
 - Get Directions button
 - Add to Calendar button
@@ -227,7 +227,7 @@ Display:
 
 Include:
 
-- Candy castle or birthday cake decorations
+- Birthday cake decoration (birthday-cake.webp)
 - Google Maps embed when configured
 - Get Directions button
 - Add to Calendar button
@@ -602,11 +602,15 @@ Use **Berkshire Swash** for Aria’s name and decorative titles, **Fredoka** for
 | Welcome | Separate the drifting clouds and revealing rainbow, bobbing castle and independently timed balloons, and swinging lollipops into depth layers. Frame Aria with sparkles. Reveal her name by word or letter followed by the ribbon, date and animated scroll cue. Keep one accessible name. |
 | Journey | Connect sections with a decorative candy trail, floating edge candies, subtle background parallax and staggered reveals. Move from sky blue to peach and cream for the details, mint for the album, then lavender and pink for the farewell. Keep deep links and keyboard focus immediate. |
 | Countdown | Roll or flip changing digits inside jelly-shaped containers. Celebrate once on the transition to zero. Keep the configured Manila schedule, event-day and past-event states. |
-| Details | Bring in the chapel and castle, then stagger detail rows. Make the centered dress-code swatches reveal a named color by touch, pointer or keyboard. Keep all names readable without color perception. Animate directions and calendar actions while keeping the map iframe and its container stationary. |
+| Details | Bring in the Baptist chapel and birthday cake, then stagger detail rows. Make the centered dress-code swatches reveal a named color by touch, pointer or keyboard. Keep all names readable without color perception. Animate directions and calendar actions while keeping the map iframe and its container stationary. |
 | Gallery | Use stacked photo cards with spring swipes, animated thumbnails, candy pagination and smooth lightbox entry and exit. Retain vertical scrolling, touch, keyboard arrows, Escape, captions or alternative text, and focus return. |
 | RSVP | Present attendance choices as large themed buttons with radio semantics and a visible checked state. Animate the cupcake, selection, conditional fields and button feedback. Preserve deadline, validation, counts, prefilled Google Forms handoff and fallback behavior. Never claim an unverified submission. |
 | Closing | Float hearts and sparkles around the gently moving portrait. Reveal the thank-you and signature in sequence. Keep Share Invitation and Back to Top accessible with clear hover, focus and press feedback. |
 | Sound | Group music, narration mute and replay in one compact expandable control. Preserve the opening gesture, one automatic play per clip, non-overlap, ducking, recovery and independent controls. Align major entrances with narration where practical. Reading and navigation never wait for audio. |
+
+### Supplied Candyland artwork
+
+Use `public/images/backgrounds/candyland-background.webp` as the main landscape, with the pastel base available if the image fails. Use the supplied WebP decorations for the parallax hills, cotton-candy clouds, balloons and sparkles. Connect story sections with candy paths, floating wrapped sweets and magical sparkles. Place readable HTML headings over the ribbon banner. Use the Fundamental Baptist chapel and birthday cake for their respective events, including both on a shared card. Frame the farewell portrait with floating heart candies. Keep all scenery decorative and preserve Aria’s photo sources and existing guest flows.
 
 ### Motion and performance
 

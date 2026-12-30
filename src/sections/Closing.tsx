@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import { ArrowUp, Heart, Share2, Sparkles } from 'lucide-react'
+import { ArrowUp, Share2 } from 'lucide-react'
 import { event } from '../config/event'
 import { portraits } from '../config/assets'
+import { Candy } from '../components/decorations/Candy'
+import { observeSweets } from '../components/decorations/observeSweets'
 import { Portrait } from '../components/ui/Portrait'
 import '../styles/closing.css'
 
@@ -40,10 +42,10 @@ export function Closing() {
 
   return (
     <footer data-narration="closing" className="closing">
-      <div className="farewell">
-        <Heart aria-hidden="true" /><Sparkles aria-hidden="true" />
+      <div className="farewell" ref={observeSweets}>
+        <Candy name="heart-candy" lazy /><Candy name="magic-sparkles" lazy />
         <Portrait photo={portraits[3]} sizes="(max-width: 480px) 55vw, 240px" />
-        <Heart aria-hidden="true" /><Sparkles aria-hidden="true" />
+        <Candy name="heart-candy" lazy /><Candy name="magic-sparkles" lazy />
       </div>
       <h2>{event.messages.closing}</h2>
       <p>{event.messages.signature}</p>

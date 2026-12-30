@@ -101,7 +101,7 @@ for (const mode of ['native', 'cancel', 'clipboard', 'denied']) {
     await closing.scrollIntoViewIfNeeded()
     await expect(closing.getByRole('heading')).toHaveText(event.messages.closing)
     await expect(closing.getByText(event.messages.signature)).toBeVisible()
-    await closing.locator('img').evaluate((img: HTMLImageElement) => img.decode())
+    await closing.getByRole('img').evaluate((img: HTMLImageElement) => img.decode())
     const expected = process.env.VITE_SITE_URL ? new URL(process.env.VITE_SITE_URL).href : new URL('/', page.url()).href
     await closing.getByRole('button', { name: 'Share Invitation' }).press('Enter')
     if (mode === 'native') await expect(page.locator('body')).toHaveAttribute('data-shared', expected)

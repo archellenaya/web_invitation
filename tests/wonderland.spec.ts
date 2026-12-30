@@ -53,7 +53,31 @@ test('hero layers respond to scrolling and live motion preferences', async ({ pa
     nodes.every(node => getComputedStyle(node).transform === 'none'))).toBe(true)
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.locator('.closing').evaluate(el => el.scrollIntoView())
-  await expect(hero.locator('.balloon').first()).toHaveCSS('animation-play-state', 'paused')
+  await expect(hero.locator('.balloons').first()).toHaveCSS('animation-play-state', 'paused')
   await page.evaluate(() => window.scrollTo(0, 0))
-  await expect(hero.locator('.balloon').first()).toHaveCSS('animation-play-state', 'running')
+  await expect(hero.locator('.balloons').first()).toHaveCSS('animation-play-state', 'running')
+})
+
+test('Candyland scenery and floating decorations follow the story', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.storybook')).toHaveCount(1)
+  expect(await page.locator('.storybook').evaluate(el =>
+    getComputedStyle(el, '::before').backgroundImage)).toContain('candyland-background.webp')
+  await page.locator('.skip').click()
+  for (const name of ['candy-hills', 'balloons', 'cotton-candy-cloud']) {
+    await expect(page.locator('.sky [data-depth] .' + name).first()).toHaveAttribute('src', '/images/decorations/' + name + '.webp')
+  }
+  await expect(page.locator('.gallery h2')).toHaveCSS('background-image', /ribbon-banner/)
+  const path = page.locator('.candy-trail').first()
+  await path.evaluate(el => el.scrollIntoView({ block: 'center' }))
+  await expect(path.locator('img').first()).toHaveAttribute('src', /candy-path.webp/)
+  await expect(path.locator('.wrapped-candy')).toHaveCSS('animation-play-state', 'running')
+  await expect(path.locator('.magic-sparkles')).toHaveCSS('animation-name', 'twinkle')
+  await page.locator('.closing').evaluate(el => el.scrollIntoView())
+  const hearts = page.locator('.farewell .heart-candy')
+  await expect(hearts).toHaveCount(2)
+  await expect(hearts.first()).toHaveCSS('animation-play-state', 'running')
+  await expect(path.locator('.wrapped-candy')).toHaveCSS('animation-play-state', 'paused')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(hearts.first()).toHaveCSS('animation-name', 'none')
 })

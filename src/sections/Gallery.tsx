@@ -50,7 +50,7 @@ export function Gallery({ paths }: { paths: string[] }) {
 
   return (
     <section data-narration="gallery" className="gallery" aria-labelledby="gallery-title" onKeyDown={keyboard}>
-      <h2 id="gallery-title">Our Little Sweetheart</h2>
+      <h2 className="banner-heading" id="gallery-title">Our Little Sweetheart</h2>
       <button className="photo-frame" ref={opener} aria-label={'Enlarge photo: ' + photo.alt}
         {...gestures} onClick={() => {
           dialog.current?.showModal()

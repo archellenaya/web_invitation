@@ -179,7 +179,7 @@
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(#bee4ff, #f0dfff 55%, #ffe4ee);
+  background: radial-gradient(ellipse at 50% 30%, #fff9, transparent 66%);
   animation: sky-wash .44s 2s both;
 }
 @keyframes sky-wash { from { opacity: 0; } }

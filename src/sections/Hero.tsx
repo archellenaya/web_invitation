@@ -72,19 +72,20 @@ export function Hero() {
       <div className="kingdom">
         <div className="sky" aria-hidden="true">
           <div className="cloudscape" data-depth="22">
-            <i className="cloud" /><i className="cloud" />
+            <Candy name="cotton-candy-cloud" /><Candy name="cotton-candy-cloud" />
             <Candy name="rainbow" />
           </div>
           <div className="castle-hill" data-depth="10">
-            <i className="balloon" /><i className="balloon" />
+            <Candy name="balloons" /><Candy name="balloons" />
             <Candy name="candy-castle" />
           </div>
           <div className="sweet-garden" data-depth="-5">
+            <Candy name="candy-hills" />
             <Candy name="lollipop" /><Candy name="lollipop" />
           </div>
           <div className="stardust">
-            <span>✦</span><span>✦</span><span>✦</span>
-            <span>✦</span><span>✦</span><span>✦</span>
+            <Candy name="magic-sparkles" />
+            <Candy name="magic-sparkles" />
           </div>
         </div>
         {/* Outline in the seated portrait's 384 × 420 reference coordinates. */}

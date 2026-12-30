@@ -302,6 +302,15 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Passed lint, type checking, 26 unit tests, production build, diff checks and 48 Playwright checks covering the envelope, typography, responsive layouts and hero across Chromium, Firefox and WebKit. Main JS increased from 79.51 to 85.56 kB gzip with Framer Motion scroll support. No deployment.
 - Six additional narration cases passed across runs. WebKit timed out with the default headless audio environment. Both WebKit tests passed unchanged using an isolated GStreamer registry and no PulseAudio server. Physical Safari audio remains unverified.
 
+### E3a — Supplied Candyland artwork, December 30, 2026
+
+- Integrated the requested art as one phase between E3 and E4. Updated `docs/MASTER_SPECIFICATION.md` §16, `docs/IMPLEMENTATION_PLAN.md` and this log. E4 will build on these paths. E6 and E9 retain their separate interaction and animation work.
+- Inspected the 1920 × 1080 landscape in `public/images/backgrounds/` and all 16 WebP decorations in `public/images/decorations/`. Added the landscape as a fixed backdrop and used the supplied cotton-candy clouds, balloon groups, hills and sparkles in the existing three-layer hero. Kept the submitted images unchanged. The gift box has no requested placement and is unused.
+- Added `src/components/decorations/CandyTrail.tsx` and `observeSweets.ts`. Updated `Candy.tsx`, `src/config/assets.ts`, `src/App.tsx` and `src/sections/{Hero,Countdown,EventCards,GuestExtras,Gallery,Closing}.tsx`. The 768 × 1536 candy path connects the countdown, album and closing. Wrapped candies, sparkles and heart candies animate briefly in view and respect reduced motion. The regular countdown and gallery headings use the ribbon. Longer day-of and post-event messages retain plain headings.
+- Updated `src/styles/{index,envelope,wonderland,schedule,closing}.css`. The Fundamental Baptist church in `chapel.webp` replaces the inline SVG. The birthday card uses `birthday-cake.webp`. The shared panel displays both. Photo sources, event configuration, audio players and RSVP code are unchanged.
+- Updated `tests/{wonderland,schedule,closing,envelope}.spec.ts` for artwork, visibility, both venue configurations and portrait selection. The opening test now excludes later narration clips from the music count. Inspected 320, 390, 568 landscape, 768 and 1280 px previews. No physical device or deployment checks.
+- Passed `npm run lint`, `npm run typecheck`, `npm test` (26 tests), `npm run build`, `git diff --check` and byte comparisons of built artwork. The fresh Playwright run passed 131 of 135 cases. Firefox manual retry passed on rerun (132 unique passes). Firefox desktop and phone music playback and narration ducking remain unverified. Both MP3 requests returned HTTP 206, then Firefox reported OnMediaSinkAudioError. Virtual audio output did not resolve all three failures. Chromium and WebKit passed all cases. Recheck Firefox with working audio output.
+
 ## Pending tasks, missing inputs and blockers
 
 The organizer confirmed public MP3 rights and authorized publishing from main, including committing and pushing Phase 10.
@@ -314,7 +323,7 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`feat: layer the Candyland hero with parallax and a staggered welcome`
+`feat: integrate Candyland scenery, candy trails and celebration artwork`
 
 ## Next recommended action
 

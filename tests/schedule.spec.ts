@@ -13,6 +13,8 @@ test('production shows only confirmed information', async ({ page }) => {
   if (!event.startTime) await expect(page.getByText('Start time to be announced')).toBeVisible()
   const titles = ['Dedication Ceremony', 'First Birthday Celebration']
   await expect(page.locator('.occasion h2')).toHaveText(sharedVenue ? [titles.join(' & ')] : titles)
+  await expect(page.locator('.venue-art img').first()).toHaveAttribute('src', '/images/decorations/chapel.webp')
+  await expect(page.locator('.venue-art img').last()).toHaveAttribute('src', '/images/decorations/birthday-cake.webp')
   const places = sharedVenue ? [event.ceremony] : [event.ceremony, event.reception]
   for (const [index, place] of places.entries()) {
     const card = page.locator('.occasion').nth(index)
@@ -55,6 +57,8 @@ test('sample schedule ticks, catches up and keeps both directions available with
   await page.clock.pauseAt(new Date('2027-01-22T15:59:59Z'))
   await page.goto('http://127.0.0.1:5174/')
   await page.locator('.skip').click()
+  await expect(page.locator('.occasion').first().locator('.venue-art img')).toHaveAttribute('src', /chapel.webp/)
+  await expect(page.locator('.occasion').last().locator('.venue-art img')).toHaveAttribute('src', /birthday-cake.webp/)
   const digits = page.locator('[role=timer] dd')
   await expect(digits).toHaveText(['00', '10', '00', '01'])
   await page.clock.runFor(1000)
