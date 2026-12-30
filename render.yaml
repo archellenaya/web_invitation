@@ -1,0 +1,71 @@
+# Review the existing service and branch before applying this Blueprint.
+services:
+  - type: web
+    name: aria-web-invitation
+    runtime: static
+    repo: https://github.com/archellenaya/web_invitation
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "24.14.0"
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+      - key: VITE_CEREMONY_EMBED_URL
+        value: "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1s7.5231508,125.6284917"
+      - key: VITE_CEREMONY_END_TIME
+        value: ""
+      - key: VITE_CEREMONY_LOCATION_ENABLED
+        value: "true"
+      - key: VITE_CEREMONY_MAPS_URL
+        value: "https://maps.app.goo.gl/XnpvVKuTmAp2juUt5"
+      - key: VITE_CEREMONY_TIME
+        value: "10:00"
+      - key: VITE_CHURCH_ADDRESS
+        value: ""
+      - key: VITE_CHURCH_NAME
+        value: "Jericho’s Grandalay Resort"
+      - key: VITE_DRESS_CODE
+        value: "Pastel Pink, Lavender, Baby Blue, Mint Green, or Peach"
+      - key: VITE_EVENT_DATE
+        value: "2027-01-23"
+      - key: VITE_EVENT_END_TIME
+        value: ""
+      - key: VITE_EVENT_START_TIME
+        value: "10:00"
+      - key: VITE_EVENT_TIMEZONE
+        value: "Asia/Manila"
+      - key: VITE_MAPS_ENABLED
+        value: "true"
+      - key: VITE_PREVIEW_IMAGE
+        value: "/images/aria-candyland.webp"
+      - key: VITE_RECEPTION_ADDRESS
+        value: ""
+      - key: VITE_RECEPTION_EMBED_URL
+        value: "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1s7.5231508,125.6284917"
+      - key: VITE_RECEPTION_END_TIME
+        value: ""
+      - key: VITE_RECEPTION_LOCATION_ENABLED
+        value: "true"
+      - key: VITE_RECEPTION_MAPS_URL
+        value: "https://maps.app.goo.gl/XnpvVKuTmAp2juUt5"
+      - key: VITE_RECEPTION_TIME
+        value: "10:00"
+      - key: VITE_RECEPTION_VENUE
+        value: "Jericho’s Grandalay Resort"
+      - key: VITE_RSVP_ADULTS_ENTRY
+        value: "entry.962249730"
+      - key: VITE_RSVP_ATTENDANCE_ENTRY
+        value: "entry.685461291"
+      - key: VITE_RSVP_CHILDREN_ENTRY
+        value: "entry.458407444"
+      - key: VITE_RSVP_COUNT_OPTIONS
+        value: "0,1,2,3"
+      - key: VITE_RSVP_DEADLINE
+        value: "2027-01-10"
+      - key: VITE_RSVP_FORM_URL
+        value: "https://docs.google.com/forms/d/e/1FAIpQLSc9ELxNBDQQBLl3cfreDU4KQnGucB4KvHabzoEFPTq9O1zm5g/viewform"
+      - key: VITE_SITE_URL
+        value: "https://aria-web-invitation.onrender.com"

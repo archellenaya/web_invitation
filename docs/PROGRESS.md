@@ -4,7 +4,7 @@ Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.m
 
 **Overall status** Phase 9 verified locally across three browser engines. Live social previews await deployment.
 
-**Current phase** Phase 9 local checks complete. Phase 10 awaits approval.
+**Current phase** Phase 10 in progress. Release approved for main. Render verification pending.
 
 **Implementation progress** 90% (9 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
 
@@ -225,20 +225,27 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Isolated external map traffic with a local response in normal browser tests, retaining explicit failure coverage. Allowed for WebKit audio rounding and kept deadline setup separate from form interaction time. Passed `npm run check:rsvp` (read-only fields, routing and four prefills), `npm run lint`, `npm run typecheck`, `npm test` (24/24), `npm run build` and `git diff --check`.
 - Final `npm run test:e2e` passed 108/108 in 1.3 minutes, 36 each on Chromium, Firefox and WebKit. Checked 320–1920 px, portrait and landscape, text and control bounds, 44 px minimum touch targets, keyboard focus, reduced motion, gallery, audio, calendars, sharing and RSVP. Earlier runs encountered missing browser libraries, timing failures and Firefox crashes. Installed Playwright runtime dependencies, isolated maps and verified the corrected suite in one run without retries. Lighthouse and axe ran from temporary tooling outside the project.
 
+## Phase 10 — Render deployment and final documentation
+
+- Confirmed GitHub main at `2943f79` before release. The organizer approved this repository, branch, public MP3 use, commit, push and publication. No hosted response submission was requested or performed.
+- Created `render.yaml`, `docs/EVENT_CONFIGURATION.md` and `docs/DEPLOYMENT.md`. Updated `README.md` and `docs/PROGRESS.md`. Configured a static build from main on commit, pinned Node 24.14.0, expanded shared map values and documented event changes, private RSVP handling, verification, troubleshooting and rollback.
+- Validated YAML against Render's published JSON schema. In a clean Git archive without .env, ran `npm ci && npm run build` with Blueprint values. The resulting dist matched the local production build byte for byte. Passed lint, typecheck, 24/24 Vitest tests, production build, 108/108 Playwright checks across Chromium, Firefox and WebKit, and read-only `npm run check:rsvp` including four prefills.
+- Before release, https://aria-web-invitation.onrender.com/ returned HTTPS 200 with noindex but a different script (`index-CF4DWk9u.js`). Desktop Chrome and Pixel 7 emulation opened the invitation. The live page lacked the expected audio, map frames, calendar links, RSVP, closing and Open Graph image. Render service ownership, build logs and deployed SHA require dashboard access.
+
 ## Pending tasks, missing inputs and blockers
 
-Playback is enabled locally and in the build. The supplied MP3’s public usage rights are unconfirmed. Confirm permission before publishing.
+The organizer confirmed public MP3 rights and authorized publishing from main, including committing and pushing Phase 10.
 
 | Needed for | Outstanding work or decision |
 | --- | --- |
 | Event details | Street address remains pending. Start-only calendar entries were requested. |
 | RSVP reporting | Exclude the test decline and reconcile direct replies and repeat records. |
-| Phases 9 and 10 | Arrange device checks, confirm GitHub repository and production branch, configure Render and verify the production URL. |
+| Phases 9 and 10 | Arrange device checks, verify Render settings and verify the production URL. |
 
 ## Suggested Git commit message
 
-`perf: defer invitation extras and verify accessibility across browsers`
+`chore: configure Render static deployment and document invitation releases`
 
 ## Next recommended action
 
-Review Phase 9 verification and outstanding device coverage. Await explicit approval before Phase 10.
+Confirm the active Render service, deployment logs and public build before marking Phase 10 complete.
