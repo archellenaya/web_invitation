@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { parseEnv } from 'node:util'
+import { resolveMapSettings } from './scripts/map-settings.ts'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vitest/config'
@@ -7,16 +8,17 @@ import { loadEnv } from 'vite'
 import { portraits } from './src/config/assets.ts'
 
 export default defineConfig(({ mode }) => {
-  // Older Render services still have sample venues and no canonical URL.
-  // Use the complete approved profile together to avoid mixing two schedules.
-  if (mode === 'production' && process.env.RENDER === 'true' && !process.env.VITE_SITE_URL) {
+  if (mode === 'production') {
     const profile = parseEnv(readFileSync('.env.example', 'utf8'))
-    for (const [key, value] of Object.entries(profile)) {
-      if (key.startsWith('VITE_') && value !== undefined) {
-        process.env[key] = value.replace(/\$\{(SAVED_MAPS_URL|SAVED_EMBED_URL)\}/g,
-          (_, name: string) => profile[name] ?? '')
+    // Older Render services still have sample venues and no canonical URL.
+    const legacy = process.env.RENDER === 'true' && !process.env.VITE_SITE_URL
+    if (legacy) {
+      for (const [key, value] of Object.entries(profile)) {
+        if (key.startsWith('VITE_') && value !== undefined) process.env[key] = value
       }
     }
+    const saved = legacy ? profile : { ...profile, ...loadEnv(mode, process.cwd(), 'SAVED_') }
+    resolveMapSettings(process.env, saved)
   }
   const env = loadEnv(mode, process.cwd())
   const site = env.VITE_SITE_URL ? new URL(env.VITE_SITE_URL) : null
