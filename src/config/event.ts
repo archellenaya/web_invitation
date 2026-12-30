@@ -94,3 +94,12 @@ export const event: EventConfig = {
   },
   features: { maps: env.VITE_MAPS_ENABLED === 'true', gallery: true, music: true, rsvp: true },
 }
+
+const { ceremony, reception } = event
+export const sharedVenue = !!ceremony.name && ceremony.name === reception.name &&
+  (!ceremony.address || !reception.address || ceremony.address === reception.address)
+
+if (sharedVenue) {
+  ceremony.address ??= reception.address
+  reception.address ??= ceremony.address
+}

@@ -1,7 +1,7 @@
 import { expect, test } from './browser'
 import { displayTime } from '../src/utils/schedule'
 import { mapLinks } from '../src/utils/maps'
-import { event } from '../src/config/event'
+import { event, sharedVenue } from '../src/config/event'
 
 test.use({ timezoneId: 'America/Los_Angeles', reducedMotion: 'reduce' })
 
@@ -11,12 +11,15 @@ test('production shows only confirmed information', async ({ page }) => {
   await page.locator('.skip').click()
   await expect(page.getByRole('timer')).toHaveCount(event.startTime ? 1 : 0)
   if (!event.startTime) await expect(page.getByText('Start time to be announced')).toBeVisible()
-  await expect(page.locator('.occasion h2')).toHaveText(['Dedication Ceremony', 'First Birthday Celebration'])
-  await expect(page.locator('.occasion').getByText('January 23, 2027')).toHaveCount(2)
-  for (const [index, place] of [event.ceremony, event.reception].entries()) {
+  const titles = ['Dedication Ceremony', 'First Birthday Celebration']
+  await expect(page.locator('.occasion h2')).toHaveText(sharedVenue ? [titles.join(' & ')] : titles)
+  const places = sharedVenue ? [event.ceremony] : [event.ceremony, event.reception]
+  for (const [index, place] of places.entries()) {
     const card = page.locator('.occasion').nth(index)
-    const fields = [displayTime(place.time), place.name, place.address]
-    if (index === 1) fields.push(event.reception.dressCode)
+    const fields = [displayTime(place.time)]
+    if (sharedVenue && event.ceremony.time !== event.reception.time) fields.push(displayTime(event.reception.time))
+    fields.push(place.name, place.address)
+    if (sharedVenue || index === 1) fields.push(event.reception.dressCode)
     await expect(card.locator('dd')).toHaveText([
       'January 23, 2027', ...fields.map(value => value?.trim() || 'To be announced'),
     ])
@@ -63,6 +66,7 @@ test('sample schedule ticks, catches up and keeps both directions available with
   await page.clock.setSystemTime(new Date('2027-01-23T05:00:00Z'))
   await page.evaluate(() => window.dispatchEvent(new Event('pageshow')))
   await expect(page.getByText(event.messages.afterEvent)).toBeVisible()
+  await expect(page.locator('.occasion')).toHaveCount(2)
   await expect(page.locator('iframe[loading=lazy]')).toHaveCount(2)
   await page.locator('.occasions').scrollIntoViewIfNeeded()
   await expect.poll(() => blocked.sort()).toEqual([

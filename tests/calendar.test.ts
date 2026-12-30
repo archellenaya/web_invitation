@@ -31,3 +31,11 @@ test('the shared 10 AM Manila start imports as 02:00 UTC with no invented durati
     expect(file).not.toMatch(/DTEND|DURATION/)
   }
 })
+
+test('one shared download preserves different starts if the schedule changes', () => {
+  const ceremony = { ...event.ceremony, name: 'Resort', time: '10:00', endTime: null }
+  const reception = { ...event.reception, name: 'Resort', time: '11:30', endTime: null }
+  const file = calendarFile({ ...event, ceremony, reception }, 'celebration', 0)!
+  const entries = new ICAL.Component(ICAL.parse(file)).getAllSubcomponents('vevent')
+  expect(entries.map(entry => new ICAL.Event(entry).startDate.toJSDate().getUTCHours())).toEqual([2, 3])
+})

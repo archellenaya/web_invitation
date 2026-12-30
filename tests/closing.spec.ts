@@ -1,7 +1,7 @@
 import { test, expect } from './browser'
 import { readFile } from 'node:fs/promises'
 import ICAL from 'ical.js'
-import { event } from '../src/config/event'
+import { event, sharedVenue } from '../src/config/event'
 
 test('raw preview tags, noindex and favicon work without scripts', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false })
@@ -25,27 +25,46 @@ test('raw preview tags, noindex and favicon work without scripts', async ({ brow
   await page.close()
 })
 
-test('both calendar downloads import as distinct Manila events', async ({ page }) => {
+test('a shared celebration downloads once with both event names and the Manila start', async ({ page }) => {
   await page.goto('/')
   await page.locator('.skip').click()
+  if (sharedVenue) {
+    const link = page.getByRole('link', { name: 'Add to Calendar' })
+    await expect(link).toHaveCount(1)
+    const download = page.waitForEvent('download')
+    await link.click()
+    const file = await download
+    expect(file.suggestedFilename()).toBe('aria-celebration.ics')
+    const content = await readFile(await file.path(), 'utf8')
+    const entries = new ICAL.Component(ICAL.parse(content)).getAllSubcomponents('vevent')
+    expect(entries).toHaveLength(1)
+    const item = new ICAL.Event(entries[0])
+    expect(item.summary).toContain('Dedication Ceremony & First Birthday Celebration')
+    expect(item.location).toContain(event.ceremony.name)
+    if (event.ceremony.address) expect(item.location).toContain(event.ceremony.address)
+    expect(item.startDate.toJSDate()).toEqual(new Date(event.date + 'T10:00:00+08:00'))
+    expect(content).not.toContain('DTEND')
+    return
+  }
   const ids = new Set<string>()
   let available = 0
   for (const kind of ['ceremony', 'reception'] as const) {
-    const card = page.locator('.occasion').nth(kind === 'ceremony' ? 0 : 1)
+    const link = page.locator('a[download="aria-' + kind + '.ics"]')
     if (!event[kind].name || !event[kind].time) {
-      await expect(card.getByRole('link', { name: 'Add to Calendar' })).toHaveCount(0)
+      await expect(link).toHaveCount(0)
       continue
     }
     available++
     const download = page.waitForEvent('download')
-    await card.getByRole('link', { name: 'Add to Calendar' }).click()
+    await link.click()
     const file = await download
     expect(file.suggestedFilename()).toBe('aria-' + kind + '.ics')
     const content = await readFile(await file.path(), 'utf8')
     const item = new ICAL.Event(new ICAL.Component(ICAL.parse(content)).getFirstSubcomponent('vevent')!)
     ids.add(item.uid)
-    expect(item.summary).toContain(await card.locator('h2').innerText())
+    expect(item.summary).toContain(kind === 'ceremony' ? 'Dedication Ceremony' : 'First Birthday Celebration')
     expect(item.location).toContain(event[kind].name)
+    if (event[kind].address) expect(item.location).toContain(event[kind].address)
     const instant = (time: string) => new Date(event.date + 'T' + time + ':00+08:00')
     expect(item.startDate.toJSDate()).toEqual(instant(event[kind].time!))
     const end = event[kind].endTime

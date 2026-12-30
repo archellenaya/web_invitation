@@ -42,7 +42,7 @@ services:
       - key: VITE_PREVIEW_IMAGE
         value: "/images/aria-candyland.webp"
       - key: VITE_RECEPTION_ADDRESS
-        value: ""
+        value: "FD1, Tibalog, Sto. Tomas, Davao del Norte, Philippines"
       - key: VITE_RECEPTION_EMBED_URL
         value: "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1s7.5231508,125.6284917"
       - key: VITE_RECEPTION_END_TIME

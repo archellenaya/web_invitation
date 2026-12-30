@@ -1,4 +1,5 @@
 import { expect, test } from './browser'
+import { sharedVenue } from '../src/config/event'
 
 test.use({ reducedMotion: 'reduce', hasTouch: true })
 
@@ -37,8 +38,8 @@ test('slow or failed optional downloads leave event details available', async ({
   await page.goto('/')
   await page.locator('.open').tap()
   await expect(page.getByText('Loading invitation details…')).toBeVisible()
-  await expect(page.locator('.occasion')).toHaveCount(2)
+  await expect(page.locator('.occasion')).toHaveCount(sharedVenue ? 1 : 2)
   release()
   await expect(page.getByRole('link', { name: 'Reload invitation' })).toBeVisible()
-  await expect(page.locator('.occasion')).toHaveCount(2)
+  await expect(page.locator('.occasion')).toHaveCount(sharedVenue ? 1 : 2)
 })

@@ -2,29 +2,47 @@ import { useState } from 'react'
 import { calendarFile } from '../utils/calendar'
 import { CalendarPlus, Navigation } from 'lucide-react'
 import { Candy } from '../components/decorations/Candy'
-import { event } from '../config/event'
+import { event, sharedVenue } from '../config/event'
 import { mapLinks } from '../utils/maps'
 import { createSchedule, displayTime } from '../utils/schedule'
 
 const date = createSchedule(event).dateLabel
 
-function EventCard({ ceremony }: { ceremony: boolean }) {
-  const place = ceremony ? event.ceremony : event.reception
-  const title = ceremony ? 'Dedication Ceremony' : 'First Birthday Celebration'
-  const kind = ceremony ? 'ceremony' : 'reception'
+const titles = { ceremony: 'Dedication Ceremony', reception: 'First Birthday Celebration' }
+type Kind = keyof typeof titles
+
+function CalendarLink({ kind }: { kind: Kind | 'celebration' }) {
   const [calendar] = useState(() => calendarFile(event, kind, Date.now()))
+  if (!calendar) return null
+  return (
+    <a className="calendar" download={'aria-' + kind + '.ics'}
+      href={'data:text/calendar;charset=utf-8,' + encodeURIComponent(calendar)}>
+      <CalendarPlus size={18} aria-hidden="true" />
+      Add to Calendar
+    </a>
+  )
+}
+
+function EventCard({ kinds }: { kinds: Kind[] }) {
+  const place = event[kinds[0]]
+  const title = kinds.map(kind => titles[kind]).join(' & ')
   const { embed, directions } = mapLinks(place, event.features.maps)
   const fields = [
     ['Date', date],
-    ['Time', displayTime(place.time)],
+    ...(sharedVenue && event.ceremony.time !== event.reception.time
+      ? [['Dedication', displayTime(event.ceremony.time)], ['Birthday', displayTime(event.reception.time)]]
+      : [['Time', displayTime(place.time)]]),
     ['Venue', place.name],
     ['Address', place.address],
   ]
-  if (!ceremony) fields.push(['Dress code', event.reception.dressCode])
+  if (kinds.includes('reception')) fields.push(['Dress code', event.reception.dressCode])
 
   return (
     <section aria-label={title} className="occasion">
-      {ceremony ? <Chapel /> : <Candy name="candy-castle" />}
+      <div className="venue-art" aria-hidden="true">
+        {kinds.includes('ceremony') && <Chapel />}
+        {kinds.includes('reception') && <Candy name="candy-castle" />}
+      </div>
       <h2>{title}</h2>
       <dl>
         {fields.map(([label, value]) => (
@@ -36,10 +54,9 @@ function EventCard({ ceremony }: { ceremony: boolean }) {
       {directions && <a href={directions} target="_blank" rel="noopener noreferrer">
         <Navigation size={18} aria-hidden="true" /> Get Directions
       </a>}
-      {calendar && <a className="calendar" download={'aria-' + kind + '.ics'}
-        href={'data:text/calendar;charset=utf-8,' + encodeURIComponent(calendar)}>
-        <CalendarPlus size={18} aria-hidden="true" /> Add to Calendar
-      </a>}
+      <div className="calendar-links">
+        <CalendarLink kind={sharedVenue ? 'celebration' : kinds[0]} />
+      </div>
     </section>
   )
 }
@@ -47,8 +64,10 @@ function EventCard({ ceremony }: { ceremony: boolean }) {
 export function EventCards() {
   return (
     <div className="occasions">
-      <EventCard ceremony />
-      <EventCard ceremony={false} />
+      {sharedVenue ? <EventCard kinds={['ceremony', 'reception']} /> : <>
+        <EventCard kinds={['ceremony']} />
+        <EventCard kinds={['reception']} />
+      </>}
     </div>
   )
 }

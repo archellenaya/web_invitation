@@ -27,7 +27,9 @@ function stamp(ms: number) {
   return new Date(ms).toISOString().replace(/[-:]/g, '').replace('.000', '')
 }
 
-export function calendarFile(config: typeof event, kind: 'ceremony' | 'reception', now: number) {
+type Kind = 'ceremony' | 'reception'
+
+function entry(config: typeof event, kind: Kind, now: number, combined = false) {
   const place = config[kind]
   const { instant } = createSchedule(config)
   const start = instant(place.time)
@@ -35,18 +37,31 @@ export function calendarFile(config: typeof event, kind: 'ceremony' | 'reception
   if (start === null || !place.name?.trim()) return null
   if (place.endTime && (end === null || end <= start)) return null
 
-  const title = kind === 'ceremony' ? 'Dedication Ceremony' : 'First Birthday Celebration'
+  const title = combined ? 'Dedication Ceremony & First Birthday Celebration'
+    : kind === 'ceremony' ? 'Dedication Ceremony' : 'First Birthday Celebration'
   const location = [place.name, place.address].filter(Boolean).join(', ')
   const { directions } = mapLinks(place, false)
-  const lines = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Aria Invitation//EN',
+  return [
     'BEGIN:VEVENT', 'UID:aria-' + config.date + '-' + kind + '@invitation.local',
     'DTSTAMP:' + stamp(now), 'DTSTART:' + stamp(start),
     ...(end === null ? [] : ['DTEND:' + stamp(end)]),
     'SUMMARY:' + escapeText(config.celebrant + ' — ' + title),
     'LOCATION:' + escapeText(location),
     ...(directions ? ['URL:' + directions] : []),
-    'END:VEVENT', 'END:VCALENDAR',
+    'END:VEVENT',
+  ]
+}
+
+export function calendarFile(config: typeof event, kind: Kind | 'celebration', now: number) {
+  const { ceremony, reception } = config
+  const sameTime = ceremony.time === reception.time && ceremony.endTime === reception.endTime
+  const entries = kind !== 'celebration' ? entry(config, kind, now)
+    : sameTime ? entry(config, 'ceremony', now, true)
+    : [...(entry(config, 'ceremony', now) ?? []), ...(entry(config, 'reception', now) ?? [])]
+  if (!entries?.length) return null
+  const lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Aria Invitation//EN',
+    ...entries, 'END:VCALENDAR',
   ]
   return lines.map(fold).join('\r\n') + '\r\n'
 }

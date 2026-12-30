@@ -250,19 +250,30 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Repeated lint, type checking, 24/24 unit tests and the production build. Clean builds with the Blueprint and a simulated legacy Render environment both matched the verified `index-BAIEVt7c.js` release byte for byte across dist. Public rollout still requires verification.
 - Confirmed GitHub main at `0b3005bcb993cc5acea96d30da31ec6307aa064f` after pushing the fix. All 108 Playwright checks passed again. At 08:22 Manila on December 30, both production profiles still reported `index-CbS3k7xA.js`. A cache-miss request for the approved bundle returned HTTP 404. No GitHub commit statuses were available. The Render workspace remains disconnected. Inspect the deploy log, confirm main and automatic deploys, deploy the corrected revision or its successor and rerun `npm run check:release` before sharing.
 
+### Shared venue panel
+
+- Combined both celebrations in one responsive panel with a single date, time, venue, address, dress code, map and directions link. Both uniquely labelled calendar files use the supplied reception address. Different venues still have separate cards.
+- Updated `src/config/event.ts`, `src/sections/EventCards.tsx`, `src/styles/schedule.css`, `render.yaml`, `scripts/check-release.ts`, `tests/closing.spec.ts`, `tests/responsive.spec.ts`, `tests/schedule.spec.ts`, `docs/DEPLOYMENT.md`, `docs/EVENT_CONFIGURATION.md` and this file. Preserved the organizer’s existing address edit in `.env.example`.
+- Passed lint, type checking, 24 unit tests, production build, 108 browser tests, local desktop and Pixel 7 release checks and diff checks. Inspected the local panel at 320 and 1120 px. No deployment of this change.
+
+### Single calendar button
+
+- Updated the shared panel to offer one Add to Calendar download. The matching 10 AM Manila starts produce one event with both names and the shared address. Different starts remain separate entries in the same file.
+- Updated `src/sections/EventCards.tsx`, `src/utils/calendar.ts`, `scripts/check-release.ts`, `tests/calendar.test.ts`, `tests/closing.spec.ts`, `docs/DEPLOYMENT.md`, `docs/EVENT_CONFIGURATION.md` and this log. Passed lint, type checking, 25 unit tests, build, 33 targeted browser tests, local desktop and phone release checks and diff checks. No deployment.
+
 ## Pending tasks, missing inputs and blockers
 
 The organizer confirmed public MP3 rights and authorized publishing from main, including committing and pushing Phase 10.
 
 | Needed for | Outstanding work or decision |
 | --- | --- |
-| Event details | Street address remains pending. Start-only calendar entries were requested. |
+| Event details | The shared panel uses the supplied FD1, Tibalog address. The combined calendar entry remains start-only. |
 | RSVP reporting | Exclude the test decline and reconcile direct replies and repeat records. |
 | Phases 9 and 10 | Arrange device checks, verify Render settings and verify the production URL. |
 
 ## Suggested Git commit message
 
-`fix: restore approved event settings on legacy Render builds`
+`feat: combine celebrations at the same venue into one invitation panel`
 
 ## Next recommended action
 

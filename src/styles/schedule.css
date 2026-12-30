@@ -34,16 +34,19 @@
   padding: clamp(1rem, 4vw, 2.25rem);
   overflow-wrap: anywhere;
 }
+.occasion:only-child { width: min(100%, 42rem); margin-inline: auto; border-color: white; }
+.occasion:only-child h2 { text-wrap: balance; }
+.venue-art, .calendar-links { display: flex; justify-content: center; gap: 0 1rem; flex-wrap: wrap; }
 .occasion:last-child { box-shadow: 0 0 0 4px var(--color-cotton), 0 12px 24px #69285718; }
-.occasion > svg, .occasion .candy-castle {
-  position: static; width: 7rem; height: 7rem; margin: 0 auto 1rem;
+.venue-art svg, .occasion .candy-castle {
+  position: static; width: min(25vw, 7rem); height: auto; margin-bottom: 1rem;
 }
-.occasion > svg { stroke: #9562aa; fill: #ffe1ef; stroke-width: 1.25; }
+.venue-art svg { stroke: #9562aa; fill: #ffe1ef; stroke-width: 1.25; }
 .occasion dl div {
   display: flex; justify-content: space-between; gap: .5rem;
   padding: .75rem 0; border-top: 1px dashed var(--color-cotton);
 }
-.occasion dt { font-weight: bold; text-align: left; }
+.occasion dt { flex-shrink: 0; font-weight: bold; text-align: left; }
 .occasion dd { text-align: right; }
 .occasion iframe { margin-top: 1rem; width: 100%; height: 14rem; border-radius: 1rem; }
 .occasion a {
@@ -54,8 +57,12 @@
 .occasion a.calendar {
   display: flex;
   width: fit-content;
-  margin-inline: auto;
+  font-size: .92rem;
   background: var(--color-cotton);
   color: var(--color-plum);
   font-weight: 600;
+}
+@media (max-width: 480px) {
+  .occasion dl div { flex-direction: column; gap: .2rem; }
+  .occasion dd { text-align: left; }
 }
