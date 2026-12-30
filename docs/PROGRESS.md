@@ -2,7 +2,7 @@
 
 Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.md) and [implementation plan](IMPLEMENTATION_PLAN.md).
 
-**Overall status** Phase 10 pushed to GitHub. The existing Render site still served an older build at the last check.
+**Overall status** Phase 10 pushed to GitHub. Do not distribute the live link until the placeholder venues and reception time are replaced and verified.
 
 **Current phase** Phase 10 in progress. Release approved for main. Render verification pending.
 
@@ -248,6 +248,7 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - After pushing `8bbb241`, the site served another build, `index-CbS3k7xA.js`, with a relative preview image, no canonical URL, disabled maps, sample venues, a 14:00 reception and missing hosted RSVP settings. The deployed SHA could not be established from its HTML.
 - Modified `vite.config.ts`, `docs/DEPLOYMENT.md` and `docs/PROGRESS.md`. Render production builds without a site URL use the complete approved public example instead of mixing it with placeholder host values. Explicitly configured Blueprint builds retain their settings.
 - Repeated lint, type checking, 24/24 unit tests and the production build. Clean builds with the Blueprint and a simulated legacy Render environment both matched the verified `index-BAIEVt7c.js` release byte for byte across dist. Public rollout still requires verification.
+- Confirmed GitHub main at `0b3005bcb993cc5acea96d30da31ec6307aa064f` after pushing the fix. All 108 Playwright checks passed again. At 08:22 Manila on December 30, both production profiles still reported `index-CbS3k7xA.js`. A cache-miss request for the approved bundle returned HTTP 404. No GitHub commit statuses were available. The Render workspace remains disconnected. Inspect the deploy log, confirm main and automatic deploys, deploy the corrected revision or its successor and rerun `npm run check:release` before sharing.
 
 ## Pending tasks, missing inputs and blockers
 
