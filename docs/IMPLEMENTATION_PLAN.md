@@ -145,3 +145,37 @@ Record commands, outcomes, skipped checks, changed paths, remaining work, blocke
 2. Start music and a reusable HTML5 narration player on the opening gesture. Observe the middle of the viewport after entry, including lazy sections and orientation changes. Track automatic playback per visit and retain only the latest section during speech.
 3. Fade music during narration, using Web Audio gain where direct music volume changes are ignored. Keep separate playback controls and offer direct replay after browser restrictions or a missing file.
 4. Exercise playback, scrolling, repeat prevention, replay, independent mute, volume restoration and failure recovery in Playwright. Check existing invitation flows, run lint, type checking, Vitest and a production build. Verify audio routing and gesture requirements on physical iOS and Android devices before release.
+
+## Candyland storybook enhancement plan
+
+The original ten phases retain their release history. E1–E10 are a separate sequence governed by [master §16](MASTER_SPECIFICATION.md#16-candyland-storybook-enhancements). Planning ends before E1. Implement only one approved phase per execution.
+
+### Starting point
+
+- Typography is split between the rounded system stack in `src/styles/index.css` and Georgia shorthands in section styles. Establish font metrics before positioning artwork.
+- `Envelope.tsx` waits on subtree animations and has a timeout. Separate idle loops from the finite opening sequence so a looping animation cannot hold entry open.
+- The hero already has a seated portrait mask, CSS scenery and scroll-linked effects. Keep the mask and responsive sources. Give each transform one owner so CSS and Framer Motion do not overwrite each other.
+- `GuestExtras.tsx` loads the gallery, RSVP and closing lazily. Use local visibility tracking for motion. Preserve the separate audio observer and its shared countdown and event-details key.
+- Reuse the current dialog, attendance inputs, schedule utilities, map links, calendar downloads and media players. Keep their state independent of animated wrappers.
+
+### Approval sequence
+
+| Phase | Implementation scope | Acceptance checks |
+| --- | --- | --- |
+| E1 · Typography | Define responsive type roles in shared CSS. Replace section font shorthands. Check font licenses, use optimized WOFF2 files and preload only critical faces. | Compare cold, cached and blocked font loads. Check name wrapping, headings, numerals, form inheritance and layout shifts at 320 px and landscape. |
+| E2 · Envelope | Refine `Envelope.tsx` and `envelope.css` with idle float, pulsing seal, perspective flap, rising paper, candy burst and hero handoff. | Test repeated activation, keyboard, skip before and during animation, cancellation, reduced motion, focus and a single audio start. |
+| E3 · Hero | Layer existing artwork in `Hero.tsx` and `wonderland.css`. Sequence the name, ribbon, date and scroll cue. Add independent scenery motion and depth per §16. | Inspect facial framing and readable copy in both orientations. Verify one accessible heading and immediate scroll-link focus. |
+| E4 · Scroll journey | Introduce reusable visibility and reduced-motion handling in App and section wrappers. Add pastel transitions, staggered reveals, side candies, trails and background depth. Apply offscreen suspension to earlier scenes. | Test rapid scrolling, reverse navigation, lazy mounts, hidden tabs, absent observers and reduced motion. Confirm no duplicate narration or hidden content. |
+| E5 · Countdown | Animate only changed values in `Countdown.tsx` with fixed digit space, jelly containers and a finite zero-time burst. | Use controlled clocks before, across and after zero. Verify Manila time, tab restoration, missing times, stable timer semantics and no repeated celebration. |
+| E6 · Event details | Animate illustrations, rows and actions in `EventCards.tsx` individually. Add named interactive swatches and keep the iframe outside motion wrappers. | Check shared and separate venues, custom dress text, touch and keyboard color selection, disabled maps, directions and calendar contents. |
+| E7 · Photo album | Extend `Gallery.tsx` with a shallow card stack, directional springs, thumbnails, candy indicators and dialog transitions. Load small thumbnail sources and retain one active photo index. | Check swipe versus vertical scroll, wraparound, rapid navigation, empty and single-photo cases, image bounds, Escape and focus restoration. |
+| E8 · RSVP | Style native attendance labels as selectable cards. Add cupcake motion, selection feedback and conditional transitions without remounting the form. | Exercise keyboard selection, validation, changing attendance, counts, exact prefills, deadline and blocked handoff in fixtures. Send no live responses. |
+| E9 · Farewell | Refine `Closing.tsx` with layered hearts, sparkles, portrait float, staged thank-you and signature, and tactile share and return actions. | Test share, cancellation, clipboard fallback, focus, top navigation and reduced motion. |
+| E10 · Audio menu and final review | Add an accessible disclosure around existing controls without remounting players. Coordinate optional entrance cues with playback and check all scenes together. | Verify expanded state, Escape, focus return, safe areas, replay, mute, volume restoration, blocked and missing media. Run the full browser and performance matrix. |
+
+### Checks and handoff for every phase
+
+1. Review the three project documents and working tree. Record the initial behavior and compare the affected screens after changes.
+2. Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, relevant Playwright suites against the built site and `git diff --check`. Extend tests for new behavior. Run all of `npm run test:e2e` for shared changes and final review.
+3. Inspect 320, 360, 390, 768 and 1280 px layouts, landscape, keyboard, touch and reduced motion. Check overflow, focus, contrast, missing assets and motion suspension. Compare bundle size and layout shifts. Profile low-end Android scrolling and iOS Safari where available. Record emulation and outstanding hardware checks explicitly.
+4. Update `PROGRESS.md` with files, results, known issues and a suggested commit. Stop for approval before the next phase. Deployment remains separate.

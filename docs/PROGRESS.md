@@ -270,6 +270,14 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - After correcting the narrow-screen replay position and failed playback recovery, `npm run test:e2e` passed all 114 Playwright checks across Chromium, Firefox and WebKit. The narration tests used touch emulation and real-time MP3 playback.
 - Physical iOS Safari and Android Chrome playback, hardware volume behavior and interruptions remain unverified. No deployment.
 
+## Storybook enhancements — planning review, December 30, 2026
+
+**Planning complete. E1 awaits approval.** No enhancement code, dependencies or assets changed. Original release tracking remains separate.
+
+- Reviewed the existing components, styles, audio lifecycle and browser coverage at `b86972a`. Added §16 to `docs/MASTER_SPECIFICATION.md`, the E1–E10 sequence to `docs/IMPLEMENTATION_PLAN.md` and this entry to `docs/PROGRESS.md`.
+- Baseline passed lint, type checking, 26 Vitest tests, production build, diff checks and five Chromium checks in `responsive.spec.ts` and `wonderland.spec.ts`. The main JS and CSS filenames in the public HTML matched the local build. This check does not verify the deployed revision or live guest flows.
+- The current styles use Georgia and system fonts. Framer Motion is installed. E1 will establish responsive font metrics before artwork and motion change. Check physical Android and iOS performance during implementation.
+
 ## Pending tasks, missing inputs and blockers
 
 The organizer confirmed public MP3 rights and authorized publishing from main, including committing and pushing Phase 10.
@@ -282,8 +290,8 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`feat: add section narration with replay, independent audio controls and music ducking`
+`docs: plan phased Candyland storybook enhancements and acceptance checks`
 
 ## Next recommended action
 
-Confirm the active Render service, deployment logs and public build before marking Phase 10 complete.
+Wait for approval of E1 (typography). Keep the Render verification work separate from the enhancement sequence.

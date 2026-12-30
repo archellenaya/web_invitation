@@ -583,3 +583,33 @@ Use clean, reusable, maintainable components.
 Begin by preparing the documentation and implementation plan only.
 
 Wait for my approval before implementing Phase 1.
+
+## 16. Candyland storybook enhancements
+
+This extension defines the next design pass. Existing event data, family copy, photographs, navigation, narration and integrations remain authoritative. Each enhancement requires separate approval under the [implementation plan](IMPLEMENTATION_PLAN.md#candyland-storybook-enhancement-plan).
+
+### Visual direction
+
+Frame the invitation as a journey from a sealed letter through a candy kingdom to a keepsake album and farewell. Keep Aria and the invitation text in the foreground. Leave quiet space behind names, dates, directions and forms. Use the existing palette and artwork. Preserve Aria’s facial appearance, photo proportions and complete face in every frame.
+
+Use **Berkshire Swash** for Aria’s name and decorative titles, **Fredoka** for section headings, countdown numerals and playful labels, and **Nunito** for prose, details, buttons and form controls. Use responsive `clamp()` sizes, actual available weights and legible fallbacks. Load only the necessary font files and reserve enough room for the final type.
+
+### Guest experience
+
+| Scene | Required behavior |
+| --- | --- |
+| Envelope | Float the sealed envelope gently and pulse the candy heart. On activation, unfold the flap in perspective, lift the invitation, scatter candies and sparkles, then transition into the hero. Skip must work before and during opening. |
+| Welcome | Separate the drifting clouds and revealing rainbow, bobbing castle and independently timed balloons, and swinging lollipops into depth layers. Frame Aria with sparkles. Reveal her name by word or letter followed by the ribbon, date and animated scroll cue. Keep one accessible name. |
+| Journey | Connect sections with a decorative candy trail, floating edge candies, subtle background parallax and staggered reveals. Move from sky blue to peach and cream for the details, mint for the album, then lavender and pink for the farewell. Keep deep links and keyboard focus immediate. |
+| Countdown | Roll or flip changing digits inside jelly-shaped containers. Celebrate once on the transition to zero. Keep the configured Manila schedule, event-day and past-event states. |
+| Details | Bring in the chapel and castle, then stagger detail rows. Make the centered dress-code swatches reveal a named color by touch, pointer or keyboard. Keep all names readable without color perception. Animate directions and calendar actions while keeping the map iframe and its container stationary. |
+| Gallery | Use stacked photo cards with spring swipes, animated thumbnails, candy pagination and smooth lightbox entry and exit. Retain vertical scrolling, touch, keyboard arrows, Escape, captions or alternative text, and focus return. |
+| RSVP | Present attendance choices as large themed buttons with radio semantics and a visible checked state. Animate the cupcake, selection, conditional fields and button feedback. Preserve deadline, validation, counts, prefilled Google Forms handoff and fallback behavior. Never claim an unverified submission. |
+| Closing | Float hearts and sparkles around the gently moving portrait. Reveal the thank-you and signature in sequence. Keep Share Invitation and Back to Top accessible with clear hover, focus and press feedback. |
+| Sound | Group music, narration mute and replay in one compact expandable control. Preserve the opening gesture, one automatic play per clip, non-overlap, ducking, recovery and independent controls. Align major entrances with narration where practical. Reading and navigation never wait for audio. |
+
+### Motion and performance
+
+Use the existing Framer Motion dependency for coordinated entrances, gestures and springs. Prefer lightweight CSS transforms and opacity for decoration. Pause offscreen and hidden-tab loops. Limit automatic decorative movement to short sequences or provide a pause mechanism for sustained motion. With reduced motion, show the finished composition immediately and disable parallax, looping effects and digit travel.
+
+Reserve media dimensions, keep scenery outside normal layout and pointer interaction, and avoid horizontal overflow from 320 px upward. Provide visible keyboard focus and touch targets of at least 44 CSS pixels. Essential content must remain visible if a reveal, font, observer or audio request fails. Verify the mobile performance target in §10 and record device coverage separately from emulation.
