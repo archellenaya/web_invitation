@@ -37,11 +37,12 @@
 }
 .gallery .portrait { border-radius: 1.6rem; background: white; touch-action: pan-y pinch-zoom; }
 .photo-nav { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 1rem; }
+.photo-frame .portrait { aspect-ratio: 1097 / 1200; }
 .photo-nav span { font-weight: 700; font-variant-numeric: tabular-nums; }
 .gallery dialog { margin: auto; background: transparent; color: white; overflow: visible; }
 .gallery dialog::backdrop { background: #36112ef2; }
 .gallery dialog > button { margin: 0 0 .5rem auto; }
-.gallery dialog .portrait { width: min(90vw, 900px, calc((100dvh - 10rem) * .914)); }
+.gallery dialog .portrait { width: min(90vw, 900px, calc((100dvh - 10rem) * var(--ratio))); }
 .gallery dialog button:focus-visible { outline-color: var(--color-lemon); }
 html:has(.gallery dialog[open]) { overflow: hidden; }
 .music-control {
@@ -86,7 +87,8 @@ html:has(.gallery dialog[open]) { overflow: hidden; }
   justify-content: center;
   align-items: center;
   gap: .7rem;
-  height: 1.25rem;
+  flex-wrap: wrap;
+  min-height: 1.25rem;
 }
 .candy-pages i {
   position: relative;
@@ -123,7 +125,7 @@ html:has(.gallery dialog[open]) { overflow: hidden; }
   border-radius: 24%;
   box-shadow: 0 4px 8px #69285721;
 }
-.thumbnails img { width: 100%; height: auto; border-radius: 20%; }
+.thumbnails img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 20%; }
 .thumbnails button[aria-current] {
   box-shadow: 0 0 0 3px #ab326f, 0 6px 12px #69285736;
   translate: 0 -5px;

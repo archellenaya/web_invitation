@@ -13,6 +13,10 @@ npm run dev
 
 Open the URL printed by Vite. For the full event, copy `.env.example` to `.env` if you have no local file, then restart Vite. Without settings the app uses fallback dates and hides unavailable actions. Keep `.env`, `node_modules/` and `dist/` out of Git.
 
+## Edit the gallery
+
+Change the ordered list in [gallery.ts](src/config/gallery.ts). It starts with Aria’s eleven monthly photos. The hero, invitation, closing and sharing preview use separate assets. See [gallery configuration](docs/EVENT_CONFIGURATION.md#photo-gallery) for source files, export dimensions and responsive sizes.
+
 ## Verify changes
 
 Install all three Playwright browsers once per Playwright version. On Linux, add `--with-deps` to the install command if system libraries are missing.

@@ -42,7 +42,7 @@ test('uses an official responder link and unambiguous deadline when configured',
 })
 
 test('registers all unique supplied portraits and the soundtrack', () => {
-  expect(new Set(event.galleryPaths).size).toBe(portraits.length)
+  expect(new Set(portraits.map(photo => photo.src)).size).toBe(portraits.length)
   expect(event.musicPath).toBe('/audio/background-music.mp3')
   expect(event.music).toEqual({ startOn: 'open-invitation', loop: true, volume: 0.25, controls: true })
 })

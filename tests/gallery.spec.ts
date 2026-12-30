@@ -1,7 +1,7 @@
 import { expect, test } from './browser'
-import { portraits } from '../src/config/assets'
+import { galleryImages } from '../src/config/gallery'
 
-const total = portraits.length
+const total = galleryImages.length
 
 test('the card, thumbnails and lightbox share one position through rapid changes', async ({ page }) => {
   await page.goto('/')
@@ -12,12 +12,12 @@ test('the card, thumbnails and lightbox share one position through rapid changes
   await expect(thumbs).toHaveCount(total)
   await gallery.evaluate(el => el.scrollIntoView({ block: 'center' }))
   for (const [index, image] of (await thumbs.locator('img').all()).entries()) {
-    const photo = portraits[index]
-    await expect(image).toHaveAttribute('src', photo.srcSet ? /responsive\/384-/ : photo.src)
+    const photo = galleryImages[index]
+    await expect(image).toHaveAttribute('src', photo.thumbnail)
     await expect(image).toHaveAttribute('loading', 'lazy')
   }
   await thumbs.nth(3).click()
-  await expect(card.locator('img')).toHaveAttribute('alt', /pink knitted hat/)
+  await expect(card.locator('img')).toHaveAttribute('alt', galleryImages[3].alt)
   await expect(card.locator('img')).toHaveCSS('animation-name', 'album-slide')
   await expect(thumbs.nth(3)).toHaveAttribute('aria-current', 'true')
   await expect(gallery.locator('.candy-pages i').nth(3)).toHaveClass('current')
@@ -30,7 +30,7 @@ test('the card, thumbnails and lightbox share one position through rapid changes
   await expect(dialog).toBeVisible()
   await expect(dialog).toHaveCSS('animation-name', 'album-open')
   await page.keyboard.press('ArrowRight')
-  await expect(dialog.locator('img')).toHaveAttribute('alt', /cupcake/)
+  await expect(dialog.locator('img')).toHaveAttribute('alt', galleryImages[2].alt)
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)
   await expect(card).toBeFocused()

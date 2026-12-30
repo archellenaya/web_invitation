@@ -1,13 +1,12 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type Touch, type TouchEvent } from 'react'
 import { spring } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react'
-import { portraits } from '../config/assets'
+import type { GalleryImage } from '../config/gallery'
 import { Portrait } from '../components/ui/Portrait'
 
 const slide = spring({ stiffness: 310, damping: 23, keyframes: [0, 1] }).toString()
 
-export function Gallery({ paths }: { paths: string[] }) {
-  const photos = paths.flatMap(path => portraits.filter(photo => photo.src === path))
+export function Gallery({ photos }: { photos: readonly GalleryImage[] }) {
   const [{ index, direction }, setPosition] = useState({ index: 0, direction: 0 })
   const [expanded, setExpanded] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -81,7 +80,7 @@ export function Gallery({ paths }: { paths: string[] }) {
 
   return (
     <section data-narration="gallery" className="gallery" aria-labelledby="gallery-title" onKeyDown={keyboard}
-      style={{ '--slide': slide, '--direction': direction } as CSSProperties}>
+      style={{ '--ratio': photo.width / photo.height, '--slide': slide, '--direction': direction } as CSSProperties}>
       <h2 className="banner-heading" id="gallery-title">Our Little Sweetheart</h2>
       <div className={multiple ? 'photo-stack' : undefined}>
         <button className="photo-frame" ref={opener} aria-label={'Enlarge photo: ' + photo.alt}
@@ -99,7 +98,7 @@ export function Gallery({ paths }: { paths: string[] }) {
           {photos.map((item, i) => (
             <button key={item.src} aria-label={`Photo ${i + 1}: ${item.alt}`}
               aria-current={i === index ? 'true' : undefined} onClick={() => move(i - index)}>
-              <img src={item.srcSet ? item.src.replace('/images/', '/images/responsive/384-') : item.src}
+              <img src={item.thumbnail}
                 width={item.width} height={item.height} loading="lazy" alt="" />
             </button>
           ))}

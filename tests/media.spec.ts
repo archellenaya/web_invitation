@@ -1,7 +1,7 @@
 import { expect, test } from './browser'
-import { portraits } from '../src/config/assets'
+import { galleryImages } from '../src/config/gallery'
 
-const total = portraits.length
+const total = galleryImages.length
 
 for (const mobile of [false, true]) {
   test.describe(mobile ? 'phone' : 'desktop', () => {

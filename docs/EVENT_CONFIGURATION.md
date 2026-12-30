@@ -28,6 +28,24 @@ Use only the public responder URL in `VITE_RSVP_FORM_URL`. Match `VITE_RSVP_ATTE
 ## Media and sharing
 
 - Replace portraits in `public/images/` with approved, metadata-stripped 1097 × 1200 WebP files. Provide matching 384 × 420 and 768 × 840 variants under `responsive/` with `384-` and `768-` filename prefixes. Update filenames and descriptive alt text in [assets.ts](../src/config/assets.ts). Preserve the portrait order used by the invitation, seated hero and closing. Check the hero silhouette against its clip path after replacement.
-- Set `galleryPaths` to registered portrait paths. Test full-size viewing and fallback navigation. Disabling a feature does not remove files from the public build.
 - Use authorized audio at `public/audio/background-music.mp3` or change `musicPath` to the new root-relative path. Keep the open gesture and playback controls. Test on a phone with playback blocked. Remove any superseded public assets.
 - Set `VITE_SITE_URL` to the final HTTPS root without credentials, query or fragment. Set `VITE_PREVIEW_IMAGE` to a registered full-size path such as `/images/aria-candyland.webp`. Without the site URL, sharing falls back to the current page and the preview image path is relative. Inspect the built HTML and verify the image is accessible without signing in.
+
+## Photo gallery
+
+[gallery.ts](../src/config/gallery.ts) controls the album independently of the section portraits and sharing preview. The order of `galleryImages` determines the order of the cards, thumbnails, keyboard and swipe navigation, and lightbox.
+
+- Move a `photo(...)` entry to rearrange the album. Remove its line to hide a photo. One entry keeps enlargement and hides navigation. An empty list hides the gallery and its leading candy trail.
+- Add or replace an entry using an existing source in `assets/gallery/`. For a new photo, place the approved WebP original there first. Use a unique filename with letters, numbers, hyphens or underscores.
+- Supply descriptive alt text, then the width and height of the largest export in pixels. Use the original width up to 1600 px and round the proportional height to the nearest pixel. The optimizer checks the dimensions after applying orientation.
+- The optional fifth argument lists smaller widths in ascending order. The defaults are `[384, 768]`. The first available size supplies the thumbnail. The card and lightbox choose among all sizes.
+
+For example, this entry exports a 1600 × 1200 photo and two smaller variants.
+
+```ts
+photo('aria-month-05.webp', 'Aria at five months in a blue and yellow crocheted dress', 1600, 1200)
+```
+
+Starting `npm run dev` or `npm run build` runs [the Sharp optimizer](../scripts/optimize-gallery.ts). It writes metadata-stripped WebPs to `public/images/gallery/` and `public/images/gallery/responsive/`. Run `npm run gallery:optimize` when adding files during a running session, or append ` -- --force` to regenerate every configured export. Commit the source, configuration and generated files together.
+
+Removing an entry hides it from the album. Vite still publishes files left in `public/`, so remove superseded exports before deployment if they should no longer be accessible by URL. Keep original photos in a private repository.

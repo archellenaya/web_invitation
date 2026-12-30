@@ -1,5 +1,4 @@
 import { calendarSettings } from '../utils/schedule'
-import { portraits } from './assets'
 
 interface LocationDetails {
   endTime?: string | null
@@ -35,7 +34,6 @@ interface EventConfig {
   rsvp: { deadline: string | null; googleFormsUrl: string | null; entries: (string | null)[]; countOptions: string[] }
   musicPath: string | null
   music: { startOn: 'open-invitation'; loop: boolean; volume: number; controls: boolean }
-  galleryPaths: string[]
   messages: {
     envelope: string
     welcome: string
@@ -91,7 +89,6 @@ export const event: EventConfig = {
   narration: { paths: narrationPaths, volume: 1, duckFactor: 0.2, fadeMs: 350 },
   musicPath: '/audio/background-music.mp3',
   music: { startOn: 'open-invitation', loop: true, volume: 0.25, controls: true },
-  galleryPaths: portraits.map(photo => photo.src),
   messages: {
     envelope: 'A Sweet Invitation Just for You!',
     welcome: "Welcome to Aria's Sweet Candyland!",

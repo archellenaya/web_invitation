@@ -8,6 +8,13 @@ Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.m
 
 **Implementation progress** 90% (9 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
 
+## Independent monthly gallery · December 30, 2026
+
+- Configured months one through eleven in chronological order in [gallery.ts](../src/config/gallery.ts). The album now owns its photo order, alt text, dimensions, thumbnails and responsive sources. The hero, invitation, closing and preview keep their original portrait sources.
+- Moved the eleven supplied WebPs to `assets/gallery/`. Replaced the two full-size month-one duplicates with real responsive exports. Sharp generates 33 public WebPs in `public/images/gallery/` using the existing 384 and 768 px sizes plus a full-size export up to 1600 px wide.
+- Preserved the slide animation, keyboard controls, swipes, thumbnail selection, lightbox and focus restoration. The frame contains mixed photo orientations and the lightbox sizes to the selected image. See [gallery maintenance](EVENT_CONFIGURATION.md#photo-gallery).
+- Verified the build, lint, type checking, 30 unit tests, all 59 Chromium tests and 18 Firefox and WebKit gallery and media tests.
+
 ## Continuous Candyland motion · December 30, 2026
 
 - Added `useDecorationMotion` to track individual decorations across the envelope, invitation and lazy sections. CSS loops pause offscreen and in hidden tabs, retain their timing on return and respect reduced motion.
