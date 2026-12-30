@@ -2,7 +2,7 @@
 
 Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.md) and [implementation plan](IMPLEMENTATION_PLAN.md).
 
-**Overall status** Phase 9 verified locally across three browser engines. Live social previews await deployment.
+**Overall status** Phase 10 pushed to GitHub. The existing Render site still served an older build at the last check.
 
 **Current phase** Phase 10 in progress. Release approved for main. Render verification pending.
 
@@ -231,6 +231,9 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Created `render.yaml`, `docs/EVENT_CONFIGURATION.md` and `docs/DEPLOYMENT.md`. Updated `README.md` and `docs/PROGRESS.md`. Configured a static build from main on commit, pinned Node 24.14.0, expanded shared map values and documented event changes, private RSVP handling, verification, troubleshooting and rollback.
 - Validated YAML against Render's published JSON schema. In a clean Git archive without .env, ran `npm ci && npm run build` with Blueprint values. The resulting dist matched the local production build byte for byte. Passed lint, typecheck, 24/24 Vitest tests, production build, 108/108 Playwright checks across Chromium, Firefox and WebKit, and read-only `npm run check:rsvp` including four prefills.
 - Before release, https://aria-web-invitation.onrender.com/ returned HTTPS 200 with noindex but a different script (`index-CF4DWk9u.js`). Desktop Chrome and Pixel 7 emulation opened the invitation. The live page lacked the expected audio, map frames, calendar links, RSVP, closing and Open Graph image. Render service ownership, build logs and deployed SHA require dashboard access.
+
+- Pushed `f431473aaa260361e454bc4e874ce5d53d70d39a` to `archellenaya/web_invitation` on main and confirmed the remote SHA with `git ls-remote`. Staged diff checks passed. Four post-push HTTPS checks through December 30, 2026 at 08:09 Manila and a cache miss on /index.html still returned the earlier bundle. The expected `/assets/index-CSKeiw9Q.js` returned 404. The portrait and MP3 URLs returned 200, which does not confirm playback or the new UI. Public GitHub checks showed no deployment record.
+- Phase 10 remains incomplete. No authenticated Render workspace was available to inspect or update the existing service, confirm automatic deployments, inspect build logs or trigger a release. Check the connected repo, main, environment and commit in Render, then repeat the [release checks](DEPLOYMENT.md#verify-the-release) including live maps, calendars, media, sharing and RSVP on the new build.
 
 ## Pending tasks, missing inputs and blockers
 
