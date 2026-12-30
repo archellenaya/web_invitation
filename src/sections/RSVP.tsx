@@ -68,7 +68,7 @@ export function RSVP() {
       {closed ? <p role="status">RSVPs are closed.</p> :
         !base || Number.isNaN(end) ? <p>RSVP details will be available soon.</p> : (
           <>
-            {deadlineText && <p>Reply by {deadlineText} (Manila time)</p>}
+            {deadlineText && <p>Reply by {deadlineText}</p>}
             <fieldset onChange={() => setError('')} disabled={opened}>
               <legend>Will you attend?</legend>
               {(['Yes', 'No'] as const).map(option => (
