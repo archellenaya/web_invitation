@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './browser'
 import { displayTime } from '../src/utils/schedule'
 import { mapLinks } from '../src/utils/maps'
 import { event } from '../src/config/event'

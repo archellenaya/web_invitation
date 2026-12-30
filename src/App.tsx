@@ -1,17 +1,24 @@
-import { Closing } from './sections/Closing'
-import { RSVP } from './sections/RSVP'
-import { Gallery } from './sections/Gallery'
 import { Music, type MusicHandle } from './components/ui/Music'
 import { event } from './config/event'
 import './styles/media.css'
 import { Countdown } from './sections/Countdown'
 import { EventCards } from './sections/EventCards'
 import './styles/schedule.css'
-import { useRef, useState } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import { Envelope } from './sections/Envelope'
 import { Hero } from './sections/Hero'
 import { InvitationMessage } from './sections/InvitationMessage'
 import './styles/wonderland.css'
+
+const GuestExtras = lazy(() => import('./sections/GuestExtras').catch(() => ({
+  default: function LoadFailure() {
+    return (
+      <p role="alert">
+        More invitation details could not load. <a href="/">Reload invitation</a>
+      </p>
+    )
+  },
+})))
 
 export default function App() {
   const [entered, setEntered] = useState(false)
@@ -29,9 +36,9 @@ export default function App() {
           <InvitationMessage />
           <Countdown />
           <EventCards />
-          {event.features.gallery && <Gallery paths={event.galleryPaths} />}
-          {event.features.rsvp && <RSVP />}
-          <Closing />
+          <Suspense fallback={<p role="status">Loading invitation details…</p>}>
+            <GuestExtras />
+          </Suspense>
         </article>
       ) : <Envelope onOpenGesture={() => music.current?.start()} onEnter={() => setEntered(true)} />}
       {event.features.music && event.musicPath && <Music ref={music} />}

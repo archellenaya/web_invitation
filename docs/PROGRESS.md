@@ -2,11 +2,11 @@
 
 Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.md) and [implementation plan](IMPLEMENTATION_PLAN.md).
 
-**Overall status** Phase 8 verified locally. Live social previews await deployment.
+**Overall status** Phase 9 verified locally across three browser engines. Live social previews await deployment.
 
-**Current phase** Phase 8 complete. Phase 9 awaits approval.
+**Current phase** Phase 9 local checks complete. Phase 10 awaits approval.
 
-**Implementation progress** 80% (8 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
+**Implementation progress** 90% (9 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
 
 ## Phase completion checklist
 
@@ -18,7 +18,7 @@ Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.m
 - [x] 6. Animated photo gallery and background music
 - [x] 7. RSVP integration and validation
 - [x] 8. Closing section, calendar integration and social sharing
-- [ ] 9. Responsive design, accessibility, performance optimization and testing
+- [x] 9. Responsive design, accessibility, performance optimization and testing
 - [ ] 10. Render deployment and final documentation
 
 ## Completed planning work
@@ -213,6 +213,18 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Passed `npm run lint`, `npm run typecheck`, `npm test` (24/24), `npm run build`, `npm run test:e2e` (34/34 Chromium) and `git diff --check`. Imported both downloads with test-only ical.js. Verified 02:00 UTC, venue, start-only reminders, static tags without JavaScript, mocked sharing outcomes and keyboard return. Inspected the 320px layout.
 - Physical calendar apps, native device share sheets and live preview crawlers remain untested. No deployment performed.
 
+## Phase 9 — Responsive design, accessibility and performance
+
+- Deferred the gallery, RSVP and closing code until entry. Kept audio initiation on the opening gesture, the schedule in the initial bundle and the existing lazy map embeds and dimensioned portraits. A failed section download leaves both event cards available with a reload link.
+- Restored native countdown list semantics inside a labelled timer after axe flagged the original role. Limited decorative loops to five seconds or less and retained reduced motion. Added layout, text, touch target and delayed or failed download checks. The browser matrix now exercises Chromium, Firefox and WebKit. Only Chromium uses CDP for a gallery swipe. The other engines use keyboard navigation for that step.
+- Adjusted image tests to scroll lazy images into view and await decoding. Moved the RSVP fixture clock pause after the deferred panel loads so it does not freeze React's render timer.
+- Created `src/sections/GuestExtras.tsx`, `tests/browser.ts` and `tests/responsive.spec.ts`. Modified `docs/PROGRESS.md`, `playwright.config.ts`, `src/App.tsx`, `src/sections/Countdown.tsx`, `src/styles/closing.css`, `src/styles/wonderland.css`, `tests/closing.spec.ts`, `tests/envelope.spec.ts`, `tests/media.spec.ts`, `tests/rsvp.spec.ts`, `tests/schedule.spec.ts`, `tests/shell.spec.ts` and `tests/wonderland.spec.ts`.
+- Local production preview, Lighthouse 13.9.1 mobile entrance, one simulated run. Performance 99, accessibility 100, LCP 2.0 s, CLS 0 and total blocking time 30 ms. Initial JS fell from 79.57 to 76.97 kB gzip with 4.41 kB deferred. The split reduces initial transfer and adds some total overhead. Axe reported zero violations on both the entrance and opened page at 320 px after the timer fix.
+- Audited public and built files for common credential patterns, emails, guest records and WebP EXIF/XMP chunks. No matches or guest data files found. This scan does not establish music rights.
+- Emulated Pixel 7 with Chromium (150 ms latency, 180 kB/s download), iPhone 13 and iPad (7th generation) with WebKit. Opened the invitation, followed the message link, enlarged and closed a photo and returned to the top. Both cards and RSVP rendered without page overflow. Physical Android Chrome, iOS Safari, tablet, Facebook and Messenger checks remain outstanding. No live sharing or RSVP submissions.
+- Isolated external map traffic with a local response in normal browser tests, retaining explicit failure coverage. Allowed for WebKit audio rounding and kept deadline setup separate from form interaction time. Passed `npm run check:rsvp` (read-only fields, routing and four prefills), `npm run lint`, `npm run typecheck`, `npm test` (24/24), `npm run build` and `git diff --check`.
+- Final `npm run test:e2e` passed 108/108 in 1.3 minutes, 36 each on Chromium, Firefox and WebKit. Checked 320–1920 px, portrait and landscape, text and control bounds, 44 px minimum touch targets, keyboard focus, reduced motion, gallery, audio, calendars, sharing and RSVP. Earlier runs encountered missing browser libraries, timing failures and Firefox crashes. Installed Playwright runtime dependencies, isolated maps and verified the corrected suite in one run without retries. Lighthouse and axe ran from temporary tooling outside the project.
+
 ## Pending tasks, missing inputs and blockers
 
 Playback is enabled locally and in the build. The supplied MP3’s public usage rights are unconfirmed. Confirm permission before publishing.
@@ -225,8 +237,8 @@ Playback is enabled locally and in the build. The supplied MP3’s public usage 
 
 ## Suggested Git commit message
 
-`feat: add invitation closing, calendar downloads and social sharing`
+`perf: defer invitation extras and verify accessibility across browsers`
 
 ## Next recommended action
 
-Await approval for Phase 9 responsive design, accessibility, performance optimization and testing.
+Review Phase 9 verification and outstanding device coverage. Await explicit approval before Phase 10.

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './browser'
 import { event } from '../src/config/event'
 
 test('loads the production shell without errors or unconfigured actions', async ({ page }) => {
@@ -29,8 +29,12 @@ for (const width of [320, 1280]) {
     expect(await photo.evaluate((img: HTMLImageElement) => img.currentSrc))
       .toContain('/384-aria-candyland.webp')
     expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width)
-    expect(await page.evaluate(() => Array.from(document.querySelectorAll<HTMLImageElement>("img:not(.gallery img):not(.closing img)"))
-      .every(image => image.naturalWidth > 0))).toBe(true)
+    await expect(page.locator('.closing')).toBeVisible()
+    for (const image of await page.locator('img').all()) {
+      if (await image.getAttribute("loading") === "lazy") await image.scrollIntoViewIfNeeded()
+      await expect(image).toHaveJSProperty("complete", true)
+      await image.evaluate((node: HTMLImageElement) => node.decode())
+    }
   })
 }
 

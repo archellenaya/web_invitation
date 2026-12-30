@@ -7,3 +7,4 @@ test-results/
 !.env.example
 *.log
 .DS_Store
+/C:\\Users\\Arch\\AppData\\Local\\lighthouse.vUrHWR/

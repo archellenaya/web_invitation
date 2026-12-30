@@ -92,11 +92,11 @@
 @media (prefers-reduced-motion: no-preference) {
   .welcome header, .kingdom .portrait { animation: arrive .8s ease-out backwards; }
   .kingdom .portrait { animation-delay: .16s; }
-  .sky .lollipop, .balloon, .read-on svg { animation: bob 3s ease-in-out infinite alternate; }
+  .sky .lollipop, .balloon, .read-on svg { animation: bob 2.5s ease-in-out 2 alternate; }
   .read-on svg { animation-duration: 1s; }
   .balloon:nth-child(4) { animation-delay: -2s; }
-  .cloud { animation: drift 8s ease-in-out infinite alternate; }
-  .sky span { animation: twinkle 1.6s ease-in-out infinite alternate; }
+  .cloud { animation: drift 2.5s ease-in-out 2 alternate; }
+  .sky span { animation: twinkle 1.6s ease-in-out 2 alternate; }
   @supports (animation-timeline: view()) {
     .sky { animation: recede linear both; animation-timeline: view(); animation-range: exit; }
     #invitation { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }

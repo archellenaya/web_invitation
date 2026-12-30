@@ -34,14 +34,16 @@ export function Countdown() {
       </h2>
       {!ended && seconds === null && <p>Start time to be announced</p>}
       {!ended && seconds !== null && seconds > 0 && units && (
-        <dl role="timer">
-          {Object.entries(units).map(([unit, value]) => (
-            <div key={unit}>
-              <dt>{unit}</dt>
-              <dd key={value}>{String(value).padStart(2, '0')}</dd>
-            </div>
-          ))}
-        </dl>
+        <div role="timer" aria-labelledby="countdown-title">
+          <dl>
+            {Object.entries(units).map(([unit, value]) => (
+              <div key={unit}>
+                <dt>{unit}</dt>
+                <dd key={value}>{String(value).padStart(2, '0')}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       )}
     </section>
   )

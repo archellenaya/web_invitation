@@ -7,7 +7,11 @@ const baseURL = 'http://127.0.0.1:4173'
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.ts',
-  use: { baseURL, browserName: 'chromium' },
+  use: { baseURL },
+  workers: 2,
+  projects: (['chromium', 'firefox', 'webkit'] as const).map(browserName => ({
+    name: browserName, use: { browserName },
+  })),
   webServer: [{
     command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
     url: baseURL,

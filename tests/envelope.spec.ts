@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './browser'
 import { event } from '../src/config/event'
 
 test.beforeEach(async ({ page }) => {

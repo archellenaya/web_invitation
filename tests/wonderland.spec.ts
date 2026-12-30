@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './browser'
 
 for (const [width, height] of [[360, 740], [844, 390], [1280, 900]]) {
   test('welcome and invitation at ' + width, async ({ page }) => {
@@ -16,7 +16,7 @@ for (const [width, height] of [[360, 740], [844, 390], [1280, 900]]) {
       return box.top >= 0 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth
     })).toBe(true)
     await expect(photo).toHaveCSS('opacity', '1')
-    await expect(photo).toHaveJSProperty('complete', true)
+    await photo.evaluate((image: HTMLImageElement) => image.decode())
     await expect(page.getByRole('link', { name: 'Read the invitation' })).toBeInViewport()
     await page.getByRole('link', { name: 'Read the invitation' }).click()
     const message = page.getByRole('region', { name: 'Invitation message' })

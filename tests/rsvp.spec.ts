@@ -1,8 +1,8 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './browser'
 import { event } from '../src/config/event'
 
 test('production RSVP respects the configured form, options and Manila cutoff', async ({ page }) => {
-  await page.clock.setFixedTime(new Date('2027-01-10T15:59:59Z'))
+  await page.clock.setFixedTime(new Date('2027-01-10T15:55:00Z'))
   await page.addInitScript(() => {
     window.open = url => {
       document.body.dataset.handoff = String(url)
@@ -55,10 +55,10 @@ test.describe('isolated RSVP fixture', () => {
       }
     })
     await page.clock.install({ time: new Date('2027-01-15T09:58:00Z') })
-    await page.clock.pauseAt(new Date('2027-01-15T09:59:00Z'))
     await page.goto('http://127.0.0.1:5174/')
     await page.locator('.skip').click()
     await page.locator('.rsvp').scrollIntoViewIfNeeded()
+    await page.clock.pauseAt(new Date('2027-01-15T09:59:00Z'))
   })
 
   test('validates the party and hands off once without claiming submission', async ({ page }) => {
@@ -124,7 +124,7 @@ test.describe('isolated RSVP fixture', () => {
 test('unsupported parties can prepare a private reply without submitting', async ({ page }) => {
   test.skip(!event.rsvp.countOptions.length, 'No hosted count restriction')
   await page.setViewportSize({ width: 320, height: 700 })
-  await page.clock.setFixedTime(new Date('2027-01-10T15:59:59Z'))
+  await page.clock.setFixedTime(new Date('2027-01-10T15:55:00Z'))
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', { value: {
       writeText: async (value: string) => {

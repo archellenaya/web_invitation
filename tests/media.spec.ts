@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './browser'
 
 for (const mobile of [false, true]) {
   test.describe(mobile ? 'phone' : 'desktop', () => {
@@ -15,7 +15,7 @@ for (const mobile of [false, true]) {
       const pause = page.getByRole('button', { name: 'Pause music' })
       await expect(pause).toBeVisible()
       await expect(audio).toHaveJSProperty('loop', true)
-      await expect(audio).toHaveJSProperty('volume', 0.25)
+      expect(await audio.evaluate((track: HTMLAudioElement) => track.volume)).toBeCloseTo(0.25, 4)
       await pause.click()
       await expect(audio).toHaveJSProperty('paused', true)
       await page.getByRole('button', { name: 'Play music' }).click()
@@ -25,7 +25,7 @@ for (const mobile of [false, true]) {
       await expect(audio).toHaveJSProperty('paused', false)
     })
 
-    test('manual gallery wraps, enlarges and restores focus', async ({ page }) => {
+    test('manual gallery wraps, enlarges and restores focus', async ({ page, browserName }) => {
       await page.goto('/')
       await page.locator('.skip').click()
       const gallery = page.getByRole('region', { name: 'Our Little Sweetheart' })
@@ -35,7 +35,7 @@ for (const mobile of [false, true]) {
       await gallery.getByLabel('Previous photo').click()
       await expect(gallery.getByText('5 of 5')).toBeVisible()
       await gallery.getByLabel('Next photo').click()
-      if (mobile) {
+      if (mobile && browserName === 'chromium') {
         const cdp = await page.context().newCDPSession(page)
         const box = (await opener.boundingBox())!
         for (const [type, fraction] of [['touchStart', .8], ['touchMove', .2], ['touchEnd', 0]] as const) {

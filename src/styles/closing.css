@@ -31,7 +31,7 @@
 .closing [role=status]:not(:empty) { margin-top: 1rem; }
 .closing input { width: 90%; padding: .75rem; border: 1px solid; border-radius: .75rem; }
 @media (prefers-reduced-motion: no-preference) {
-  .farewell svg { animation: bob 2s ease-in-out infinite alternate; }
-  .farewell svg:nth-child(2), .farewell svg:last-child { animation: twinkle 1.4s ease-in-out infinite alternate; }
+  .farewell svg { animation: bob 2s ease-in-out 2 alternate; }
+  .farewell svg:nth-child(2), .farewell svg:last-child { animation: twinkle 1.4s ease-in-out 2 alternate; }
   .farewell svg:nth-child(4) { animation-delay: -1s; }
 }
