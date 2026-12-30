@@ -6,7 +6,7 @@ const parts = [
   '.countdown h2', '.countdown dl > div',
   '.venue-art img', '.occasion dl > div',
   '.gallery h2', '.gallery .photo-frame', '.gallery .photo-nav',
-  '.rsvp > img', '.rsvp h2', '.rsvp legend',
+  '.rsvp > .cupcake', '.rsvp h2', '.rsvp legend',
   '.farewell', '.closing h2', '.closing .signature', '.love-divider',
   '.candy-trail > img:first-child',
 ].join(', ')

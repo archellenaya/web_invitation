@@ -26,7 +26,6 @@
     position: absolute;
     width: 14%;
     aspect-ratio: 1;
-    background: center / contain no-repeat url("/images/decorations/wrapped-candy.webp");
     left: -13%;
     top: -66%;
     rotate: 32deg;

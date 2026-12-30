@@ -26,7 +26,7 @@ export function Hero({ guest }: { guest: string }) {
         </time>
       </header>
       <div className="kingdom">
-        <div className="sky" aria-hidden="true">
+        <div className="sky">
           <div className="cloudscape" data-depth="22">
             <Candy name="cotton-candy-cloud" /><Candy name="cotton-candy-cloud" />
             <Candy name="rainbow" />

@@ -1,0 +1,59 @@
+.candy > img { width: 100%; height: auto; }
+.candy .candy-hit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 74%;
+  height: 74%;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  background: transparent;
+}
+.candy-hit:focus-visible { outline: 3px solid #692857; box-shadow: 0 0 0 6px white; }
+.mail > :not(.candy) { pointer-events: none; }
+.mail .candy-hit { top: 40%; width: 57%; height: 57%; }
+.sky .lollipop .candy-hit { top: 40%; width: 60%; height: 60%; }
+.candy-trail .orbit { z-index: 1; }
+.candy-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: 0 1rem;
+  color: #692857;
+  font-size: .9rem;
+  font-weight: 700;
+  border-radius: 2rem;
+  background: #fff9;
+  cursor: pointer;
+}
+.candy-sound[aria-pressed=true] svg { color: #a32d69; }
+.keepsake .candy-sound { margin-top: 1rem; background: #ffe3ef; }
+.candy-burst {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  color: #d32268;
+  text-shadow: 0 0 3px white, 0 1px 2px #6b254b60;
+  font-size: 1.3rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.candy-burst strong { display: block; transform: translate(-50%, -160%); }
+.candy-burst i {
+  position: absolute;
+  font-style: normal;
+  color: #ffbc20;
+  animation: candy-scatter .58s ease-out both;
+}
+.candy-burst i:nth-child(3n+2) { color: #ed3584; }
+.candy-burst i:nth-child(3n) { color: #a25ae4; }
+@keyframes candy-scatter {
+  from { transform: translate(-50%, -50%) scale(.35); }
+  25% { opacity: 1; }
+  to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(30deg); opacity: 0; }
+}

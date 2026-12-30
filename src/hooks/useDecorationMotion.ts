@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 
 const decorations = [
   '.candy', '.mail', '.seal', '.seal svg', '.glints i', '.ribbon', '.banner-heading',
-  '.read-on svg', '.rsvp > img', '.love-divider svg', '.flame', '.sugar-thread',
+  '.read-on svg', '.love-divider svg', '.flame', '.sugar-thread',
 ].join(', ')
 
 // One observer for the entire invitation, including lazy sections.

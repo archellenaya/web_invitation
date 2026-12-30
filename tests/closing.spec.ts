@@ -195,7 +195,7 @@ test.describe('closing touch controls', () => {
         window.scrollTo(0, document.body.scrollHeight)
         const audio = document.querySelectorAll('.voice-controls, .music-control')
         const limit = Math.min(...Array.from(audio, item => item.getBoundingClientRect().top))
-        return Array.from(el.querySelectorAll('button')).every(button => {
+        return Array.from(el.querySelectorAll(':scope > button')).every(button => {
           const box = button.getBoundingClientRect()
           return box.top >= 0 && box.bottom <= limit && box.height >= 44
         })

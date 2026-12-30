@@ -14,6 +14,22 @@ Append `?guest=Enaya%20Family` to the invitation URL to greet the Enaya Family. 
 
 Share Invitation includes the displayed name in the link and drops unrelated query parameters. Anyone with the URL can see or change the name, including people receiving a forwarded link. Use the base URL for a generic invitation. Avoid sensitive details in URLs. The name has no effect on RSVP, access or identity.
 
+## Candy interactions
+
+Guests can tap, click or use Enter or Space on a candy. The **Candy sounds** toggle appears under Skip animation and below the invitation message. Its pressed state means sound is enabled. The preference is saved locally when storage is available and remains independent of music and narration.
+
+Adjust [interaction.ts](../src/config/interaction.ts) to change the defaults.
+
+| Setting | Default | Behavior |
+| --- | --- | --- |
+| `enableInteractiveCandies` | `true` | Disable to keep the original passive decorations and hide the sound toggle. |
+| `enableCandySoundEffects` | `true` | Disable for silent interactions with no sound request or toggle. |
+| `candySoundVolume` | `0.3` | Effect gain ranges from 0 to 1. |
+| `particleCount` | `8` | One burst at a time with up to 16 particles. |
+| `animationIntensity` | `1` | Controls greeting and candy movement. Zero or reduced motion gives still sparkle feedback. |
+
+The shared Web Audio player preloads `public/audio/candy-pop.mp3` and skips its first 145 ms of silence. Recheck this offset in [useCandySound.ts](../src/hooks/useCandySound.ts) if replacing the recording. Activations within 180 ms update the visual effect without another sound. If the pop is unavailable or still decoding, the visuals work immediately and no delayed pop is queued.
+
 ## Schedule and directions
 
 | Setting | Meaning |

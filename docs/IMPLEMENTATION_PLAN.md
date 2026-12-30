@@ -196,7 +196,7 @@ The original ten phases retain their release history. E1–E10 are a separate se
 
 - Add `InteractiveCandy.tsx` under `src/components/decorations/`. Inventory `Candy`, `CandyTrail`, the envelope, hero, invitation, RSVP cupcake and farewell. Include desktop-only wrapped candies. Retain passive artwork when disabled.
 - Several decorations live under `aria-hidden` ancestors or behind portraits. Move actionable hit targets into an accessible sibling layer with native buttons. Keep visual layers passive. Check z-order, tab order, 44 px targets and control clearance before enabling interaction.
-- Animate a separate layer so the CSS loops in `motion.css` and scroll transforms in `observeStory` retain ownership. Reuse `useDecorationMotion` for visibility. Bound a shared pool of bursts, clean up on interruption and offer static feedback with reduced motion. Keep the optional pop off by default pending an approved sound source. No dedicated pop asset was found.
+- Animate a separate layer so the CSS loops in `motion.css` and scroll transforms in `observeStory` retain ownership. Reuse `useDecorationMotion` for visibility. Bound a shared pool of bursts, clean up on interruption and offer static feedback with reduced motion. Preload the supplied `public/audio/candy-pop.mp3` at 30% gain. Start it with the burst, limit overlapping playback and honor an independent mute preference.
 - Test every candy type, touch scrolling, keyboard activation, rapid repeat taps, particle limits, sound disabled or blocked, hidden tabs, viewport re-entry, envelope opening and adjacent RSVP controls.
 
 ### Phase 3 — Animated loading screen and essential assets

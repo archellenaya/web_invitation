@@ -1,3 +1,4 @@
+import { CandyEffects } from './components/decorations/CandyEffects'
 import { useGuestName } from './hooks/useGuestName'
 import { useDecorationMotion } from './hooks/useDecorationMotion'
 import './styles/motion.css'
@@ -41,24 +42,26 @@ export default function App() {
   const narration = useRef<NarrationHandle>(null)
   const music = useRef<MusicHandle>(null)
   return (
-    <main ref={motionRoot} className="storybook grid place-items-center text-center">
-      {entered ? (
-        <article className="wonderland" tabIndex={-1} ref={enterStory}>
-          <Hero guest={guest} />
-          <InvitationMessage />
-          <CandyTrail />
-          <Countdown />
-          <EventCards />
-          <Suspense fallback={<p role="status">Loading invitation details…</p>}>
-            <GuestExtras guest={guest} />
-          </Suspense>
-        </article>
-      ) : <Envelope guest={guest} onOpenGesture={() => {
-        music.current?.start()
-        narration.current?.start()
-      }} onEnter={() => setEntered(true)} />}
-      <Narration ref={narration} entered={entered} music={music} />
-      {event.features.music && event.musicPath && <Music ref={music} />}
-    </main>
+    <CandyEffects>
+      <main ref={motionRoot} className="storybook grid place-items-center text-center">
+        {entered ? (
+          <article className="wonderland" tabIndex={-1} ref={enterStory}>
+            <Hero guest={guest} />
+            <InvitationMessage />
+            <CandyTrail />
+            <Countdown />
+            <EventCards />
+            <Suspense fallback={<p role="status">Loading invitation details…</p>}>
+              <GuestExtras guest={guest} />
+            </Suspense>
+          </article>
+        ) : <Envelope guest={guest} onOpenGesture={() => {
+          music.current?.start()
+          narration.current?.start()
+        }} onEnter={() => setEntered(true)} />}
+        <Narration ref={narration} entered={entered} music={music} />
+        {event.features.music && event.musicPath && <Music ref={music} />}
+      </main>
+    </CandyEffects>
   )
 }

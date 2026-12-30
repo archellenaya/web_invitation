@@ -28,7 +28,7 @@
   .cotton-candy-cloud { animation: drift 17s ease-in-out infinite paused; }
   .cotton-candy-cloud:nth-child(2) { animation-delay: -8s; animation-duration: 21s; }
   .candy-cane { animation: swing 7s -2s ease-in-out infinite reverse paused; }
-  .cupcake, .rsvp > img { animation: cupcake-bob 4.8s ease-in-out infinite paused; }
+  .cupcake { animation: cupcake-bob 4.8s ease-in-out infinite paused; }
   .orbit { animation: float-sweet 3.7s ease-in-out infinite alternate paused; }
   .orbit:last-child { animation-direction: alternate-reverse; animation-duration: 4.3s; }
   .wrapped-candy { animation: float-sweet 3.1s ease-in-out infinite alternate paused; }

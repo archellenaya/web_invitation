@@ -1,3 +1,4 @@
+import { Candy } from '../components/decorations/Candy'
 import { Check, Heart, PartyPopper } from 'lucide-react'
 import { DirectReply } from '../components/rsvp/DirectReply'
 import { useEffect, useRef, useState } from 'react'
@@ -64,7 +65,7 @@ export function RSVP() {
 
   return (
     <section data-narration="rsvp" className="rsvp" aria-labelledby="rsvp-title">
-      <img src="/images/decorations/cupcake.webp" width="92" height="92" loading="lazy" alt="" />
+      <Candy name="cupcake" lazy />
       <h2 id="rsvp-title">Will You Join Our Sweet Celebration?</h2>
       {closed ? <p role="status">RSVPs are closed.</p> :
         !base || Number.isNaN(end) ? <p>RSVP details will be available soon.</p> : (

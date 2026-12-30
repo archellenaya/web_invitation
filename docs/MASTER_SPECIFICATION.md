@@ -632,7 +632,7 @@ Anyone with a personalized link can read the name. Treat it solely as display te
 
 Enable taps, clicks, Enter and Space for lollipops, candy canes, cupcakes, wrapped candies, heart candies, gift boxes and balloons. Use existing transparent WebPs. Give each control an accessible name, visible focus and a safe hit area. Only the interactive controls are exceptions to the passive scenery rule in §16. Keep them outside hidden accessibility subtrees and other controls. Preserve vertical scrolling and access to nearby content.
 
-A short bounce, turn or scale accompanies sparkles and floating hearts or candy particles. Keep the underlying movement in phase. Cap concurrent bursts and particle counts, ignore pointer events on particles and remove them promptly. An optional, separately enabled pop may play only on activation. Missing or blocked sound must leave the interaction usable.
+A short bounce, turn or scale accompanies sparkles and floating hearts or candy particles. Keep the underlying movement in phase. Cap concurrent bursts and particle counts, ignore pointer events on particles and remove them promptly. Preload `public/audio/candy-pop.mp3` at 30% default gain. Play the pop only on activation, synchronized with the burst. Limit overlapping sounds and respect a separate effects mute preference without interrupting music or narration. Missing or blocked sound must leave the interaction usable.
 
 ### Opening loader
 
@@ -655,7 +655,7 @@ Keep the following settings together in a typed configuration module. Introduce 
 | Phase | Settings |
 | --- | --- |
 | 1 | `enablePersonalizedGreeting`, `maximumGuestNameLength`, `animationIntensity` |
-| 2 | `enableInteractiveCandies`, `enableCandySoundEffects`, `particleCount` |
+| 2 | `enableInteractiveCandies`, `enableCandySoundEffects`, `candySoundVolume`, `particleCount` |
 | 3 | `enableLoadingScreen`, `loadingTimeout` in milliseconds |
 | 4 | `enableScrollProgress`, `enableSectionNavigation` |
 | 5 | `enableReplayInvitation` |

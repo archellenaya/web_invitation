@@ -1,3 +1,4 @@
+import { CandySoundToggle } from '../components/decorations/CandyEffects'
 import { useRef, useState } from 'react'
 import { Heart, MailOpen } from 'lucide-react'
 import { GuestGreeting } from '../components/ui/GuestGreeting'
@@ -56,22 +57,27 @@ export function Envelope({ guest, onEnter, onOpenGesture }: Props) {
 
   return (
     <div className="entrance">
+      <button className="open" aria-disabled={opening} onClick={() => open(false)}>
+        <MailOpen size={20} aria-hidden="true" /> Open Invitation
+      </button>
+      <button className="skip" onClick={() => open(true)}>Skip animation</button>
+      <CandySoundToggle />
       <div className="scene" ref={scene}>
         <header>
           <GuestGreeting guest={guest} section="envelope" />
           <h1>{event.celebrant}</h1>
         </header>
-        <div className="mail" aria-hidden="true">
+        <div className="mail" inert={opening}>
           <Candy name="candy-cane" />
           <Candy name="lollipop" />
           <div className="glints"><i /><i /><i /><i /></div>
-          <div className="paper">
+          <div className="paper" aria-hidden="true">
             <Candy name="rainbow" />
             <strong>{event.celebrant}</strong>
             <span>{event.title}</span>
           </div>
           <div className="pocket" />
-          <div className="flap">
+          <div className="flap" aria-hidden="true">
             <svg viewBox="0 0 400 160" preserveAspectRatio="none">
               <path d="M0 0 H400 L214 149 Q200 160 186 149Z" fill="#fff1f7" />
               <path d="M0 0 H400 L214 142 Q200 153 186 142Z" fill="#ffbedc" />
@@ -79,7 +85,7 @@ export function Envelope({ guest, onEnter, onOpenGesture }: Props) {
             </svg>
           </div>
           <div className="seal"><Heart fill="currentColor" /></div>
-          <div className="burst">
+          <div className="burst" aria-hidden="true">
             {Array.from({ length: 24 }, (_, i) => (
               <i key={i} style={{
                 rotate: i * 15 + 'deg',
@@ -89,10 +95,6 @@ export function Envelope({ guest, onEnter, onOpenGesture }: Props) {
           </div>
         </div>
       </div>
-      <button className="open" aria-disabled={opening} onClick={() => open(false)}>
-        <MailOpen size={20} aria-hidden="true" /> Open Invitation
-      </button>
-      <button className="skip" onClick={() => open(true)}>Skip animation</button>
     </div>
   )
 }

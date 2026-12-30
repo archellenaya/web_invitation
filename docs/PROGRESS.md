@@ -10,15 +10,15 @@ Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.m
 
 ## Interactive invitation enhancements · December 30, 2026
 
-**Phase 1 complete.** Waiting for Phase 2 approval. This sequence is separate from the original release checklist and the pending E10 audio menu.
+**Phase 2 complete.** Waiting for Phase 3 approval. This sequence is separate from the original release checklist and the pending E10 audio menu.
 
-Reviewed the project documents, React entry and lazy sections, greeting and sharing paths, motion observers, gallery, media players, event settings, artwork, fonts, audio and test coverage. Before Phase 1, the sharing URL dropped query parameters. Some candy artwork has hidden ancestors. Countdown and event details share a narration key. Music and narration already persist outside the envelope and story switch. These findings inform the [six-phase plan](IMPLEMENTATION_PLAN.md#interactive-invitation-enhancements).
+Reviewed the project documents, React entry and lazy sections, greeting and sharing paths, motion observers, gallery, media players, event settings, artwork, fonts, audio and test coverage. Before Phase 1, the sharing URL dropped query parameters. Phase 2 moved candy controls out of hidden accessibility subtrees. Countdown and event details share a narration key. Music and narration already persist outside the envelope and story switch. These findings inform the [six-phase plan](IMPLEMENTATION_PLAN.md#interactive-invitation-enhancements).
 
 | Phase | Deliverable | Status |
 | --- | --- | --- |
 | 1 | Personalized envelope and welcome greetings, safe sharing and initial settings | Complete |
-| 2 | Accessible interactive candies, bounded particles and optional sound | Awaiting approval |
-| 3 | Essential asset preload and timed loading screen | Pending |
+| 2 | Accessible interactive candies, bounded particles and optional sound | Complete |
+| 3 | Essential asset preload and timed loading screen | Awaiting approval |
 | 4 | Scroll progress and optional section navigation | Pending |
 | 5 | Replay with preserved preferences and reset narration | Pending |
 | 6 | Integration, accessibility and performance verification | Pending |
@@ -34,6 +34,15 @@ Reviewed the project documents, React entry and lazy sections, greeting and shar
 - Added `tests/guest.test.ts` and `tests/guest.spec.ts`. Extended `tests/closing.spec.ts` and `tests/rsvp.spec.ts` to exercise personalized sharing and fixture handoffs. Updated this tracker and [guest link instructions](EVENT_CONFIGURATION.md#personalized-greetings).
 - Passed lint, TypeScript, production build, diff checks, 33 unit tests and all 198 browser tests across Chromium, Firefox and WebKit. The production entry script measured 87.26 kB gzip and lazy GuestExtras measured 7.43 kB gzip.
 - Reviewed 320 × 568 Chromium screenshots for a family name and a long unbroken name. Both greetings wrapped within the envelope and hero. Physical device and in-app browser checks remain pending. Browser sharing was simulated. No deployment or live RSVP submission.
+
+### Phase 2 — Interactive candies and particle effects
+
+- Added `src/components/decorations/{InteractiveCandy,CandyEffects}.tsx`, `src/hooks/useCandySound.ts` and `src/styles/candy-effects.css`. One shared burst uses eight sparkles and hearts by default. A separate image bounce leaves idle and scroll motion intact. Reduced motion gives brief static feedback.
+- Integrated the supplied `public/audio/candy-pop.mp3` with independent Web Audio gain at 30%. The first audible peak starts around 150 ms, so playback skips 145 ms of silence. One active source and a 180 ms cooldown prevent overlapping playback. Muting stops the pop and persists locally when available. Music and narration keep their existing players.
+- Updated `src/App.tsx`, `src/config/interaction.ts`, `src/components/decorations/{Candy,CandyTrail}.tsx`, `observeStory.ts`, `src/hooks/useDecorationMotion.ts`, `src/sections/{Envelope,Hero,InvitationMessage,RSVP}.tsx` and `src/styles/{closing,envelope,journey,motion,rsvp}.css`. Open Invitation remains the first tab stop. The envelope and invitation message each provide a Candy sounds toggle.
+- Added `tests/candy.spec.ts` and adjusted control and image selectors in `tests/{closing,rsvp,wonderland}.spec.ts`. Updated this tracker, the master specification, implementation plan and [settings guide](EVENT_CONFIGURATION.md#candy-interactions).
+- Passed lint, TypeScript, production build, diff checks, 33 unit tests and 207 Playwright cases (69 each in Chromium, Firefox and WebKit). Verified in Chromium that both music and narration playback advanced during a balloon tap. Main JavaScript measured 88.53 kB gzip and lazy GuestExtras 7.40 kB gzip.
+- Checked touch targets at 320, 390, 1024 and 1280 px in Chromium. Adjusted edge hit areas and the desktop candy near the countdown. Physical device and in-app browser audio checks remain pending. No deployment or live RSVP submission.
 
 ## Independent monthly gallery · December 30, 2026
 
@@ -408,8 +417,8 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`feat: personalize envelope and welcome greetings and preserve guest links when sharing`
+`feat: add interactive candies with sparkle bursts and independent pop audio`
 
 ## Next recommended action
 
-Wait for approval of interactive invitation Phase 2, interactive candies and particle effects. Keep E10 and Render verification separate.
+Wait for approval of interactive invitation Phase 3, the loading screen and essential asset preloading. Keep E10 and Render verification separate.

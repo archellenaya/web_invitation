@@ -65,7 +65,7 @@ test('Candyland scenery and floating decorations follow the story', async ({ pag
     getComputedStyle(el, '::before').backgroundImage)).toContain('candyland-background.webp')
   await page.locator('.skip').click()
   for (const name of ['candy-hills', 'balloons', 'cotton-candy-cloud']) {
-    await expect(page.locator('.sky [data-depth] .' + name).first()).toHaveAttribute('src', '/images/decorations/' + name + '.webp')
+    await expect(page.locator('.sky [data-depth] img[src$="/' + name + '.webp"]').first()).toHaveAttribute('src', '/images/decorations/' + name + '.webp')
   }
   expect(await page.locator('.gallery h2').evaluate(el =>
     getComputedStyle(el, '::before').backgroundImage)).toContain('ribbon-banner')

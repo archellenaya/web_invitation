@@ -1,5 +1,6 @@
 .storybook:has(.entrance) { padding: 2rem 0 1rem; }
-.entrance { width: min(94vw, 36rem); }
+.entrance { display: flex; flex-direction: column; align-items: center; width: min(94vw, 36rem); }
+.scene { order: -1; width: 100%; }
 .scene header { position: relative; }
 .scene p { font-weight: 600; font-size: clamp(.94rem, 3vw, 1.2rem); }
 .scene h1 {
@@ -139,7 +140,7 @@
 .opening .paper { animation: rise .86s .74s cubic-bezier(.22,.68,.28,1) forwards; }
 .opening .burst i { animation: scatter .95s ease-out forwards; }
 .opening { animation: handoff .44s 2s ease-in forwards; }
-.opening ~ .open { animation: disappear .32s 1.7s forwards; }
+.entrance:has(.opening) .open { animation: disappear .32s 1.7s forwards; }
 @keyframes unwrap {
   35% { transform: scale(.9); }
   to { transform: rotate(28deg) scale(1.65); opacity: 0; }

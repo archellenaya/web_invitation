@@ -48,7 +48,7 @@
   background: linear-gradient(90deg, transparent, var(--color-cotton));
 }
 .love-divider::after { rotate: 180deg; }
-.closing button {
+.closing > button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -67,7 +67,7 @@
 }
 .share-invitation[aria-busy=true] { cursor: progress; }
 .return-top { background: #f2eaff; box-shadow: 0 3px 0 var(--color-lavender); }
-.closing button:is(:hover, :focus-visible) { border-color: var(--color-cotton); }
+.closing > button:is(:hover, :focus-visible) { border-color: var(--color-cotton); }
 .closing [role=status]:not(:empty) { margin-top: 1rem; font-weight: 700; }
 .closing input {
   width: 90%;
@@ -83,11 +83,11 @@
 @media (prefers-reduced-motion: no-preference) {
   .farewell .portrait { animation: farewell-float 2.35s ease-in-out 2 alternate paused; }
   .closing[data-floating] .farewell .portrait { animation-play-state: running; }
-  .closing button, .closing button svg { transition: translate .2s ease, scale .2s ease, rotate .2s ease; }
-  .closing button:is(:hover, :focus-visible) { translate: 0 -3px; }
+  .closing > button, .closing > button svg { transition: translate .2s ease, scale .2s ease, rotate .2s ease; }
+  .closing > button:is(:hover, :focus-visible) { translate: 0 -3px; }
   .share-invitation:is(:hover, :focus-visible) svg { rotate: -12deg; }
   .return-top:is(:hover, :focus-visible) svg { translate: 0 -3px; }
-  .closing button:active { translate: 0 2px; scale: .97; }
+  .closing > button:active { translate: 0 2px; scale: .97; }
 }
 @keyframes farewell-float { to { translate: 0 -8px; } }
 @keyframes heart-drift { to { transform: translateY(-22%) rotate(12deg) scale(1.08); } }

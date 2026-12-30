@@ -13,7 +13,7 @@ test('production RSVP respects the configured form, options and Manila cutoff', 
   await page.locator('.skip').click()
   if (!event.rsvp.googleFormsUrl) {
     await expect(page.getByText('RSVP details will be available soon.')).toBeVisible()
-    await expect(page.locator('.rsvp button')).toHaveCount(0)
+    await expect(page.locator('.rsvp button:not(.candy-hit)')).toHaveCount(0)
     return
   }
   const panel = page.locator('.rsvp')
@@ -66,7 +66,7 @@ test.describe('isolated RSVP fixture', () => {
     const yes = panel.getByRole('radio', { name: 'Yes' })
     const no = panel.getByRole('radio', { name: 'No' })
     const fields = panel.locator('.party-fields')
-    await expect(panel.locator('img')).toHaveCSS('animation-play-state', 'running')
+    await expect(panel.locator('.cupcake')).toHaveCSS('animation-play-state', 'running')
     await expect(panel.getByRole('spinbutton')).toHaveCount(0)
     await yes.tap()
     await expect(yes).toBeChecked()
@@ -86,7 +86,7 @@ test.describe('isolated RSVP fixture', () => {
     await page.keyboard.press('ArrowLeft')
     await expect(yes).toBeChecked()
     await expect(panel.getByLabel('Adults')).toHaveValue('0')
-    await expect(panel.locator('img')).toHaveCSS('animation-name', 'none')
+    await expect(panel.locator('.cupcake')).toHaveCSS('animation-name', 'none')
     await expect(fields).toHaveCSS('transition-duration', '0s')
     await expect(page.locator('body')).not.toHaveAttribute('data-opens')
   })
@@ -158,13 +158,13 @@ test.describe('isolated RSVP fixture', () => {
   test('offline handoff is retryable and closes at the Manila deadline', async ({ page }) => {
     await page.getByLabel('No', { exact: true }).check()
     await page.evaluate(() => Object.defineProperty(navigator, 'onLine', { value: false }))
-    await page.locator('.rsvp button').click()
+    await page.locator('.rsvp button:not(.candy-hit)').click()
     await expect(page.getByRole('alert')).toContainText('offline')
     await page.clock.fastForward(59999)
-    await expect(page.locator('.rsvp button')).toBeVisible()
+    await expect(page.locator('.rsvp button:not(.candy-hit)')).toBeVisible()
     await page.clock.fastForward(1)
     await expect(page.getByText('RSVPs are closed.')).toBeVisible()
-    await expect(page.locator('.rsvp button')).toHaveCount(0)
+    await expect(page.locator('.rsvp button:not(.candy-hit)')).toHaveCount(0)
     await expect(page.locator('body')).not.toHaveAttribute('data-opens')
   })
 })
