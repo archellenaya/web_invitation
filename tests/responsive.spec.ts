@@ -4,6 +4,7 @@ import { sharedVenue } from '../src/config/event'
 test.use({ reducedMotion: 'reduce', hasTouch: true })
 
 test('controls and text fit phones, tablets and desktops after rotation', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-01T00:00:00Z'))
   await page.goto('/')
   await page.locator('.open').tap()
   await expect(page.locator('.closing')).toBeVisible()
@@ -11,6 +12,13 @@ test('controls and text fit phones, tablets and desktops after rotation', async 
     await page.setViewportSize({ width, height })
     const issues = await page.evaluate(() => {
       const problems: string[] = []
+      const countdown = document.querySelector('.countdown')
+      const controls = document.querySelector('.voice-controls')
+      if (innerHeight === 320 && countdown && controls) {
+        countdown.scrollIntoView({ block: 'center', behavior: 'instant' })
+        if (countdown.getBoundingClientRect().bottom > controls.getBoundingClientRect().top)
+          problems.push('audio controls cover countdown')
+      }
       if (document.documentElement.scrollWidth > innerWidth) problems.push('page overflow')
       const targets = 'button, a, label, h1, h2, p, dt, dd, legend'
       for (const item of document.querySelectorAll<HTMLElement>(targets)) {

@@ -47,7 +47,7 @@
   .candy-trail[data-floating]::before, .candy-trail[data-floating]::after {
     animation-play-state: running;
   }
-  .countdown[data-paused] dd, .gallery[data-paused] .portrait {
+  .gallery[data-paused] .portrait {
     animation-play-state: paused;
   }
   @supports (animation-timeline: scroll()) {

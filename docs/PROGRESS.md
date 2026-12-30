@@ -319,6 +319,13 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Added `tests/journey.spec.ts` for stagger order, rapid and reverse scrolling, lazy content, focus, hidden tabs, reduced motion and missing observers. Updated `tests/closing.spec.ts` to wait for the lazy portrait request before decoding it. Inspected local previews at 320, 390, 568 landscape, 768 and 1280 px with no horizontal overflow. Physical device performance remains unverified. No deployment.
 - Lint, type checking, 26 unit tests, production build and diff checks passed. Main bundle grew from 85.35 to 85.92 kB gzip. All 144 Playwright cases passed across runs in Chromium, Firefox and WebKit. The first run passed 136. Targeted reruns verified portrait loading and Firefox MP3 playback using a temporary virtual audio output.
 
+### E5 — Animated countdown, December 30, 2026
+
+- Updated `src/sections/Countdown.tsx` and `src/styles/{schedule,journey}.css`. Four pastel jelly shapes hold fixed-width Fredoka digits. Only changed digits roll for 320 ms. The original labelled timer, list, Manila schedule, missing-time fallback and event-day and after-event messages remain intact.
+- A visible countdown crossing zero triggers a single 950 ms sprinkle burst. Opening after the start, returning after the celebration, reduced motion and offscreen updates skip the effect. E4 visibility tracking controls motion independently of the clock.
+- Extended `tests/schedule.spec.ts` and `tests/responsive.spec.ts`. Checked 320, 360, 390, 568 landscape, 768 and 1280 px previews with touch emulation and three-digit days. A shorter landscape ribbon and scroll margin keep the centered countdown clear of the audio buttons at 568 × 320. Physical Android and iOS checks remain pending. No deployment.
+- Passed lint, type checking, 26 unit tests, the production build, diff checks and all 147 Playwright tests across Chromium, Firefox and WebKit with temporary virtual audio output. Rebuilt after the landscape adjustment and passed all 18 schedule and responsive checks again. Main JavaScript grew from 85.92 to 86.25 kB gzip.
+
 ## Pending tasks, missing inputs and blockers
 
 The organizer confirmed public MP3 rights and authorized publishing from main, including committing and pushing Phase 10.
@@ -331,8 +338,8 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`feat: add scroll-driven Candyland transitions and staggered section reveals`
+`feat: roll changing countdown digits and celebrate the event start`
 
 ## Next recommended action
 
-Wait for approval of E5 (animated countdown). Keep the Render verification work separate from the enhancement sequence.
+Wait for approval of E6 (event details and interactive dress code swatches). Keep the Render verification work separate from the enhancement sequence.

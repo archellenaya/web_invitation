@@ -2,7 +2,7 @@
   width: min(92vw, 60rem);
   margin-inline: auto;
 }
-.countdown { margin-block: 6rem 3rem; }
+.countdown { position: relative; margin-block: 6rem 3rem; }
 .countdown h2, .occasion h2 {
   font-size: clamp(1.65rem, 4vw, 2.25rem);
   margin-bottom: 1rem;
@@ -12,19 +12,51 @@
 .countdown dl div {
   display: flex;
   flex-direction: column-reverse;
-  background: radial-gradient(circle at 35% 10%, white, transparent 50%), var(--color-lemon);
+  background:
+    radial-gradient(ellipse 11% 5% at 29% 14%, #fffc 70%, transparent),
+    radial-gradient(ellipse at 50% 22%, #ffffffa8, transparent 72%),
+    var(--color-lemon);
   padding: 1rem 0;
-  border-radius: 45% 45% 30% 30%;
+  border-radius: 48% 48% 32% 32% / 58% 58% 30% 30%;
   border: 3px solid white;
-  box-shadow: inset 0 -6px #69285710, 0 4px 0 #69285720;
+  box-shadow: inset 0 -7px #69285712, inset 0 4px #ffffff70, 0 4px 0 #69285720;
 }
-.countdown dl div:nth-child(even) { background-color: var(--color-mint); }
+.countdown dl div:nth-child(2) { background-color: var(--color-mint); }
+.countdown dl div:nth-child(3) { background-color: var(--color-lavender); }
+.countdown dl div:nth-child(4) { background-color: var(--color-cotton); }
 .countdown dt { font-size: clamp(.75rem, 2vw, 1rem); }
-.countdown dd { font-size: clamp(1.4rem, 5vw, 3rem); font-variant-numeric: tabular-nums; }
-@media (prefers-reduced-motion: no-preference) {
-  .countdown dd { animation: tick .24s ease-out; }
+.countdown dd {
+  overflow: hidden;
+  font-size: clamp(1.4rem, 5vw, 3rem);
+  line-height: 1.2;
+  font-weight: 600;
 }
-@keyframes tick { from { transform: translateY(-4px) scale(.94); } }
+.countdown dd span { display: inline-block; width: .64em; }
+.sugar-burst {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  pointer-events: none;
+}
+.sugar-burst span { position: absolute; color: var(--color-bubblegum); }
+.sugar-burst span:nth-child(3n) { color: #efa421; }
+.sugar-burst span:nth-child(3n + 1) { color: #9462de; }
+@media (prefers-reduced-motion: no-preference) {
+  .celebrating[data-floating] .sugar-burst span::before {
+    content: "";
+    position: absolute;
+    width: .46rem;
+    height: .85rem;
+    border-radius: 1rem;
+    background: currentColor;
+    animation: sugar-pop 950ms ease-out both;
+  }
+  .sugar-burst span:nth-child(even)::before { --reach: min(29vw, 7rem); }
+}
+@keyframes sugar-pop {
+  from { transform: translateY(0) scale(0); }
+  35% { opacity: 1; }
+  to { transform: translateY(var(--reach, min(40vw, 10rem))) rotate(240deg); opacity: 0; }
+}
 .occasions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 2rem; }
 .occasion {
   background: var(--color-cream);
@@ -76,4 +108,17 @@
 @media (max-width: 480px) {
   .occasion dl div { flex-direction: column; gap: .2rem; }
   .occasion dd { text-align: left; }
+}
+
+/* Leave space for the fixed audio controls on short landscape screens. */
+@media (orientation: landscape) and (max-height: 440px) {
+  .countdown { scroll-margin-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+  .wonderland .countdown .banner-heading {
+    width: min(92vw, 18rem);
+    min-height: 6.75rem;
+    padding: 0 2rem 1.7rem;
+    margin-bottom: .5rem;
+    font-size: 1rem;
+  }
+  .countdown dl div { padding-block: .65rem; }
 }
