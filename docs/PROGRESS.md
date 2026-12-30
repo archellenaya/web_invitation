@@ -8,6 +8,25 @@ Updated December 30, 2026. See the [master specification](MASTER_SPECIFICATION.m
 
 **Implementation progress** 90% (9 of 10 verified phases). Each completed and tested phase counts equally. Planning is excluded.
 
+## Interactive invitation enhancements · December 30, 2026
+
+**Planning complete. Awaiting Phase 1 approval.** No implementation phases have started. This sequence is separate from the original release checklist and the pending E10 audio menu.
+
+Reviewed the project documents, React entry and lazy sections, greeting and sharing paths, motion observers, gallery, media players, event settings, artwork, fonts, audio and test coverage. The current sharing URL drops query parameters. Some candy artwork has hidden ancestors. Countdown and event details share a narration key. Music and narration already persist outside the envelope and story switch. These findings inform the [six-phase plan](IMPLEMENTATION_PLAN.md#interactive-invitation-enhancements).
+
+| Phase | Deliverable | Status |
+| --- | --- | --- |
+| 1 | Personalized envelope and welcome greetings, safe sharing and initial settings | Awaiting approval |
+| 2 | Accessible interactive candies, bounded particles and optional sound | Pending |
+| 3 | Essential asset preload and timed loading screen | Pending |
+| 4 | Scroll progress and optional section navigation | Pending |
+| 5 | Replay with preserved preferences and reset narration | Pending |
+| 6 | Integration, accessibility and performance verification | Pending |
+
+**Planning files** — [MASTER_SPECIFICATION.md](MASTER_SPECIFICATION.md#17-interactive-invitation-enhancements), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md#interactive-invitation-enhancements) and this progress record. The working tree already contained gallery changes. Planning leaves those changes intact.
+
+**Verification** — Checked document links, phase coverage, configuration names and whitespace. Application tests, lint, type checking and production build are reserved for approved implementation work. No deployment or live RSVP submission.
+
 ## Independent monthly gallery · December 30, 2026
 
 - Configured months one through eleven in chronological order in [gallery.ts](../src/config/gallery.ts). The album now owns its photo order, alt text, dimensions, thumbnails and responsive sources. The hero, invitation, closing and preview keep their original portrait sources.
@@ -381,8 +400,8 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`feat: animate Aria’s farewell and improve invitation sharing controls`
+`docs: plan six phases of interactive Candyland invitation enhancements`
 
 ## Next recommended action
 
-Wait for approval of E10 (audio menu and final review). Keep the Render verification work separate from the enhancement sequence.
+Wait for approval of interactive invitation Phase 1, personalized guest greetings. Keep E10 and Render verification separate.

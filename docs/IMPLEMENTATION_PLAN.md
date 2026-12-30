@@ -180,3 +180,49 @@ The original ten phases retain their release history. E1–E10 are a separate se
 2. Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, relevant Playwright suites against the built site and `git diff --check`. Extend tests for new behavior. Run all of `npm run test:e2e` for shared changes and final review.
 3. Inspect 320, 360, 390, 768 and 1280 px layouts, landscape, keyboard, touch and reduced motion. Check overflow, focus, contrast, missing assets and motion suspension. Compare bundle size and layout shifts. Profile low-end Android scrolling and iOS Safari where available. Record emulation and outstanding hardware checks explicitly.
 4. Update `PROGRESS.md` with files, results, known issues and a suggested commit. Stop for approval before the next phase. Deployment remains separate.
+
+## Interactive invitation enhancements
+
+[Master §17](MASTER_SPECIFICATION.md#17-interactive-invitation-enhancements) defines this six-phase extension. The numbers below are local to this extension. Existing E10 and Render verification remain separate. Planning changes documentation only. Wait for explicit approval before Phase 1 and after each phase. Implement one approved phase per execution.
+
+### Phase 1 — Personalized guest greetings
+
+- Introduce `src/config/interaction.ts` with the Phase 1 settings. Extend this file only as later phases are approved. Read `useGuestName` once in `App.tsx`, passing the bounded value to `Envelope`, `Hero` and through `GuestExtras` to `Closing`.
+- Parse once with `URLSearchParams`. Use the first guest value, normalize whitespace and truncate by grapheme with a Unicode code-point fallback. Keep React escaping. Use a single accessible sentence with staggered visual spans. Keep generic copy and heading semantics intact.
+- `Closing.share` currently selects the canonical URL or origin and path, dropping the query. Build one URL for all three share paths using `URL.searchParams.set`. Retain cancellation behavior and keep static social tags generic.
+- Test missing, blank, repeated, oversized and markup-like values, accents, emoji, encoded ampersands, `?guest=John%20and%20Mary`, disabled personalization, wrapping at 320 px, reduced motion and all sharing fallbacks. Check that RSVP and external destinations receive no guest parameter.
+
+### Phase 2 — Interactive candies and particle effects
+
+- Add `InteractiveCandy.tsx` under `src/components/decorations/`. Inventory `Candy`, `CandyTrail`, the envelope, hero, invitation, RSVP cupcake and farewell. Include desktop-only wrapped candies. Retain passive artwork when disabled.
+- Several decorations live under `aria-hidden` ancestors or behind portraits. Move actionable hit targets into an accessible sibling layer with native buttons. Keep visual layers passive. Check z-order, tab order, 44 px targets and control clearance before enabling interaction.
+- Animate a separate layer so the CSS loops in `motion.css` and scroll transforms in `observeStory` retain ownership. Reuse `useDecorationMotion` for visibility. Bound a shared pool of bursts, clean up on interruption and offer static feedback with reduced motion. Keep the optional pop off by default pending an approved sound source. No dedicated pop asset was found.
+- Test every candy type, touch scrolling, keyboard activation, rapid repeat taps, particle limits, sound disabled or blocked, hidden tabs, viewport re-entry, envelope opening and adjacent RSVP controls.
+
+### Phase 3 — Animated loading screen and essential assets
+
+- Add `LoadingScreen.tsx` and `useEssentialAssets` before the envelope in `App`. Audit existing preload tags, local WOFF2 faces and responsive portrait candidates to avoid duplicate downloads. Preserve lazy `GuestExtras`, deferred maps and the gesture-based audio start.
+- Use a finite, deduplicated task list, count each settled task once and race completion against `loadingTimeout`. Handle image decode rejection, unavailable font APIs, empty lists and cached responses. Clear timers, detach handlers and ignore late results after exit. Keep completed readiness above the replay state.
+- Test delayed, failed, hung and cached requests, accurate progress, disabled loader, hidden tabs, reduced motion, keyboard focus and zero playback before activation. Confirm later assets never gate entry.
+
+### Phase 4 — Candyland scroll progress and navigation
+
+- Mount `CandyScrollProgress.tsx` after entry. Use Framer Motion scroll values or a frame-coalesced equivalent to map the clamped scroll offset over document height minus viewport height. Guard zero range. Update transforms directly and change React state only when the current section changes.
+- Assign stable destinations independent of narration. Countdown and event details both use `data-narration="details"`. Retain the existing invitation anchor and discover lazy or optional sections as they mount. Observe layout changes and clean up subscriptions on exit.
+- Use labeled links, current-location semantics and instant navigation under reduced motion. Test both controls independently, top and bottom, reverse scrolling, late gallery load, expanded RSVP, rotation, short screens, audio clearance and modal focus. Verify navigation does not duplicate narration.
+
+### Phase 5 — Replay invitation and audio state
+
+- Pass a replay callback from `App` through `GuestExtras` to `Closing`. Add a guarded exit state, a finite fade with cancellation fallback, immediate reduced-motion exit and a fresh envelope mount. Restore scroll and focus without rerunning the loader.
+- Keep `Music` and `Narration` mounted outside the switching content. Extend their handles to stop current speech, invalidate pending playback, clear timers and played keys, reset the opening cue and release ducking. Track user pause separately from programmatic pause. Preserve narration mute and reuse the existing track on the next opening gesture.
+- Do not change RSVP submission or handoff logic. Test repeated replay and skip, rapid taps, replay during speech, muted and paused combinations, missing audio, focus, retained guest links, cached images, one track, fresh narration and no duplicate RSVP requests.
+
+### Phase 6 — Integration, accessibility and performance
+
+- Exercise personalized and generic journeys from cold load through replay, including feature switches, keyboard-only use, touch, reduced motion, blocked resources, tab changes, sharing, the monthly lightbox, maps, calendars and fixture-only RSVP. Check for stale callbacks and duplicate audio after several cycles.
+- Run the full browser suite. Compare transfer sizes, layout shifts, startup and scrolling against the pre-change baseline. Inspect animation work and retained resources after repeated bursts and replay. Check 320–1280 px, portrait and landscape, safe areas and actual mobile and in-app browsers where available. Distinguish device observations from emulation.
+- Record regressions, fixes, remaining device checks and release risks. Preserve Render static-build compatibility. No deployment is included.
+
+### Required handoff after each approved phase
+
+Review the three documents and current changes first. Capture a baseline, extend relevant tests and run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, affected Playwright suites and `git diff --check`. Run the complete `npm run test:e2e` for shared changes and Phase 6. Fix introduced errors and repeat affected checks. Update [PROGRESS.md](PROGRESS.md), report completed work, modified files, results and gaps, suggest a Git commit message and stop for the next approval.

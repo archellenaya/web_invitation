@@ -617,3 +617,49 @@ Use `public/images/backgrounds/candyland-background.webp` as the main landscape,
 Use the existing Framer Motion dependency for coordinated entrances, gestures and springs. Prefer lightweight CSS transforms and opacity for decoration. Pause offscreen and hidden-tab loops. Limit automatic decorative movement to short sequences or provide a pause mechanism for sustained motion. With reduced motion, show the finished composition immediately and disable parallax, looping effects and digit travel.
 
 Reserve media dimensions, keep scenery outside normal layout and pointer interaction, and avoid horizontal overflow from 320 px upward. Provide visible keyboard focus and touch targets of at least 44 CSS pixels. Essential content must remain visible if a reveal, font, observer or audio request fails. Verify the mobile performance target in §10 and record device coverage separately from emulation.
+
+## 17. Interactive invitation enhancements
+
+This extension has six separately approved phases in the [implementation plan](IMPLEMENTATION_PLAN.md#interactive-invitation-enhancements). Preserve the Candyland design, event information, section portraits, monthly gallery, maps, calendars, RSVP, music, narration, existing motion and skip behavior. Keep the site compatible with Render static hosting. Earlier release and storybook milestones retain their own status.
+
+### Personalized greetings
+
+Read `guest` with a reusable `useGuestName` hook and `URLSearchParams`. For example, `/?guest=Enaya%20Family` can display “Dear Enaya Family, a sweet invitation awaits you!” on the envelope. Greet the same guest in the welcome section. Support spaces, family names, Unicode and punctuation. Use the existing generic messages for missing, blank or disabled input. Trim and bound the name without splitting a visible character where possible. Render plain React text, allow long words to wrap and keep the complete greeting accessible during a staggered entrance.
+
+Anyone with a personalized link can read the name. Treat it solely as display text. Never infer identity, grant access or prefill RSVP from it. Keep it out of static metadata, analytics, application logs and third-party links. Preserve only the validated guest value on the invitation URL across native sharing, clipboard and manual copy. Keep generic sharing unchanged.
+
+### Interactive decorations
+
+Enable taps, clicks, Enter and Space for lollipops, candy canes, cupcakes, wrapped candies, heart candies, gift boxes and balloons. Use existing transparent WebPs. Give each control an accessible name, visible focus and a safe hit area. Only the interactive controls are exceptions to the passive scenery rule in §16. Keep them outside hidden accessibility subtrees and other controls. Preserve vertical scrolling and access to nearby content.
+
+A short bounce, turn or scale accompanies sparkles and floating hearts or candy particles. Keep the underlying movement in phase. Cap concurrent bursts and particle counts, ignore pointer events on particles and remove them promptly. An optional, separately enabled pop may play only on activation. Missing or blocked sound must leave the interaction usable.
+
+### Opening loader
+
+While essential assets load, show a pastel Candyland scene with a spinning `lollipop.webp`, floating sparkles, a candy progress indicator and “Preparing a little sweetness for you...”. Derive accessible progress from settled essential tasks divided by the known task count. Count failed requests as settled and allow early exit on timeout without claiming success. Handle cached assets and an empty task list immediately.
+
+Limit requests to essential envelope and hero images, opening decorations, critical fonts and any strictly necessary opening audio. Never start playback before a guest gesture. Exclude the album, maps and later narration. Transition smoothly to a usable envelope even on failure. Prevent focus behind the loader and avoid a second wait on replay.
+
+### Progress and section navigation
+
+Show a slim vertical pastel gradient track with a lollipop and sparkles only after entry. Represent actual document scroll from 0% to 100%. Recalculate after resizing, rotation, deferred content and layout changes. Optional labeled markers lead to Welcome, Invitation, Countdown, Event details, Gallery, RSVP and Closing. Include only mounted destinations and mark the current section. Support keyboard navigation and maintain focus at the destination. Keep controls clear of audio, safe areas, forms and the gallery dialog. Avoid announcing every scroll tick.
+
+### Replay Invitation
+
+Add an accessible candy-themed or animated envelope button labeled “Replay Invitation” alongside the closing actions. Fade out once, return to the top and restore the initial envelope, focus and opening sequence without a page reload. Stop narration, clear the per-run playback history and restore normal music gain. Retain guest information, audio preferences, loaded resources and RSVP submissions. Reopening or skipping must respect existing audio choices and allow narration to run again with a single music player. Replay must never submit, erase or repeat an RSVP.
+
+### Configuration and quality
+
+Keep the following settings together in a typed configuration module. Introduce each setting with the phase that uses it.
+
+| Phase | Settings |
+| --- | --- |
+| 1 | `enablePersonalizedGreeting`, `maximumGuestNameLength`, `animationIntensity` |
+| 2 | `enableInteractiveCandies`, `enableCandySoundEffects`, `particleCount` |
+| 3 | `enableLoadingScreen`, `loadingTimeout` in milliseconds |
+| 4 | `enableScrollProgress`, `enableSectionNavigation` |
+| 5 | `enableReplayInvitation` |
+
+Allow each feature to be switched independently. Navigation can show markers without the track, and the track can show progress without markers. The sound switch never changes music or narration. Clamp numeric limits and make reduced motion override animation intensity.
+
+Reuse React, TypeScript, CSS and Framer Motion. Prefer transform and opacity, reserve layout space, pause continuous effects offscreen and in hidden tabs, and remove nonessential motion for reduced-motion users. Clear listeners, observers, timers, animation frames, particles and audio resources on cancellation and unmount. Preserve the accessibility and performance targets in §§9–11. Cover low-end Android, iOS Safari, Android Chrome and common in-app browsers.
