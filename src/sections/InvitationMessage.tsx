@@ -5,7 +5,7 @@ import { event } from '../config/event'
 
 export function InvitationMessage() {
   return (
-    <section id="invitation" className="keepsake" tabIndex={-1} aria-label="Invitation message">
+    <section id="invitation" data-narration="invitation" className="keepsake" tabIndex={-1} aria-label="Invitation message">
       <div className="frame">
         <Portrait photo={portraits[0]} sizes="(max-width: 560px) 53vw, 280px" />
       </div>

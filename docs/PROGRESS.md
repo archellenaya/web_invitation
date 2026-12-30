@@ -261,6 +261,15 @@ Lint, typecheck and production build passed via npm scripts. `npm test` passed 3
 - Updated the shared panel to offer one Add to Calendar download. The matching 10 AM Manila starts produce one event with both names and the shared address. Different starts remain separate entries in the same file.
 - Updated `src/sections/EventCards.tsx`, `src/utils/calendar.ts`, `scripts/check-release.ts`, `tests/calendar.test.ts`, `tests/closing.spec.ts`, `docs/DEPLOYMENT.md`, `docs/EVENT_CONFIGURATION.md` and this log. Passed lint, type checking, 25 unit tests, build, 33 targeted browser tests, local desktop and phone release checks and diff checks. No deployment.
 
+### Interactive narration — December 30, 2026
+
+- Wired the seven supplied MP3s in `public/audio/narration/` through `src/config/event.ts` and `src/App.tsx`. Added `src/components/ui/Narration.tsx` and updated `src/components/ui/Music.tsx` and `src/styles/media.css`. Music fades from 25% to 5% during speech and back over roughly 350 ms. Guests can pause music, mute speech and replay the current clip independently.
+- Marked Hero, InvitationMessage, Countdown, EventCards, Gallery, RSVP and Closing in `src/sections/`. The opening gesture starts the envelope recording. Countdown and venue cards share the event details clip. One player finishes the current clip before playing the latest visible section. Replay and unmute can repeat a recording. Reloading resets automatic playback.
+- Updated `docs/MASTER_SPECIFICATION.md`, `docs/IMPLEMENTATION_PLAN.md` and this log. Added `tests/narration.spec.ts`, isolated music assertions in `tests/media.spec.ts` and aligned `tests/schedule.spec.ts` with the separate dress-code panel.
+- Passed `npm run lint`, `npm run typecheck`, `npm test` (26 tests), `npm run build` and `git diff --check`. Verified all seven built MP3s match the supplied files.
+- After correcting the narrow-screen replay position and failed playback recovery, `npm run test:e2e` passed all 114 Playwright checks across Chromium, Firefox and WebKit. The narration tests used touch emulation and real-time MP3 playback.
+- Physical iOS Safari and Android Chrome playback, hardware volume behavior and interruptions remain unverified. No deployment.
+
 ## Pending tasks, missing inputs and blockers
 
 The organizer confirmed public MP3 rights and authorized publishing from main, including committing and pushing Phase 10.
@@ -273,7 +282,7 @@ The organizer confirmed public MP3 rights and authorized publishing from main, i
 
 ## Suggested Git commit message
 
-`feat: combine celebrations at the same venue into one invitation panel`
+`feat: add section narration with replay, independent audio controls and music ducking`
 
 ## Next recommended action
 

@@ -58,3 +58,41 @@ html:has(.gallery dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .gallery .portrait { animation: arrive .3s ease-out; }
 }
+
+.voice-controls {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: 4.5rem;
+  z-index: 5;
+  display: flex;
+  gap: .5rem;
+}
+.voice-controls button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--color-plum);
+  color: white;
+}
+.voice-controls button:disabled { background: #655467; cursor: default; }
+.voice-controls [role=status]:not(:empty) {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  width: 13rem;
+  padding: .4rem;
+  background: white;
+  border-radius: 1rem;
+  font-size: .875rem;
+}
+.entrance ~ .voice-controls { top: max(1rem, env(safe-area-inset-top)); bottom: auto; }
+@media (max-width: 440px) {
+  .voice-controls {
+    right: 1rem;
+    bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.5rem);
+    flex-direction: column;
+  }
+  .voice-controls [role=status]:not(:empty) { right: 3.5rem; bottom: 0; }
+}

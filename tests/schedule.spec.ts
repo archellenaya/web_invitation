@@ -19,7 +19,9 @@ test('production shows only confirmed information', async ({ page }) => {
     const fields = [displayTime(place.time)]
     if (sharedVenue && event.ceremony.time !== event.reception.time) fields.push(displayTime(event.reception.time))
     fields.push(place.name, place.address)
-    if (sharedVenue || index === 1) fields.push(event.reception.dressCode)
+    if (sharedVenue || index === 1) {
+      await expect(card.locator('.dress-code')).toContainText(event.reception.dressCode || 'To be announced')
+    }
     await expect(card.locator('dd')).toHaveText([
       'January 23, 2027', ...fields.map(value => value?.trim() || 'To be announced'),
     ])

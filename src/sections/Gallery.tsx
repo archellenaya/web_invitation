@@ -49,7 +49,7 @@ export function Gallery({ paths }: { paths: string[] }) {
   )
 
   return (
-    <section className="gallery" aria-labelledby="gallery-title" onKeyDown={keyboard}>
+    <section data-narration="gallery" className="gallery" aria-labelledby="gallery-title" onKeyDown={keyboard}>
       <h2 id="gallery-title">Our Little Sweetheart</h2>
       <button className="photo-frame" ref={opener} aria-label={'Enlarge photo: ' + photo.alt}
         {...gestures} onClick={() => {

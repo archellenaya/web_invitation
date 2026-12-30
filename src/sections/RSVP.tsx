@@ -62,7 +62,7 @@ export function RSVP() {
   }
 
   return (
-    <section className="rsvp" aria-labelledby="rsvp-title">
+    <section data-narration="rsvp" className="rsvp" aria-labelledby="rsvp-title">
       <img src="/images/decorations/cupcake.webp" width="92" height="92" loading="lazy" alt="" />
       <h2 id="rsvp-title">Will You Join Our Sweet Celebration?</h2>
       {closed ? <p role="status">RSVPs are closed.</p> :

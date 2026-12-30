@@ -39,7 +39,7 @@ export function Closing() {
   }
 
   return (
-    <footer className="closing">
+    <footer data-narration="closing" className="closing">
       <div className="farewell">
         <Heart aria-hidden="true" /><Sparkles aria-hidden="true" />
         <Portrait photo={portraits[3]} sizes="(max-width: 480px) 55vw, 240px" />

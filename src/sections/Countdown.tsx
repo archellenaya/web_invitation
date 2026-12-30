@@ -28,7 +28,7 @@ export function Countdown() {
     Seconds: seconds % 60,
   }
   return (
-    <section className="countdown" aria-labelledby="countdown-title">
+    <section data-narration="details" className="countdown" aria-labelledby="countdown-title">
       <h2 id="countdown-title" aria-live="polite">
         {ended ? event.messages.afterEvent : today ? event.messages.eventDay : 'A Sweet Celebration'}
       </h2>

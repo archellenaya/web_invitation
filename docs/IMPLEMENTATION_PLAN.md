@@ -138,3 +138,10 @@ Record commands, outcomes, skipped checks, changed paths, remaining work, blocke
 **Deliverables and acceptance** A reproducible HTTPS deployment serves the approved build. Maintainers can update settings and recover a failed deployment using the documentation.
 
 **Tests** Repeat a clean build, inspect Render logs and branch settings, verify an authorized deployment and run production smoke tests on phone and desktop. Record the URL, revision, results and outstanding limitations.
+
+## Interactive narration extension
+
+1. Map the supplied recordings in `event.narration.paths` and mark each section with its key. Preserve the supplied spelling of `envelop_opening.mp3` and capitalization of `Invitation.mp3`.
+2. Start music and a reusable HTML5 narration player on the opening gesture. Observe the middle of the viewport after entry, including lazy sections and orientation changes. Track automatic playback per visit and retain only the latest section during speech.
+3. Fade music during narration, using Web Audio gain where direct music volume changes are ignored. Keep separate playback controls and offer direct replay after browser restrictions or a missing file.
+4. Exercise playback, scrolling, repeat prevention, replay, independent mute, volume restoration and failure recovery in Playwright. Check existing invitation flows, run lint, type checking, Vitest and a production build. Verify audio routing and gesture requirements on physical iOS and Android devices before release.

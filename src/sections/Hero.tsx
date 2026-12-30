@@ -6,7 +6,7 @@ import { event } from '../config/event'
 
 export function Hero() {
   return (
-    <section className="welcome" aria-labelledby="celebrant">
+    <section data-narration="welcome" className="welcome" aria-labelledby="celebrant">
       <header>
         <p>{event.messages.welcome}</p>
         <h1 id="celebrant">{event.celebrant}</h1>

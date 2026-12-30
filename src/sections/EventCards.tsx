@@ -23,6 +23,31 @@ function CalendarLink({ kind }: { kind: Kind | 'celebration' }) {
   )
 }
 
+const dressColors = new Map([
+  ['pastel pink', '#ffb6cf'],
+  ['lavender', '#cdb4ff'],
+  ['baby blue', '#a9d9ff'],
+  ['mint green', '#a8e6cf'],
+  ['peach', '#ffcaab'],
+])
+
+function DressCode() {
+  const code = event.reception.dressCode?.trim()
+  if (!code) return 'To be announced'
+
+  const colors = code.split(/,\s*(?:or\s+)?|\s+or\s+/i).map(name => dressColors.get(name.trim().toLowerCase()))
+  return (
+    <>
+      {code}
+      {colors.every(Boolean) && (
+        <span className="dress-palette" aria-hidden="true">
+          {colors.map((backgroundColor, index) => <span key={index} style={{ backgroundColor }} />)}
+        </span>
+      )}
+    </>
+  )
+}
+
 function EventCard({ kinds }: { kinds: Kind[] }) {
   const place = event[kinds[0]]
   const title = kinds.map(kind => titles[kind]).join(' & ')
@@ -35,7 +60,6 @@ function EventCard({ kinds }: { kinds: Kind[] }) {
     ['Venue', place.name],
     ['Address', place.address],
   ]
-  if (kinds.includes('reception')) fields.push(['Dress code', event.reception.dressCode])
 
   return (
     <section aria-label={title} className="occasion">
@@ -49,6 +73,12 @@ function EventCard({ kinds }: { kinds: Kind[] }) {
           <div key={label}><dt>{label}</dt><dd>{value?.trim() || 'To be announced'}</dd></div>
         ))}
       </dl>
+      {kinds.includes('reception') && (
+        <section className="dress-code">
+          <h3>Dress code</h3>
+          <DressCode />
+        </section>
+      )}
       {embed && <iframe loading="lazy" title={title + ' map'} src={embed}
         referrerPolicy="no-referrer" allowFullScreen />}
       {directions && <a href={directions} target="_blank" rel="noopener noreferrer">
@@ -63,7 +93,7 @@ function EventCard({ kinds }: { kinds: Kind[] }) {
 
 export function EventCards() {
   return (
-    <div className="occasions">
+    <div data-narration="details" className="occasions">
       {sharedVenue ? <EventCard kinds={['ceremony', 'reception']} /> : <>
         <EventCard kinds={['ceremony']} />
         <EventCard kinds={['reception']} />

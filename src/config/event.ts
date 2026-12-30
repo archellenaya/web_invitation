@@ -11,7 +11,19 @@ interface LocationDetails {
   locationEnabled?: boolean
 }
 
+const narrationPaths = {
+  opening: '/audio/narration/envelop_opening.mp3',
+  welcome: '/audio/narration/welcome.mp3',
+  invitation: '/audio/narration/Invitation.mp3',
+  details: '/audio/narration/event_details.mp3',
+  gallery: '/audio/narration/photo_gallery.mp3',
+  rsvp: '/audio/narration/rsvp.mp3',
+  closing: '/audio/narration/closing.mp3',
+}
+export type NarrationKey = keyof typeof narrationPaths
+
 interface EventConfig {
+  narration: { paths: typeof narrationPaths; volume: number; duckFactor: number; fadeMs: number }
   celebrant: string
   title: string
   date: string
@@ -76,12 +88,13 @@ export const event: EventConfig = {
       setting(env.VITE_RSVP_CHILDREN_ENTRY),
     ],
   },
+  narration: { paths: narrationPaths, volume: 1, duckFactor: 0.2, fadeMs: 350 },
   musicPath: '/audio/background-music.mp3',
   music: { startOn: 'open-invitation', loop: true, volume: 0.25, controls: true },
   galleryPaths: portraits.map(photo => photo.src),
   messages: {
     envelope: 'A Sweet Invitation Just for You!',
-    welcome: "Welcome to Aria's Sweet Wonderland!",
+    welcome: "Welcome to Aria's Sweet Candyland!",
     invitation: [
       'A little sprinkle of sweetness, a whole lot of love, and a year full of blessings!',
       'Join us as we celebrate our little sweetheart, Aria Issabelle, on her first birthday and dedication.',
@@ -90,7 +103,7 @@ export const event: EventConfig = {
     eventDay: "Today is Aria's Special Day!",
     afterEvent: "Thank you for celebrating with Aria!",
     closing: 'Thank You for Being Part of My Sweetest Adventure!',
-    signature: 'With love, Aria Issabelle and Family',
+    signature: 'With love, Aria Issabelle',
   },
   features: { maps: env.VITE_MAPS_ENABLED === 'true', gallery: true, music: true, rsvp: true },
 }

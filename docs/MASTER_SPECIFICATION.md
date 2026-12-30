@@ -306,6 +306,14 @@ Requirements:
 - Handle browser autoplay restrictions.
 - Do not interrupt other website functionality when audio is unavailable.
 
+#### Interactive narration
+
+- Keep prerecorded MP3s under `public/audio/narration/`. Configure the case-sensitive URLs, speech volume, music volume, ducking factor and fade duration in `src/config/event.ts`.
+- Start the opening clip from Open Invitation or Skip animation. After entry, use Intersection Observer to follow the welcome, invitation, countdown and event details, gallery, RSVP and closing. Countdown and event cards share one recording.
+- Use a single HTML5 speech player. Automatically play each recording once per page visit. Finish the playing clip before starting the most recently visible section. Skip sections passed during playback. Reloading resets the visit.
+- Offer independent music pause/resume, narration mute/unmute and current-section replay. Manual replay and unmute may repeat a clip. Fade music to 20% of its configured volume during speech and restore it afterward without restarting paused music.
+- Keep navigation, animation, gallery and RSVP usable if playback is blocked or a file fails. Provide a manual retry and support touch, keyboard, Android, iOS and desktop browsers.
+
 ### Section 10: Closing message
 
 Display:

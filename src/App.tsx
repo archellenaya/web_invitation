@@ -1,3 +1,4 @@
+import { Narration, type NarrationHandle } from './components/ui/Narration'
 import { Music, type MusicHandle } from './components/ui/Music'
 import { event } from './config/event'
 import './styles/media.css'
@@ -22,6 +23,7 @@ const GuestExtras = lazy(() => import('./sections/GuestExtras').catch(() => ({
 
 export default function App() {
   const [entered, setEntered] = useState(false)
+  const narration = useRef<NarrationHandle>(null)
   const music = useRef<MusicHandle>(null)
   return (
     <main className="storybook grid place-items-center text-center">
@@ -40,7 +42,11 @@ export default function App() {
             <GuestExtras />
           </Suspense>
         </article>
-      ) : <Envelope onOpenGesture={() => music.current?.start()} onEnter={() => setEntered(true)} />}
+      ) : <Envelope onOpenGesture={() => {
+        music.current?.start()
+        narration.current?.start()
+      }} onEnter={() => setEntered(true)} />}
+      <Narration ref={narration} entered={entered} music={music} />
       {event.features.music && event.musicPath && <Music ref={music} />}
     </main>
   )

@@ -8,7 +8,7 @@ for (const [width, height] of [[360, 740], [844, 390], [1280, 900]]) {
     await page.getByRole('button', { name: 'Skip animation' }).click()
     const hero = page.getByRole('region', { name: 'Aria Issabelle' })
     await expect(hero.locator('header')).toHaveText(
-      "Welcome to Aria's Sweet Wonderland!Aria Issabelle1st Birthday & DedicationJanuary 23, 2027",
+      "Welcome to Aria's Sweet Candyland!Aria Issabelle1st Birthday & DedicationJanuary 23, 2027",
     )
     const photo = hero.getByRole('img')
     expect(await photo.evaluate(image => {
